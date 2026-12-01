@@ -4,3 +4,14 @@ __pycache__/
 .pytest_cache/
 .venv/
 *.db
+
+# UI dependencies & build outputs
+node_modules/
+ui/dist/
+ui/dist-ssr/
+ui/.output/
+ui/.wrangler/
+ui/.nitro/
+ui/.tanstack/
+*.log
+*.local
