@@ -340,12 +340,25 @@ Qlarity is equipped with a complete continuous integration and cloud deployment 
    ```
 
 5. **Open in browser:**
-   * **Landing Page:** [http://127.0.0.1:8000/landing.html](http://127.0.0.1:8000/landing.html)
-   * **Yield Intelligence Studio:** [http://127.0.0.1:8000/index.html](http://127.0.0.1:8000/index.html)
+   * **Main Application (Modern UI):** [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+   * **Yield Intelligence Studio:** [http://127.0.0.1:8000/workspace](http://127.0.0.1:8000/workspace)
+
+### Option B: Frontend Development Mode (Vite + React + Tailwind)
+
+To run the interactive React + TypeScript UI in live development mode with hot-module reload:
+
+```bash
+cd ui
+npm install
+npm run dev
+```
+
+* **Dev Studio URL:** [http://localhost:3000/](http://localhost:3000/)
+* The Vite dev server automatically proxies all `/api/*` and `/evidence/*` calls to the FastAPI backend running on port 8000.
 
 ---
 
-### Option B: Docker (One-Click)
+### Option C: Docker (One-Click)
 
 1. **Run with Docker Compose:**
    ```bash
@@ -357,7 +370,7 @@ Qlarity is equipped with a complete continuous integration and cloud deployment 
    docker build -t qlarity-yield:latest .
    docker run -p 8000:8000 -e ALLOW_REMOTE=true qlarity-yield:latest
    ```
-   Navigate to `http://localhost:8000/landing.html`.
+   Navigate to `http://localhost:8000/`.
 
 ---
 
