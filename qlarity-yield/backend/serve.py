@@ -4,6 +4,7 @@ import asyncio, csv, hashlib, io, json, multiprocessing as mp, os, time, uuid, z
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -77,8 +78,22 @@ async def lifespan(app):
 
 ALLOW_REMOTE=os.environ.get('ALLOW_REMOTE','false').lower() in ('1','true','yes')
 ALLOWED_HOSTS=[h.strip() for h in os.environ.get('ALLOWED_HOSTS','localhost,127.0.0.1,testserver').split(',') if h.strip()]
+DEV_ORIGINS = [
+    'http://localhost:3000', 'http://127.0.0.1:3000',
+    'http://localhost:5173', 'http://127.0.0.1:5173',
+    'http://localhost:8000', 'http://127.0.0.1:8000',
+]
 
 app=FastAPI(title='Qlarity — Leakage-yield workbench',version='2.0.0',lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=['*'] if ALLOW_REMOTE else DEV_ORIGINS,
+    allow_credentials=True,
+    allow_methods=['*'],
+    allow_headers=['*'],
+)
+
 if not ALLOW_REMOTE and '*' not in ALLOWED_HOSTS:
     app.add_middleware(TrustedHostMiddleware,allowed_hosts=ALLOWED_HOSTS)
 
@@ -90,7 +105,8 @@ async def local_only(request:Request,call_next):
         if request.method in ('POST','DELETE','PUT'):
             origin=request.headers.get('origin')
             if origin and origin != str(request.base_url).rstrip('/'):
-                return Response('Cross-origin mutations are disabled.',403)
+                if origin not in DEV_ORIGINS:
+                    return Response('Cross-origin mutations are disabled.',403)
     response=await call_next(request)
     response.headers['X-Content-Type-Options']='nosniff'
     return response
@@ -304,7 +320,33 @@ def oracle_verification():
     }
 
 app.mount('/evidence',StaticFiles(directory=ROOT/'evidence'),name='evidence')
-app.mount('/',StaticFiles(directory=ROOT/'web',html=True),name='web')
+
+UI_CANDIDATES = [
+    ROOT.parent / 'ui' / 'dist',
+    ROOT / 'ui' / 'dist',
+    ROOT.parent / 'ui' / '.output' / 'public',
+    ROOT / 'web',
+]
+UI_DIR = next((d for d in UI_CANDIDATES if d.exists() and (d / 'index.html').exists()), None)
+if not UI_DIR:
+    UI_DIR = next((d for d in UI_CANDIDATES if d.exists()), ROOT / 'web')
+
+if UI_DIR.exists():
+    if (UI_DIR / 'assets').exists():
+        app.mount('/assets', StaticFiles(directory=UI_DIR / 'assets'), name='ui-assets')
+    if (UI_DIR / 'data').exists():
+        app.mount('/data', StaticFiles(directory=UI_DIR / 'data'), name='ui-data')
+
+@app.get('/{full_path:path}', include_in_schema=False)
+async def serve_ui(full_path: str):
+    if UI_DIR and UI_DIR.exists():
+        target = UI_DIR / full_path
+        if full_path and target.is_file():
+            return FileResponse(target)
+        index = UI_DIR / 'index.html'
+        if index.is_file():
+            return FileResponse(index)
+    raise HTTPException(404, 'UI not found. Please build the UI inside the ui/ directory.')
 
 if __name__ == '__main__':
     import uvicorn
