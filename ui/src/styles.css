@@ -1,0 +1,310 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/* Title face: "Feature" by Funtype (user-supplied file; freeware licence is personal / non-commercial). */
+@font-face {
+  font-family: "Feature";
+  src: url("/__l5e/assets-v1/05fd7d13-5d90-4385-a657-e17b3ac30e03/feature-esport.ttf") format("truetype");
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Qlarity design system — "dark cleanroom".
+ * Graphite substrate, pearl-white instruments, emerald = pass / quantum,
+ * scarlet = leakage fail, amber = spec limit, violet = classical estimator.
+ */
+
+@theme inline {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-title: "Orbitron", "Feature", "Anton", "Sora", ui-sans-serif, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-pass: var(--pass);
+  --color-fail: var(--fail);
+  --color-fail-bright: var(--fail-bright);
+  --color-spec: var(--spec);
+  --color-classical: var(--classical);
+  --color-quantum: var(--quantum);
+  --color-iris: var(--iris);
+  --color-pearl: var(--pearl);
+  --color-title-ink: var(--title-ink);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-pulse-dot: pulse-dot 1.8s ease-in-out infinite;
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  --animate-scan: scan 3.2s linear infinite;
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.145 0.012 250);
+  --foreground: oklch(0.95 0.008 240);
+  --card: oklch(0.19 0.014 250);
+  --card-foreground: oklch(0.95 0.008 240);
+  --popover: oklch(0.19 0.014 250);
+  --popover-foreground: oklch(0.95 0.008 240);
+  --primary: oklch(0.82 0.15 165);
+  --primary-foreground: oklch(0.17 0.03 170);
+  --secondary: oklch(0.24 0.015 250);
+  --secondary-foreground: oklch(0.92 0.01 240);
+  --muted: oklch(0.22 0.012 250);
+  --muted-foreground: oklch(0.8 0.018 245);
+  --accent: oklch(0.27 0.03 200);
+  --accent-foreground: oklch(0.95 0.008 240);
+  --destructive: oklch(0.64 0.21 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.95 0.01 240 / 10%);
+  --input: oklch(0.95 0.01 240 / 14%);
+  --ring: oklch(0.82 0.15 165 / 60%);
+
+  --pass: oklch(0.8 0.17 155);
+  --fail: oklch(0.66 0.22 25);
+  --fail-bright: oklch(0.85 0.11 25);
+  --spec: oklch(0.82 0.15 75);
+  --classical: oklch(0.66 0.17 285);
+  --quantum: oklch(0.82 0.15 165);
+  --iris: oklch(0.8 0.11 215);
+  --pearl: oklch(0.93 0.01 250);
+  --glass: oklch(0.17 0.014 250 / 78%);
+  --glass-border: oklch(0.95 0.01 240 / 12%);
+
+  --title-ink: oklch(1 0 0);
+  --title-green: oklch(0.84 0.17 160);
+  --title-purple: oklch(0.66 0.25 300);
+  /* accent headline text (ink-violet): violet → purple → orchid */
+  --gradient-iris: linear-gradient(
+    110deg,
+    oklch(0.74 0.17 290),
+    oklch(0.68 0.23 300) 50%,
+    oklch(0.8 0.15 320)
+  );
+  /* homepage description boxes: black melting into deep purple */
+  --gradient-panel: linear-gradient(
+    155deg,
+    oklch(0.1 0.008 290 / 92%) 0%,
+    oklch(0.13 0.035 295 / 90%) 45%,
+    oklch(0.25 0.12 300 / 88%) 100%
+  );
+  --convex-border: oklch(0.85 0.08 300 / 22%);
+  --shadow-convex:
+    inset 0 1px 0 oklch(1 0 0 / 24%),
+    inset 0 -1px 0 oklch(0 0 0 / 55%),
+    inset 0 18px 30px -18px oklch(0.85 0.1 300 / 30%),
+    inset 0 -24px 40px -22px oklch(0 0 0 / 80%),
+    0 30px 70px -30px oklch(0 0 0 / 85%),
+    0 0 44px -14px oklch(0.55 0.22 300 / 40%);
+  --gradient-fade-b: linear-gradient(to bottom, transparent, var(--background));
+  --shadow-glow: 0 0 0 1px oklch(0.82 0.15 165 / 25%), 0 10px 40px -10px oklch(0.82 0.15 165 / 45%);
+  --shadow-panel: 0 30px 80px -30px oklch(0 0 0 / 70%);
+
+  --chart-1: oklch(0.82 0.15 165);
+  --chart-2: oklch(0.66 0.17 285);
+  --chart-3: oklch(0.82 0.15 75);
+  --chart-4: oklch(0.8 0.11 215);
+  --chart-5: oklch(0.66 0.22 25);
+  --sidebar: oklch(0.17 0.012 250);
+  --sidebar-foreground: oklch(0.95 0.008 240);
+  --sidebar-primary: oklch(0.82 0.15 165);
+  --sidebar-primary-foreground: oklch(0.17 0.03 170);
+  --sidebar-accent: oklch(0.24 0.015 250);
+  --sidebar-accent-foreground: oklch(0.95 0.008 240);
+  --sidebar-border: oklch(0.95 0.01 240 / 10%);
+  --sidebar-ring: oklch(0.82 0.15 165 / 60%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: oklch(0.82 0.15 165 / 35%);
+  }
+}
+
+@utility glass-panel {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Convex 3D glass: glossy top sheen, purple under-glow, dark rolled-off bottom edge. */
+@utility glass-convex {
+  background:
+    linear-gradient(180deg, oklch(1 0 0 / 9%) 0%, oklch(1 0 0 / 2%) 30%, transparent 46%),
+    radial-gradient(120% 70% at 50% 0%, oklch(0.6 0.2 300 / 18%), transparent 70%),
+    var(--gradient-panel);
+  border: 1px solid var(--convex-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--shadow-convex);
+}
+
+@utility btn-convex-primary {
+  background:
+    linear-gradient(180deg, oklch(1 0 0 / 42%) 0%, oklch(1 0 0 / 10%) 46%, transparent 54%),
+    linear-gradient(180deg, color-mix(in oklab, var(--primary) 94%, white), color-mix(in oklab, var(--primary) 68%, black));
+  border: 1px solid oklch(1 0 0 / 30%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 65%),
+    inset 0 -4px 10px oklch(0 0 0 / 28%),
+    0 2px 0 oklch(0 0 0 / 35%),
+    0 12px 32px -10px color-mix(in oklab, var(--primary) 65%, transparent);
+}
+
+@utility btn-convex-glass {
+  background:
+    linear-gradient(180deg, oklch(1 0 0 / 22%) 0%, oklch(1 0 0 / 5%) 46%, transparent 54%),
+    var(--gradient-panel);
+  border: 1px solid var(--convex-border);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 35%),
+    inset 0 -6px 14px oklch(0 0 0 / 55%),
+    0 2px 0 oklch(0 0 0 / 40%),
+    0 12px 30px -12px oklch(0.55 0.22 300 / 55%);
+}
+
+/* Title word: white body, green rim on the left edges of each letter, purple on the right. */
+@utility title-gradient {
+  display: inline-block;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--title-green) 70%, transparent) 0%, transparent 7%, transparent 93%, color-mix(in oklab, var(--title-purple) 75%, transparent) 100%),
+    linear-gradient(180deg, oklch(1 0 0) 0%, oklch(0.98 0.01 300) 55%, oklch(0.9 0.04 300) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(-0.022em 0 0 color-mix(in oklab, var(--title-green) 85%, transparent))
+    drop-shadow(0.022em 0 0 color-mix(in oklab, var(--title-purple) 90%, transparent))
+    drop-shadow(0 0.06em 0.25em oklch(0 0 0 / 60%));
+}
+
+/* not named text-iris: the --color-iris theme colour would generate a solid text-iris that wins */
+@utility ink-violet {
+  background: var(--gradient-iris);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-iris {
+  background: var(--gradient-iris);
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+@utility grid-fade {
+  background-image:
+    linear-gradient(var(--glass-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+.story-step {
+  opacity: 0.15;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.story-step[data-active="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Landing rise animations wait until the loading screen has gone. */
+[data-loading] .animate-rise {
+  animation-play-state: paused;
+}
+
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}
+.loader-spin {
+  transform-origin: 50% 50%;
+  animation: loader-spin 7s linear infinite;
+}
+.loader-spin-rev {
+  transform-origin: 50% 50%;
+  animation: loader-spin 11s linear infinite reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-spin, .loader-spin-rev { animation: none; }
+}
