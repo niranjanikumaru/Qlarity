@@ -1,6 +1,17 @@
 # ==========================================
-# Qlarity-Yield: Semiconductor Leakage Workbench
-# Production Dockerfile
+# Stage 1: Build Modern React UI
+# ==========================================
+FROM node:22-alpine AS ui-builder
+
+WORKDIR /ui
+COPY ui/package.json ui/package-lock.json ./
+RUN npm ci
+
+COPY ui/ ./
+RUN npm run build
+
+# ==========================================
+# Stage 2: Qlarity-Yield Python Backend + UI
 # ==========================================
 FROM python:3.12-slim
 
@@ -21,8 +32,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY qlarity-yield/requirements-lock.txt .
 RUN pip install --no-cache-dir -r requirements-lock.txt
 
-# Copy qlarity-yield application, output charts, and wafer data
+# Copy qlarity-yield application, built UI bundle, output charts, and wafer data
 COPY qlarity-yield/ ./qlarity-yield/
+COPY --from=ui-builder /ui/dist ./ui/dist/
 COPY output_charts/ ./output_charts/
 COPY synthetic_wafer_*.csv ./
 
