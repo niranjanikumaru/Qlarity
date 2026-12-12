@@ -1,0 +1,68 @@
+[
+  {
+    "Target Error (epsilon)": 0.05,
+    "Classical Evaluations": 331,
+    "Classical Evaluations (Hoeffding)": 738,
+    "Total Oracle Calls": 512,
+    "MLAE Oracle Calls": 576,
+    "MLAE Schedule": [
+      0,
+      1,
+      2
+    ],
+    "Query Speedup Ratio": 0.6,
+    "MLAE Query Speedup Ratio": 0.6
+  },
+  {
+    "Target Error (epsilon)": 0.01,
+    "Classical Evaluations": 8254,
+    "Classical Evaluations (Hoeffding)": 18445,
+    "Total Oracle Calls": 9472,
+    "MLAE Oracle Calls": 2240,
+    "MLAE Schedule": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "Query Speedup Ratio": 0.9,
+    "MLAE Query Speedup Ratio": 3.7
+  },
+  {
+    "Target Error (epsilon)": 0.005,
+    "Classical Evaluations": 33013,
+    "Classical Evaluations (Hoeffding)": 73778,
+    "Total Oracle Calls": 15872,
+    "MLAE Oracle Calls": 4352,
+    "MLAE Schedule": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "Query Speedup Ratio": 2.1,
+    "MLAE Query Speedup Ratio": 7.6
+  },
+  {
+    "Target Error (epsilon)": 0.001,
+    "Classical Evaluations": 825311,
+    "Classical Evaluations (Hoeffding)": 1844440,
+    "Total Oracle Calls": 31744,
+    "MLAE Oracle Calls": 16768,
+    "MLAE Schedule": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "Query Speedup Ratio": 26.0,
+    "MLAE Query Speedup Ratio": 49.2
+  }
+]

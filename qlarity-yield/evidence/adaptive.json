@@ -1,0 +1,2471 @@
+{
+  "adaptive": {
+    "attempts": [
+      {
+        "step": 1,
+        "reason": "encoding dominates",
+        "result": {
+          "schema_version": 2,
+          "scenario": {
+            "label": "Illustrative 65 nm bulk nMOS",
+            "sigma_L_nm": 3.0,
+            "sigma_tox_nm": 0.1,
+            "sigma_vth_mV": 15.0,
+            "I_limit_A": 1.25e-10,
+            "temperature_K": 300.0,
+            "bins": 4,
+            "scale": 8,
+            "max_failure_probability": 0.3,
+            "reduction": 0.25,
+            "alpha": 0.016666666666666666,
+            "epsilon": 0.05,
+            "samples": 4096,
+            "shots": 256,
+            "seed": 42,
+            "quantum": true,
+            "adaptive": false,
+            "compare": false
+          },
+          "target_id": "illustrative-bulk-nmos-v2:7f75f06e8868e175",
+          "model": {
+            "id": "illustrative-bulk-nmos-v2",
+            "device": {
+              "L0_nm": 65.0,
+              "tox0_nm": 1.8,
+              "Vth0_V": 0.35,
+              "I0_A_per_um": 1e-07,
+              "n_ideality": 1.4,
+              "alpha_L_V_per_nm": 0.0015,
+              "alpha_tox_V_per_nm": 0.008,
+              "I_ref_A": 1e-09
+            },
+            "operating": {
+              "Vds": 1.0,
+              "Vgs": 0.0,
+              "Vbs": 0.0,
+              "temperature_K": 300.0,
+              "W_um": 1.0
+            },
+            "formula": "Ioff = I0*(W/L_um)*exp(-(Vth0 + alpha_L*dL + alpha_tox*dtox + dVth_mV/1000 - Vgs)/(n*kT/q))",
+            "provenance": "Illustrative educational subthreshold expression, not a foundry-calibrated BSIM implementation.",
+            "reference": "https://bsim.berkeley.edu/models/bsim4/",
+            "validation": "Numerical implementation checks only; no independent SPICE or fabrication validation supplied.",
+            "limitations": [
+              "Independent inputs; no correlations.",
+              "Vds and Vbs are metadata only: this model has no drain/body dependence.",
+              "No aging, circuit-level aggregation or overall chip-yield prediction.",
+              "Distribution and device parameters are illustrative.",
+              "Continuous Gaussian tails include physically invalid geometries: only the truncated domain is modeled."
+            ],
+            "distribution": "Independent N(0,sigma), conditioned on all three inputs lying within \u00b13 sigma; equal-mass bins represented by conditional means.",
+            "units": {
+              "sigma_L_nm": "nm",
+              "sigma_tox_nm": "nm",
+              "sigma_vth_mV": "mV",
+              "I_limit_A": "A",
+              "temperature_K": "K"
+            },
+            "failure": "Ioff >= I_limit; equality is failure",
+            "default_scenario": {
+              "label": "Illustrative 65 nm bulk nMOS",
+              "sigma_L_nm": 3.0,
+              "sigma_tox_nm": 0.1,
+              "sigma_vth_mV": 15.0,
+              "I_limit_A": 1.25e-10,
+              "temperature_K": 300.0,
+              "bins": 4,
+              "scale": 8,
+              "max_failure_probability": 0.3,
+              "reduction": 0.25,
+              "alpha": 0.05,
+              "epsilon": 0.05,
+              "samples": 4096,
+              "shots": 256,
+              "seed": 42,
+              "quantum": true,
+              "adaptive": false,
+              "compare": true
+            }
+          },
+          "distribution": {
+            "var_L": {
+              "name": "delta_L",
+              "unit": "nm",
+              "values": [
+                -3.7757848974431365,
+                -0.9711560589373657,
+                0.9711560589373657,
+                3.7757848974431365
+              ],
+              "probabilities": [
+                0.25,
+                0.25,
+                0.25,
+                0.25
+              ],
+              "sigma": 3.0,
+              "truncation_sigma": 3.0,
+              "omitted_tail_mass": 0.002699796063260207,
+              "distribution_source": "Truncated Gaussian, illustrative sigma"
+            },
+            "var_tox": {
+              "name": "delta_tox",
+              "unit": "nm",
+              "values": [
+                -0.1258594965814379,
+                -0.03237186863124552,
+                0.03237186863124552,
+                0.12585949658143789
+              ],
+              "probabilities": [
+                0.25,
+                0.25,
+                0.25,
+                0.25
+              ],
+              "sigma": 0.1,
+              "truncation_sigma": 3.0,
+              "omitted_tail_mass": 0.002699796063260207,
+              "distribution_source": "Truncated Gaussian, illustrative sigma"
+            },
+            "var_vth": {
+              "name": "delta_vth",
+              "unit": "mV",
+              "values": [
+                -18.878924487215677,
+                -4.855780294686828,
+                4.855780294686828,
+                18.878924487215677
+              ],
+              "probabilities": [
+                0.25,
+                0.25,
+                0.25,
+                0.25
+              ],
+              "sigma": 15.0,
+              "truncation_sigma": 3.0,
+              "omitted_tail_mass": 0.002699796063260207,
+              "distribution_source": "Truncated Gaussian, illustrative sigma"
+            }
+          },
+          "execution": "fresh",
+          "reference": {
+            "encoded": 0.25,
+            "discrete_float": 0.3125,
+            "signed_encoding_difference": -0.0625,
+            "states": 64,
+            "preprocessing_s": 0.027522799995495006,
+            "reference_evaluations": 64
+          },
+          "approximation": {
+            "disagreement_mass": 0.0625,
+            "score_error_observed": 0.14785009747137634,
+            "score_error_bound": 0.25,
+            "float_probability_bracket": [
+              0.0625,
+              0.5
+            ],
+            "omitted_tail_mass": 0.008077541171971236,
+            "discretization": "Not covered by decision interval; see continuous reference and resolution study.",
+            "physical_model": "Unquantified; illustrative, not fabrication validated.",
+            "rounding": "Python nearest integer (ties to even); threshold ceil(scale*log(limit/Iref)).",
+            "bound_scope": "Exact weighted disagreement on this finite grid; exhaustive validation cost included separately. No scalable shortcut claimed."
+          },
+          "results": [
+            {
+              "method": "Monte Carlo",
+              "p_fail": 0.256103515625,
+              "yield_estimate": 0.743896484375,
+              "ci": [
+                0.23991004209658603,
+                0.2727965210743068
+              ],
+              "yield_ci": [
+                0.7272034789256931,
+                0.7600899579034139
+              ],
+              "target_id": "illustrative-bulk-nmos-v2:7f75f06e8868e175:encoded",
+              "decision_target_id": "illustrative-bulk-nmos-v2:7f75f06e8868e175:discrete-float",
+              "decision_ci": [
+                0.17741004209658603,
+                0.3352965210743068
+              ],
+              "decision": "unresolved",
+              "alpha": 0.016666666666666666,
+              "elapsed_s": 0.0004062999942107126,
+              "seed": 42,
+              "model_evaluations": 4096,
+              "failures": 1049,
+              "interval_method": "Clopper-Pearson fixed sample"
+            },
+            {
+              "method": "IQAE",
+              "p_fail": 0.2482972185616784,
+              "yield_estimate": 0.7517027814383216,
+              "ci": [
+                0.23251534154505177,
+                0.26407909557830506
+              ],
+              "yield_ci": [
+                0.735920904421695,
+                0.7674846584549482
+              ],
+              "target_id": "illustrative-bulk-nmos-v2:7f75f06e8868e175:encoded",
+              "decision_target_id": "illustrative-bulk-nmos-v2:7f75f06e8868e175:discrete-float",
+              "decision_ci": [
+                0.17001534154505177,
+                0.32657909557830506
+              ],
+              "decision": "unresolved",
+              "alpha": 0.016666666666666666,
+              "elapsed_s": 0.3631740999990143,
+              "seed": 42,
+              "model_evaluations": 0,
+              "oracle_calls": 1536,
+              "interval_method": "IQAE beta intervals",
+              "quantum": {
+                "p_fail_estimate": 0.2482972185616784,
+                "yield_estimate": 0.7517027814383216,
+                "p_fail_ci_lower": 0.23251534154505177,
+                "p_fail_ci_upper": 0.26407909557830506,
+                "yield_ci_lower": 0.735920904421695,
+                "yield_ci_upper": 0.7674846584549482,
+                "amplitude_estimate": 0.4982943091805067,
+                "amplitude_ci": [
+                  0.48219844622836744,
+                  0.5138862671625941
+                ],
+                "epsilon_target": 0.05,
+                "alpha": 0.016666666666666666,
+                "confint_method": "beta",
+                "powers": [
+                  0,
+                  2
+                ],
+                "shots_per_circuit": [
+                  256,
+                  256
+                ],
+                "num_oracle_queries": 512,
+                "NA_our_count": 1536,
+                "n_total_qubits": 11,
+                "circuit_depth_raw": 2,
+                "n_acc_qubits": 4,
+                "elapsed_s": 0.3631740999990143,
+                "seed": 42,
+                "backend": "StatevectorSampler (ideal, finite-shot)",
+                "exact_p_fail": 0.25,
+                "error_vs_exact": 0.0017027814383215878,
+                "interval_contains_exact": true,
+                "grover_power_notes": [],
+                "executed_rounds": [
+                  {
+                    "circuit_id": "round_1_k0",
+                    "k": 0,
+                    "shots": 256,
+                    "counts": {
+                      "1": 63,
+                      "0": 193
+                    },
+                    "probability_interval": [
+                      0.17351173845716703,
+                      0.33045910620793806
+                    ],
+                    "A_calls": 256,
+                    "A_inverse_calls": 0,
+                    "predicate_calls": 256,
+                    "seed": 42,
+                    "qubits": 11,
+                    "depth": 1210,
+                    "two_qubit_gates": 808
+                  },
+                  {
+                    "circuit_id": "round_2_k2",
+                    "k": 2,
+                    "shots": 256,
+                    "counts": {
+                      "1": 66,
+                      "0": 190
+                    },
+                    "probability_interval": [
+                      0.23251534154505177,
+                      0.26407909557830506
+                    ],
+                    "A_calls": 768,
+                    "A_inverse_calls": 512,
+                    "predicate_calls": 1280,
+                    "seed": 42,
+                    "qubits": 11,
+                    "depth": 7674,
+                    "two_qubit_gates": 4944
+                  }
+                ],
+                "resources": {
+                  "A": {
+                    "qubits": 11,
+                    "depth": 1209,
+                    "two_qubit_gates": 808
+                  },
+                  "state_preparation": {
+                    "qubits": 6,
+                    "depth": 3,
+                    "two_qubit_gates": 0
+                  },
+                  "basis_gates": [
+                    "cx",
+                    "rz",
+                    "sx",
+                    "x"
+                  ],
+                  "optimization_level": 1,
+                  "hardware_connectivity": "All-to-all abstract basis; no physical-device routing",
+                  "compilation_s": 0.39965579999261536,
+                  "total_shots": 512,
+                  "total_two_qubit_gate_executions": 1472512,
+                  "max_executed_depth": 7674,
+                  "state_preparation_note": "Included inside every A/A-inverse; not a free oracle",
+                  "query_convention": "A and A-inverse each contain one failure predicate; sum shots*(2k+1)",
+                  "library_query_convention": "sum shots*k Grover iterations, excluding initial A"
+                }
+              }
+            },
+            {
+              "method": "MLAE",
+              "p_fail": 0.24922830897518933,
+              "yield_estimate": 0.7507716910248107,
+              "ci": [
+                0.23828826402608183,
+                0.2601683539242968
+              ],
+              "yield_ci": [
+                0.7398316460757032,
+                0.7617117359739182
+              ],
+              "target_id": "illustrative-bulk-nmos-v2:7f75f06e8868e175:encoded",
+              "decision_target_id": "illustrative-bulk-nmos-v2:7f75f06e8868e175:discrete-float",
+              "decision_ci": [
+                0.17578826402608183,
+                0.3226683539242968
+              ],
+              "decision": "unresolved",
+              "alpha": 0.016666666666666666,
+              "elapsed_s": 0.800018000009004,
+              "seed": 42,
+              "model_evaluations": 0,
+              "oracle_calls": 2304,
+              "interval_method": "MLAE fisher intervals",
+              "quantum": {
+                "p_fail_estimate": 0.24922830897518933,
+                "yield_estimate": 0.7507716910248107,
+                "p_fail_ci_lower": 0.23828826402608183,
+                "p_fail_ci_upper": 0.2601683539242968,
+                "yield_ci_lower": 0.7398316460757032,
+                "yield_ci_upper": 0.7617117359739182,
+                "amplitude_estimate": 0.4992277125472797,
+                "amplitude_ci": [
+                  0.4881477891234189,
+                  0.5100670092490759
+                ],
+                "theta_estimate": 0.5227072441898943,
+                "fisher_information": 47885.359290990986,
+                "evaluation_schedule": [
+                  0,
+                  1,
+                  2
+                ],
+                "epsilon_target": 0.05,
+                "alpha": 0.016666666666666666,
+                "confint_method": "fisher",
+                "powers": [
+                  0,
+                  1,
+                  2
+                ],
+                "shots_per_circuit": [
+                  256,
+                  256,
+                  256
+                ],
+                "good_counts": [
+                  63.0,
+                  256.0,
+                  65.0
+                ],
+                "num_oracle_queries": 768,
+                "NA_our_count": 2304,
+                "n_total_qubits": 11,
+                "circuit_depth_raw": 2,
+                "n_acc_qubits": 4,
+                "elapsed_s": 0.800018000009004,
+                "seed": 42,
+                "backend": "StatevectorSampler (ideal, finite-shot)",
+                "exact_p_fail": 0.25,
+                "error_vs_exact": 0.0007716910248106723,
+                "interval_contains_exact": true,
+                "grover_power_notes": [],
+                "executed_rounds": [
+                  {
+                    "circuit_id": "mlae_round_1_k0",
+                    "k": 0,
+                    "shots": 256,
+                    "counts": {
+                      "1": 63,
+                      "0": 193
+                    },
+                    "good_count": 63.0,
+                    "A_calls": 256,
+                    "A_inverse_calls": 0,
+                    "predicate_calls": 256,
+                    "seed": 42,
+                    "qubits": 11,
+                    "depth": 1210,
+                    "two_qubit_gates": 808
+                  },
+                  {
+                    "circuit_id": "mlae_round_2_k1",
+                    "k": 1,
+                    "shots": 256,
+                    "counts": {
+                      "1": 256
+                    },
+                    "good_count": 256.0,
+                    "A_calls": 512,
+                    "A_inverse_calls": 256,
+                    "predicate_calls": 768,
+                    "seed": 42,
+                    "qubits": 11,
+                    "depth": 4442,
+                    "two_qubit_gates": 2876
+                  },
+                  {
+                    "circuit_id": "mlae_round_3_k2",
+                    "k": 2,
+                    "shots": 256,
+                    "counts": {
+                      "0": 191,
+                      "1": 65
+                    },
+                    "good_count": 65.0,
+                    "A_calls": 768,
+                    "A_inverse_calls": 512,
+                    "predicate_calls": 1280,
+                    "seed": 42,
+                    "qubits": 11,
+                    "depth": 7674,
+                    "two_qubit_gates": 4944
+                  }
+                ],
+                "resources": {
+                  "A": {
+                    "qubits": 11,
+                    "depth": 1209,
+                    "two_qubit_gates": 808
+                  },
+                  "state_preparation": {
+                    "qubits": 6,
+                    "depth": 3,
+                    "two_qubit_gates": 0
+                  },
+                  "basis_gates": [
+                    "cx",
+                    "rz",
+                    "sx",
+                    "x"
+                  ],
+                  "optimization_level": 1,
+                  "hardware_connectivity": "All-to-all abstract basis; no physical-device routing",
+                  "compilation_s": 0.5118301999900723,
+                  "total_shots": 768,
+                  "total_two_qubit_gate_executions": 2208768,
+                  "max_executed_depth": 7674,
+                  "state_preparation_note": "Included inside every A/A-inverse; not a free oracle",
+                  "query_convention": "A and A-inverse each contain one failure predicate; sum shots*(2k+1)",
+                  "library_query_convention": "sum shots*k Grover iterations, excluding initial A"
+                }
+              }
+            }
+          ],
+          "elapsed_s": 2.1130660000053467
+        }
+      },
+      {
+        "step": 2,
+        "reason": "sampling dominates",
+        "result": {
+          "schema_version": 2,
+          "scenario": {
+            "label": "Illustrative 65 nm bulk nMOS",
+            "sigma_L_nm": 3.0,
+            "sigma_tox_nm": 0.1,
+            "sigma_vth_mV": 15.0,
+            "I_limit_A": 1.25e-10,
+            "temperature_K": 300.0,
+            "bins": 4,
+            "scale": 16,
+            "max_failure_probability": 0.3,
+            "reduction": 0.25,
+            "alpha": 0.016666666666666666,
+            "epsilon": 0.05,
+            "samples": 4096,
+            "shots": 256,
+            "seed": 43,
+            "quantum": true,
+            "adaptive": false,
+            "compare": false
+          },
+          "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb",
+          "model": {
+            "id": "illustrative-bulk-nmos-v2",
+            "device": {
+              "L0_nm": 65.0,
+              "tox0_nm": 1.8,
+              "Vth0_V": 0.35,
+              "I0_A_per_um": 1e-07,
+              "n_ideality": 1.4,
+              "alpha_L_V_per_nm": 0.0015,
+              "alpha_tox_V_per_nm": 0.008,
+              "I_ref_A": 1e-09
+            },
+            "operating": {
+              "Vds": 1.0,
+              "Vgs": 0.0,
+              "Vbs": 0.0,
+              "temperature_K": 300.0,
+              "W_um": 1.0
+            },
+            "formula": "Ioff = I0*(W/L_um)*exp(-(Vth0 + alpha_L*dL + alpha_tox*dtox + dVth_mV/1000 - Vgs)/(n*kT/q))",
+            "provenance": "Illustrative educational subthreshold expression, not a foundry-calibrated BSIM implementation.",
+            "reference": "https://bsim.berkeley.edu/models/bsim4/",
+            "validation": "Numerical implementation checks only; no independent SPICE or fabrication validation supplied.",
+            "limitations": [
+              "Independent inputs; no correlations.",
+              "Vds and Vbs are metadata only: this model has no drain/body dependence.",
+              "No aging, circuit-level aggregation or overall chip-yield prediction.",
+              "Distribution and device parameters are illustrative.",
+              "Continuous Gaussian tails include physically invalid geometries: only the truncated domain is modeled."
+            ],
+            "distribution": "Independent N(0,sigma), conditioned on all three inputs lying within \u00b13 sigma; equal-mass bins represented by conditional means.",
+            "units": {
+              "sigma_L_nm": "nm",
+              "sigma_tox_nm": "nm",
+              "sigma_vth_mV": "mV",
+              "I_limit_A": "A",
+              "temperature_K": "K"
+            },
+            "failure": "Ioff >= I_limit; equality is failure",
+            "default_scenario": {
+              "label": "Illustrative 65 nm bulk nMOS",
+              "sigma_L_nm": 3.0,
+              "sigma_tox_nm": 0.1,
+              "sigma_vth_mV": 15.0,
+              "I_limit_A": 1.25e-10,
+              "temperature_K": 300.0,
+              "bins": 4,
+              "scale": 8,
+              "max_failure_probability": 0.3,
+              "reduction": 0.25,
+              "alpha": 0.05,
+              "epsilon": 0.05,
+              "samples": 4096,
+              "shots": 256,
+              "seed": 42,
+              "quantum": true,
+              "adaptive": false,
+              "compare": true
+            }
+          },
+          "distribution": {
+            "var_L": {
+              "name": "delta_L",
+              "unit": "nm",
+              "values": [
+                -3.7757848974431365,
+                -0.9711560589373657,
+                0.9711560589373657,
+                3.7757848974431365
+              ],
+              "probabilities": [
+                0.25,
+                0.25,
+                0.25,
+                0.25
+              ],
+              "sigma": 3.0,
+              "truncation_sigma": 3.0,
+              "omitted_tail_mass": 0.002699796063260207,
+              "distribution_source": "Truncated Gaussian, illustrative sigma"
+            },
+            "var_tox": {
+              "name": "delta_tox",
+              "unit": "nm",
+              "values": [
+                -0.1258594965814379,
+                -0.03237186863124552,
+                0.03237186863124552,
+                0.12585949658143789
+              ],
+              "probabilities": [
+                0.25,
+                0.25,
+                0.25,
+                0.25
+              ],
+              "sigma": 0.1,
+              "truncation_sigma": 3.0,
+              "omitted_tail_mass": 0.002699796063260207,
+              "distribution_source": "Truncated Gaussian, illustrative sigma"
+            },
+            "var_vth": {
+              "name": "delta_vth",
+              "unit": "mV",
+              "values": [
+                -18.878924487215677,
+                -4.855780294686828,
+                4.855780294686828,
+                18.878924487215677
+              ],
+              "probabilities": [
+                0.25,
+                0.25,
+                0.25,
+                0.25
+              ],
+              "sigma": 15.0,
+              "truncation_sigma": 3.0,
+              "omitted_tail_mass": 0.002699796063260207,
+              "distribution_source": "Truncated Gaussian, illustrative sigma"
+            }
+          },
+          "execution": "fresh",
+          "reference": {
+            "encoded": 0.3125,
+            "discrete_float": 0.3125,
+            "signed_encoding_difference": 0.0,
+            "states": 64,
+            "preprocessing_s": 0.007675900007598102,
+            "reference_evaluations": 64
+          },
+          "approximation": {
+            "disagreement_mass": 0.0,
+            "score_error_observed": 0.09428511321717892,
+            "score_error_bound": 0.125,
+            "float_probability_bracket": [
+              0.1875,
+              0.375
+            ],
+            "omitted_tail_mass": 0.008077541171971236,
+            "discretization": "Not covered by decision interval; see continuous reference and resolution study.",
+            "physical_model": "Unquantified; illustrative, not fabrication validated.",
+            "rounding": "Python nearest integer (ties to even); threshold ceil(scale*log(limit/Iref)).",
+            "bound_scope": "Exact weighted disagreement on this finite grid; exhaustive validation cost included separately. No scalable shortcut claimed."
+          },
+          "results": [
+            {
+              "method": "Monte Carlo",
+              "p_fail": 0.30517578125,
+              "yield_estimate": 0.69482421875,
+              "ci": [
+                0.2880349178298735,
+                0.32271546174269083
+              ],
+              "yield_ci": [
+                0.6772845382573092,
+                0.7119650821701264
+              ],
+              "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:encoded",
+              "decision_target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:discrete-float",
+              "decision_ci": [
+                0.2880349178298735,
+                0.32271546174269083
+              ],
+              "decision": "unresolved",
+              "alpha": 0.016666666666666666,
+              "elapsed_s": 0.00036530000215861946,
+              "seed": 43,
+              "model_evaluations": 4096,
+              "failures": 1250,
+              "interval_method": "Clopper-Pearson fixed sample"
+            },
+            {
+              "method": "IQAE",
+              "p_fail": 0.3119131850050775,
+              "yield_estimate": 0.6880868149949225,
+              "ci": [
+                0.29982852295858764,
+                0.32399784705156726
+              ],
+              "yield_ci": [
+                0.6760021529484328,
+                0.7001714770414124
+              ],
+              "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:encoded",
+              "decision_target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:discrete-float",
+              "decision_ci": [
+                0.29982852295858764,
+                0.32399784705156726
+              ],
+              "decision": "unresolved",
+              "alpha": 0.016666666666666666,
+              "elapsed_s": 0.911838699990767,
+              "seed": 43,
+              "model_evaluations": 0,
+              "oracle_calls": 2048,
+              "interval_method": "IQAE beta intervals",
+              "quantum": {
+                "p_fail_estimate": 0.3119131850050775,
+                "yield_estimate": 0.6880868149949225,
+                "p_fail_ci_lower": 0.29982852295858764,
+                "p_fail_ci_upper": 0.32399784705156726,
+                "yield_ci_lower": 0.6760021529484328,
+                "yield_ci_upper": 0.7001714770414124,
+                "amplitude_estimate": 0.5584918844576683,
+                "amplitude_ci": [
+                  0.5475659987239782,
+                  0.569208087654741
+                ],
+                "epsilon_target": 0.05,
+                "alpha": 0.016666666666666666,
+                "confint_method": "beta",
+                "powers": [
+                  0,
+                  3
+                ],
+                "shots_per_circuit": [
+                  256,
+                  256
+                ],
+                "num_oracle_queries": 768,
+                "NA_our_count": 2048,
+                "n_total_qubits": 12,
+                "circuit_depth_raw": 2,
+                "n_acc_qubits": 5,
+                "elapsed_s": 0.911838699990767,
+                "seed": 43,
+                "backend": "StatevectorSampler (ideal, finite-shot)",
+                "exact_p_fail": 0.3125,
+                "error_vs_exact": 0.0005868149949225243,
+                "interval_contains_exact": true,
+                "grover_power_notes": [],
+                "executed_rounds": [
+                  {
+                    "circuit_id": "round_1_k0",
+                    "k": 0,
+                    "shots": 256,
+                    "counts": {
+                      "0": 182,
+                      "1": 74
+                    },
+                    "probability_interval": [
+                      0.2115068115133521,
+                      0.3763928702937659
+                    ],
+                    "A_calls": 256,
+                    "A_inverse_calls": 0,
+                    "predicate_calls": 256,
+                    "seed": 43,
+                    "qubits": 12,
+                    "depth": 2083,
+                    "two_qubit_gates": 1462
+                  },
+                  {
+                    "circuit_id": "round_2_k3",
+                    "k": 3,
+                    "shots": 256,
+                    "counts": {
+                      "1": 183,
+                      "0": 73
+                    },
+                    "probability_interval": [
+                      0.29982852295858764,
+                      0.32399784705156726
+                    ],
+                    "A_calls": 1024,
+                    "A_inverse_calls": 768,
+                    "predicate_calls": 1792,
+                    "seed": 43,
+                    "qubits": 12,
+                    "depth": 17965,
+                    "two_qubit_gates": 11926
+                  }
+                ],
+                "resources": {
+                  "A": {
+                    "qubits": 12,
+                    "depth": 2082,
+                    "two_qubit_gates": 1462
+                  },
+                  "state_preparation": {
+                    "qubits": 6,
+                    "depth": 3,
+                    "two_qubit_gates": 0
+                  },
+                  "basis_gates": [
+                    "cx",
+                    "rz",
+                    "sx",
+                    "x"
+                  ],
+                  "optimization_level": 1,
+                  "hardware_connectivity": "All-to-all abstract basis; no physical-device routing",
+                  "compilation_s": 0.8336178999888944,
+                  "total_shots": 512,
+                  "total_two_qubit_gate_executions": 3427328,
+                  "max_executed_depth": 17965,
+                  "state_preparation_note": "Included inside every A/A-inverse; not a free oracle",
+                  "query_convention": "A and A-inverse each contain one failure predicate; sum shots*(2k+1)",
+                  "library_query_convention": "sum shots*k Grover iterations, excluding initial A"
+                }
+              }
+            },
+            {
+              "method": "MLAE",
+              "p_fail": 0.31666949857887483,
+              "yield_estimate": 0.6833305014211252,
+              "ci": [
+                0.30490468642818824,
+                0.3284343107295614
+              ],
+              "yield_ci": [
+                0.6715656892704386,
+                0.6950953135718118
+              ],
+              "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:encoded",
+              "decision_target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:discrete-float",
+              "decision_ci": [
+                0.30490468642818824,
+                0.3284343107295614
+              ],
+              "decision": "misses modeled target",
+              "alpha": 0.016666666666666666,
+              "elapsed_s": 1.2332537000038428,
+              "seed": 43,
+              "model_evaluations": 0,
+              "oracle_calls": 2304,
+              "interval_method": "MLAE fisher intervals",
+              "quantum": {
+                "p_fail_estimate": 0.31666949857887483,
+                "yield_estimate": 0.6833305014211252,
+                "p_fail_ci_lower": 0.30490468642818824,
+                "p_fail_ci_upper": 0.3284343107295614,
+                "yield_ci_lower": 0.6715656892704386,
+                "yield_ci_upper": 0.6950953135718118,
+                "amplitude_estimate": 0.5627339500855398,
+                "amplitude_ci": [
+                  0.552181751263285,
+                  0.5730918868118458
+                ],
+                "theta_estimate": 0.5976894033168108,
+                "fisher_information": 41406.73327045867,
+                "evaluation_schedule": [
+                  0,
+                  1,
+                  2
+                ],
+                "epsilon_target": 0.05,
+                "alpha": 0.016666666666666666,
+                "confint_method": "fisher",
+                "powers": [
+                  0,
+                  1,
+                  2
+                ],
+                "shots_per_circuit": [
+                  256,
+                  256,
+                  256
+                ],
+                "good_counts": [
+                  74.0,
+                  240.0,
+                  7.0
+                ],
+                "num_oracle_queries": 768,
+                "NA_our_count": 2304,
+                "n_total_qubits": 12,
+                "circuit_depth_raw": 2,
+                "n_acc_qubits": 5,
+                "elapsed_s": 1.2332537000038428,
+                "seed": 43,
+                "backend": "StatevectorSampler (ideal, finite-shot)",
+                "exact_p_fail": 0.3125,
+                "error_vs_exact": 0.004169498578874831,
+                "interval_contains_exact": true,
+                "grover_power_notes": [],
+                "executed_rounds": [
+                  {
+                    "circuit_id": "mlae_round_1_k0",
+                    "k": 0,
+                    "shots": 256,
+                    "counts": {
+                      "0": 182,
+                      "1": 74
+                    },
+                    "good_count": 74.0,
+                    "A_calls": 256,
+                    "A_inverse_calls": 0,
+                    "predicate_calls": 256,
+                    "seed": 43,
+                    "qubits": 12,
+                    "depth": 2083,
+                    "two_qubit_gates": 1462
+                  },
+                  {
+                    "circuit_id": "mlae_round_2_k1",
+                    "k": 1,
+                    "shots": 256,
+                    "counts": {
+                      "1": 240,
+                      "0": 16
+                    },
+                    "good_count": 240.0,
+                    "A_calls": 512,
+                    "A_inverse_calls": 256,
+                    "predicate_calls": 768,
+                    "seed": 43,
+                    "qubits": 12,
+                    "depth": 7377,
+                    "two_qubit_gates": 4950
+                  },
+                  {
+                    "circuit_id": "mlae_round_3_k2",
+                    "k": 2,
+                    "shots": 256,
+                    "counts": {
+                      "0": 249,
+                      "1": 7
+                    },
+                    "good_count": 7.0,
+                    "A_calls": 768,
+                    "A_inverse_calls": 512,
+                    "predicate_calls": 1280,
+                    "seed": 43,
+                    "qubits": 12,
+                    "depth": 12671,
+                    "two_qubit_gates": 8438
+                  }
+                ],
+                "resources": {
+                  "A": {
+                    "qubits": 12,
+                    "depth": 2082,
+                    "two_qubit_gates": 1462
+                  },
+                  "state_preparation": {
+                    "qubits": 6,
+                    "depth": 3,
+                    "two_qubit_gates": 0
+                  },
+                  "basis_gates": [
+                    "cx",
+                    "rz",
+                    "sx",
+                    "x"
+                  ],
+                  "optimization_level": 1,
+                  "hardware_connectivity": "All-to-all abstract basis; no physical-device routing",
+                  "compilation_s": 0.8665861999907065,
+                  "total_shots": 768,
+                  "total_two_qubit_gate_executions": 3801600,
+                  "max_executed_depth": 12671,
+                  "state_preparation_note": "Included inside every A/A-inverse; not a free oracle",
+                  "query_convention": "A and A-inverse each contain one failure predicate; sum shots*(2k+1)",
+                  "library_query_convention": "sum shots*k Grover iterations, excluding initial A"
+                }
+              }
+            }
+          ],
+          "elapsed_s": 3.8692162000079406
+        }
+      },
+      {
+        "step": 3,
+        "reason": "decision resolved",
+        "result": {
+          "schema_version": 2,
+          "scenario": {
+            "label": "Illustrative 65 nm bulk nMOS",
+            "sigma_L_nm": 3.0,
+            "sigma_tox_nm": 0.1,
+            "sigma_vth_mV": 15.0,
+            "I_limit_A": 1.25e-10,
+            "temperature_K": 300.0,
+            "bins": 4,
+            "scale": 16,
+            "max_failure_probability": 0.3,
+            "reduction": 0.25,
+            "alpha": 0.016666666666666666,
+            "epsilon": 0.025,
+            "samples": 4096,
+            "shots": 512,
+            "seed": 44,
+            "quantum": true,
+            "adaptive": false,
+            "compare": false
+          },
+          "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb",
+          "model": {
+            "id": "illustrative-bulk-nmos-v2",
+            "device": {
+              "L0_nm": 65.0,
+              "tox0_nm": 1.8,
+              "Vth0_V": 0.35,
+              "I0_A_per_um": 1e-07,
+              "n_ideality": 1.4,
+              "alpha_L_V_per_nm": 0.0015,
+              "alpha_tox_V_per_nm": 0.008,
+              "I_ref_A": 1e-09
+            },
+            "operating": {
+              "Vds": 1.0,
+              "Vgs": 0.0,
+              "Vbs": 0.0,
+              "temperature_K": 300.0,
+              "W_um": 1.0
+            },
+            "formula": "Ioff = I0*(W/L_um)*exp(-(Vth0 + alpha_L*dL + alpha_tox*dtox + dVth_mV/1000 - Vgs)/(n*kT/q))",
+            "provenance": "Illustrative educational subthreshold expression, not a foundry-calibrated BSIM implementation.",
+            "reference": "https://bsim.berkeley.edu/models/bsim4/",
+            "validation": "Numerical implementation checks only; no independent SPICE or fabrication validation supplied.",
+            "limitations": [
+              "Independent inputs; no correlations.",
+              "Vds and Vbs are metadata only: this model has no drain/body dependence.",
+              "No aging, circuit-level aggregation or overall chip-yield prediction.",
+              "Distribution and device parameters are illustrative.",
+              "Continuous Gaussian tails include physically invalid geometries: only the truncated domain is modeled."
+            ],
+            "distribution": "Independent N(0,sigma), conditioned on all three inputs lying within \u00b13 sigma; equal-mass bins represented by conditional means.",
+            "units": {
+              "sigma_L_nm": "nm",
+              "sigma_tox_nm": "nm",
+              "sigma_vth_mV": "mV",
+              "I_limit_A": "A",
+              "temperature_K": "K"
+            },
+            "failure": "Ioff >= I_limit; equality is failure",
+            "default_scenario": {
+              "label": "Illustrative 65 nm bulk nMOS",
+              "sigma_L_nm": 3.0,
+              "sigma_tox_nm": 0.1,
+              "sigma_vth_mV": 15.0,
+              "I_limit_A": 1.25e-10,
+              "temperature_K": 300.0,
+              "bins": 4,
+              "scale": 8,
+              "max_failure_probability": 0.3,
+              "reduction": 0.25,
+              "alpha": 0.05,
+              "epsilon": 0.05,
+              "samples": 4096,
+              "shots": 256,
+              "seed": 42,
+              "quantum": true,
+              "adaptive": false,
+              "compare": true
+            }
+          },
+          "distribution": {
+            "var_L": {
+              "name": "delta_L",
+              "unit": "nm",
+              "values": [
+                -3.7757848974431365,
+                -0.9711560589373657,
+                0.9711560589373657,
+                3.7757848974431365
+              ],
+              "probabilities": [
+                0.25,
+                0.25,
+                0.25,
+                0.25
+              ],
+              "sigma": 3.0,
+              "truncation_sigma": 3.0,
+              "omitted_tail_mass": 0.002699796063260207,
+              "distribution_source": "Truncated Gaussian, illustrative sigma"
+            },
+            "var_tox": {
+              "name": "delta_tox",
+              "unit": "nm",
+              "values": [
+                -0.1258594965814379,
+                -0.03237186863124552,
+                0.03237186863124552,
+                0.12585949658143789
+              ],
+              "probabilities": [
+                0.25,
+                0.25,
+                0.25,
+                0.25
+              ],
+              "sigma": 0.1,
+              "truncation_sigma": 3.0,
+              "omitted_tail_mass": 0.002699796063260207,
+              "distribution_source": "Truncated Gaussian, illustrative sigma"
+            },
+            "var_vth": {
+              "name": "delta_vth",
+              "unit": "mV",
+              "values": [
+                -18.878924487215677,
+                -4.855780294686828,
+                4.855780294686828,
+                18.878924487215677
+              ],
+              "probabilities": [
+                0.25,
+                0.25,
+                0.25,
+                0.25
+              ],
+              "sigma": 15.0,
+              "truncation_sigma": 3.0,
+              "omitted_tail_mass": 0.002699796063260207,
+              "distribution_source": "Truncated Gaussian, illustrative sigma"
+            }
+          },
+          "execution": "fresh",
+          "reference": {
+            "encoded": 0.3125,
+            "discrete_float": 0.3125,
+            "signed_encoding_difference": 0.0,
+            "states": 64,
+            "preprocessing_s": 0.007589700006064959,
+            "reference_evaluations": 64
+          },
+          "approximation": {
+            "disagreement_mass": 0.0,
+            "score_error_observed": 0.09428511321717892,
+            "score_error_bound": 0.125,
+            "float_probability_bracket": [
+              0.1875,
+              0.375
+            ],
+            "omitted_tail_mass": 0.008077541171971236,
+            "discretization": "Not covered by decision interval; see continuous reference and resolution study.",
+            "physical_model": "Unquantified; illustrative, not fabrication validated.",
+            "rounding": "Python nearest integer (ties to even); threshold ceil(scale*log(limit/Iref)).",
+            "bound_scope": "Exact weighted disagreement on this finite grid; exhaustive validation cost included separately. No scalable shortcut claimed."
+          },
+          "results": [
+            {
+              "method": "Monte Carlo",
+              "p_fail": 0.3134765625,
+              "yield_estimate": 0.6865234375,
+              "ci": [
+                0.2961992072084212,
+                0.33113571585596663
+              ],
+              "yield_ci": [
+                0.6688642841440333,
+                0.7038007927915788
+              ],
+              "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:encoded",
+              "decision_target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:discrete-float",
+              "decision_ci": [
+                0.2961992072084212,
+                0.33113571585596663
+              ],
+              "decision": "unresolved",
+              "alpha": 0.016666666666666666,
+              "elapsed_s": 0.0003541999903973192,
+              "seed": 44,
+              "model_evaluations": 4096,
+              "failures": 1284,
+              "interval_method": "Clopper-Pearson fixed sample"
+            },
+            {
+              "method": "IQAE",
+              "p_fail": 0.3171760842674475,
+              "yield_estimate": 0.6828239157325525,
+              "ci": [
+                0.31037864761681133,
+                0.3239735209180837
+              ],
+              "yield_ci": [
+                0.6760264790819164,
+                0.6896213523831887
+              ],
+              "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:encoded",
+              "decision_target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:discrete-float",
+              "decision_ci": [
+                0.31037864761681133,
+                0.3239735209180837
+              ],
+              "decision": "misses modeled target",
+              "alpha": 0.016666666666666666,
+              "elapsed_s": 1.2465937999950256,
+              "seed": 44,
+              "model_evaluations": 0,
+              "oracle_calls": 5120,
+              "interval_method": "IQAE beta intervals",
+              "quantum": {
+                "p_fail_estimate": 0.3171760842674475,
+                "yield_estimate": 0.6828239157325525,
+                "p_fail_ci_lower": 0.31037864761681133,
+                "p_fail_ci_upper": 0.3239735209180837,
+                "yield_ci_lower": 0.6760264790819164,
+                "yield_ci_upper": 0.6896213523831887,
+                "amplitude_estimate": 0.5631838813988265,
+                "amplitude_ci": [
+                  0.557116368110659,
+                  0.5691867188525077
+                ],
+                "epsilon_target": 0.025,
+                "alpha": 0.016666666666666666,
+                "confint_method": "beta",
+                "powers": [
+                  0,
+                  4
+                ],
+                "shots_per_circuit": [
+                  512,
+                  512
+                ],
+                "num_oracle_queries": 2048,
+                "NA_our_count": 5120,
+                "n_total_qubits": 12,
+                "circuit_depth_raw": 2,
+                "n_acc_qubits": 5,
+                "elapsed_s": 1.2465937999950256,
+                "seed": 44,
+                "backend": "StatevectorSampler (ideal, finite-shot)",
+                "exact_p_fail": 0.3125,
+                "error_vs_exact": 0.004676084267447478,
+                "interval_contains_exact": true,
+                "grover_power_notes": [],
+                "executed_rounds": [
+                  {
+                    "circuit_id": "round_1_k0",
+                    "k": 0,
+                    "shots": 512,
+                    "counts": {
+                      "0": 351,
+                      "1": 161
+                    },
+                    "probability_interval": [
+                      0.2557584378633775,
+                      0.3776254953294203
+                    ],
+                    "A_calls": 512,
+                    "A_inverse_calls": 0,
+                    "predicate_calls": 512,
+                    "seed": 44,
+                    "qubits": 12,
+                    "depth": 2083,
+                    "two_qubit_gates": 1462
+                  },
+                  {
+                    "circuit_id": "round_2_k4",
+                    "k": 4,
+                    "shots": 512,
+                    "counts": {
+                      "0": 198,
+                      "1": 314
+                    },
+                    "probability_interval": [
+                      0.31037864761681133,
+                      0.3239735209180837
+                    ],
+                    "A_calls": 2560,
+                    "A_inverse_calls": 2048,
+                    "predicate_calls": 4608,
+                    "seed": 44,
+                    "qubits": 12,
+                    "depth": 23259,
+                    "two_qubit_gates": 15414
+                  }
+                ],
+                "resources": {
+                  "A": {
+                    "qubits": 12,
+                    "depth": 2082,
+                    "two_qubit_gates": 1462
+                  },
+                  "state_preparation": {
+                    "qubits": 6,
+                    "depth": 3,
+                    "two_qubit_gates": 0
+                  },
+                  "basis_gates": [
+                    "cx",
+                    "rz",
+                    "sx",
+                    "x"
+                  ],
+                  "optimization_level": 1,
+                  "hardware_connectivity": "All-to-all abstract basis; no physical-device routing",
+                  "compilation_s": 0.9293746999901487,
+                  "total_shots": 1024,
+                  "total_two_qubit_gate_executions": 8640512,
+                  "max_executed_depth": 23259,
+                  "state_preparation_note": "Included inside every A/A-inverse; not a free oracle",
+                  "query_convention": "A and A-inverse each contain one failure predicate; sum shots*(2k+1)",
+                  "library_query_convention": "sum shots*k Grover iterations, excluding initial A"
+                }
+              }
+            },
+            {
+              "method": "MLAE",
+              "p_fail": 0.31473335036735633,
+              "yield_estimate": 0.6852666496326436,
+              "ci": [
+                0.3064281013320248,
+                0.32303859940268786
+              ],
+              "yield_ci": [
+                0.6769614005973121,
+                0.6935718986679752
+              ],
+              "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:encoded",
+              "decision_target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:discrete-float",
+              "decision_ci": [
+                0.3064281013320248,
+                0.32303859940268786
+              ],
+              "decision": "misses modeled target",
+              "alpha": 0.016666666666666666,
+              "elapsed_s": 1.2305193000065628,
+              "seed": 44,
+              "model_evaluations": 0,
+              "oracle_calls": 4608,
+              "interval_method": "MLAE fisher intervals",
+              "quantum": {
+                "p_fail_estimate": 0.31473335036735633,
+                "yield_estimate": 0.6852666496326436,
+                "p_fail_ci_lower": 0.3064281013320248,
+                "p_fail_ci_upper": 0.32303859940268786,
+                "yield_ci_lower": 0.6769614005973121,
+                "yield_ci_upper": 0.6935718986679752,
+                "amplitude_estimate": 0.5610110073495496,
+                "amplitude_ci": [
+                  0.5535594831018839,
+                  0.5683648470856444
+                ],
+                "theta_estimate": 0.5956066013597501,
+                "fisher_information": 83087.49090391338,
+                "evaluation_schedule": [
+                  0,
+                  1,
+                  2
+                ],
+                "epsilon_target": 0.025,
+                "alpha": 0.016666666666666666,
+                "confint_method": "fisher",
+                "powers": [
+                  0,
+                  1,
+                  2
+                ],
+                "shots_per_circuit": [
+                  512,
+                  512,
+                  512
+                ],
+                "good_counts": [
+                  161.0,
+                  481.0,
+                  17.0
+                ],
+                "num_oracle_queries": 1536,
+                "NA_our_count": 4608,
+                "n_total_qubits": 12,
+                "circuit_depth_raw": 2,
+                "n_acc_qubits": 5,
+                "elapsed_s": 1.2305193000065628,
+                "seed": 44,
+                "backend": "StatevectorSampler (ideal, finite-shot)",
+                "exact_p_fail": 0.3125,
+                "error_vs_exact": 0.002233350367356335,
+                "interval_contains_exact": true,
+                "grover_power_notes": [],
+                "executed_rounds": [
+                  {
+                    "circuit_id": "mlae_round_1_k0",
+                    "k": 0,
+                    "shots": 512,
+                    "counts": {
+                      "0": 351,
+                      "1": 161
+                    },
+                    "good_count": 161.0,
+                    "A_calls": 512,
+                    "A_inverse_calls": 0,
+                    "predicate_calls": 512,
+                    "seed": 44,
+                    "qubits": 12,
+                    "depth": 2083,
+                    "two_qubit_gates": 1462
+                  },
+                  {
+                    "circuit_id": "mlae_round_2_k1",
+                    "k": 1,
+                    "shots": 512,
+                    "counts": {
+                      "1": 481,
+                      "0": 31
+                    },
+                    "good_count": 481.0,
+                    "A_calls": 1024,
+                    "A_inverse_calls": 512,
+                    "predicate_calls": 1536,
+                    "seed": 44,
+                    "qubits": 12,
+                    "depth": 7377,
+                    "two_qubit_gates": 4950
+                  },
+                  {
+                    "circuit_id": "mlae_round_3_k2",
+                    "k": 2,
+                    "shots": 512,
+                    "counts": {
+                      "0": 495,
+                      "1": 17
+                    },
+                    "good_count": 17.0,
+                    "A_calls": 1536,
+                    "A_inverse_calls": 1024,
+                    "predicate_calls": 2560,
+                    "seed": 44,
+                    "qubits": 12,
+                    "depth": 12671,
+                    "two_qubit_gates": 8438
+                  }
+                ],
+                "resources": {
+                  "A": {
+                    "qubits": 12,
+                    "depth": 2082,
+                    "two_qubit_gates": 1462
+                  },
+                  "state_preparation": {
+                    "qubits": 6,
+                    "depth": 3,
+                    "two_qubit_gates": 0
+                  },
+                  "basis_gates": [
+                    "cx",
+                    "rz",
+                    "sx",
+                    "x"
+                  ],
+                  "optimization_level": 1,
+                  "hardware_connectivity": "All-to-all abstract basis; no physical-device routing",
+                  "compilation_s": 0.8737946999899577,
+                  "total_shots": 1536,
+                  "total_two_qubit_gate_executions": 7603200,
+                  "max_executed_depth": 12671,
+                  "state_preparation_note": "Included inside every A/A-inverse; not a free oracle",
+                  "query_convention": "A and A-inverse each contain one failure predicate; sum shots*(2k+1)",
+                  "library_query_convention": "sum shots*k Grover iterations, excluding initial A"
+                }
+              }
+            }
+          ],
+          "elapsed_s": 4.30220360000385
+        }
+      }
+    ],
+    "result": {
+      "schema_version": 2,
+      "scenario": {
+        "label": "Illustrative 65 nm bulk nMOS",
+        "sigma_L_nm": 3.0,
+        "sigma_tox_nm": 0.1,
+        "sigma_vth_mV": 15.0,
+        "I_limit_A": 1.25e-10,
+        "temperature_K": 300.0,
+        "bins": 4,
+        "scale": 16,
+        "max_failure_probability": 0.3,
+        "reduction": 0.25,
+        "alpha": 0.016666666666666666,
+        "epsilon": 0.025,
+        "samples": 4096,
+        "shots": 512,
+        "seed": 44,
+        "quantum": true,
+        "adaptive": false,
+        "compare": false
+      },
+      "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb",
+      "model": {
+        "id": "illustrative-bulk-nmos-v2",
+        "device": {
+          "L0_nm": 65.0,
+          "tox0_nm": 1.8,
+          "Vth0_V": 0.35,
+          "I0_A_per_um": 1e-07,
+          "n_ideality": 1.4,
+          "alpha_L_V_per_nm": 0.0015,
+          "alpha_tox_V_per_nm": 0.008,
+          "I_ref_A": 1e-09
+        },
+        "operating": {
+          "Vds": 1.0,
+          "Vgs": 0.0,
+          "Vbs": 0.0,
+          "temperature_K": 300.0,
+          "W_um": 1.0
+        },
+        "formula": "Ioff = I0*(W/L_um)*exp(-(Vth0 + alpha_L*dL + alpha_tox*dtox + dVth_mV/1000 - Vgs)/(n*kT/q))",
+        "provenance": "Illustrative educational subthreshold expression, not a foundry-calibrated BSIM implementation.",
+        "reference": "https://bsim.berkeley.edu/models/bsim4/",
+        "validation": "Numerical implementation checks only; no independent SPICE or fabrication validation supplied.",
+        "limitations": [
+          "Independent inputs; no correlations.",
+          "Vds and Vbs are metadata only: this model has no drain/body dependence.",
+          "No aging, circuit-level aggregation or overall chip-yield prediction.",
+          "Distribution and device parameters are illustrative.",
+          "Continuous Gaussian tails include physically invalid geometries: only the truncated domain is modeled."
+        ],
+        "distribution": "Independent N(0,sigma), conditioned on all three inputs lying within \u00b13 sigma; equal-mass bins represented by conditional means.",
+        "units": {
+          "sigma_L_nm": "nm",
+          "sigma_tox_nm": "nm",
+          "sigma_vth_mV": "mV",
+          "I_limit_A": "A",
+          "temperature_K": "K"
+        },
+        "failure": "Ioff >= I_limit; equality is failure",
+        "default_scenario": {
+          "label": "Illustrative 65 nm bulk nMOS",
+          "sigma_L_nm": 3.0,
+          "sigma_tox_nm": 0.1,
+          "sigma_vth_mV": 15.0,
+          "I_limit_A": 1.25e-10,
+          "temperature_K": 300.0,
+          "bins": 4,
+          "scale": 8,
+          "max_failure_probability": 0.3,
+          "reduction": 0.25,
+          "alpha": 0.05,
+          "epsilon": 0.05,
+          "samples": 4096,
+          "shots": 256,
+          "seed": 42,
+          "quantum": true,
+          "adaptive": false,
+          "compare": true
+        }
+      },
+      "distribution": {
+        "var_L": {
+          "name": "delta_L",
+          "unit": "nm",
+          "values": [
+            -3.7757848974431365,
+            -0.9711560589373657,
+            0.9711560589373657,
+            3.7757848974431365
+          ],
+          "probabilities": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "sigma": 3.0,
+          "truncation_sigma": 3.0,
+          "omitted_tail_mass": 0.002699796063260207,
+          "distribution_source": "Truncated Gaussian, illustrative sigma"
+        },
+        "var_tox": {
+          "name": "delta_tox",
+          "unit": "nm",
+          "values": [
+            -0.1258594965814379,
+            -0.03237186863124552,
+            0.03237186863124552,
+            0.12585949658143789
+          ],
+          "probabilities": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "sigma": 0.1,
+          "truncation_sigma": 3.0,
+          "omitted_tail_mass": 0.002699796063260207,
+          "distribution_source": "Truncated Gaussian, illustrative sigma"
+        },
+        "var_vth": {
+          "name": "delta_vth",
+          "unit": "mV",
+          "values": [
+            -18.878924487215677,
+            -4.855780294686828,
+            4.855780294686828,
+            18.878924487215677
+          ],
+          "probabilities": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "sigma": 15.0,
+          "truncation_sigma": 3.0,
+          "omitted_tail_mass": 0.002699796063260207,
+          "distribution_source": "Truncated Gaussian, illustrative sigma"
+        }
+      },
+      "execution": "fresh",
+      "reference": {
+        "encoded": 0.3125,
+        "discrete_float": 0.3125,
+        "signed_encoding_difference": 0.0,
+        "states": 64,
+        "preprocessing_s": 0.007589700006064959,
+        "reference_evaluations": 64
+      },
+      "approximation": {
+        "disagreement_mass": 0.0,
+        "score_error_observed": 0.09428511321717892,
+        "score_error_bound": 0.125,
+        "float_probability_bracket": [
+          0.1875,
+          0.375
+        ],
+        "omitted_tail_mass": 0.008077541171971236,
+        "discretization": "Not covered by decision interval; see continuous reference and resolution study.",
+        "physical_model": "Unquantified; illustrative, not fabrication validated.",
+        "rounding": "Python nearest integer (ties to even); threshold ceil(scale*log(limit/Iref)).",
+        "bound_scope": "Exact weighted disagreement on this finite grid; exhaustive validation cost included separately. No scalable shortcut claimed."
+      },
+      "results": [
+        {
+          "method": "Monte Carlo",
+          "p_fail": 0.3134765625,
+          "yield_estimate": 0.6865234375,
+          "ci": [
+            0.2961992072084212,
+            0.33113571585596663
+          ],
+          "yield_ci": [
+            0.6688642841440333,
+            0.7038007927915788
+          ],
+          "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:encoded",
+          "decision_target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:discrete-float",
+          "decision_ci": [
+            0.2961992072084212,
+            0.33113571585596663
+          ],
+          "decision": "unresolved",
+          "alpha": 0.016666666666666666,
+          "elapsed_s": 0.0003541999903973192,
+          "seed": 44,
+          "model_evaluations": 4096,
+          "failures": 1284,
+          "interval_method": "Clopper-Pearson fixed sample"
+        },
+        {
+          "method": "IQAE",
+          "p_fail": 0.3171760842674475,
+          "yield_estimate": 0.6828239157325525,
+          "ci": [
+            0.31037864761681133,
+            0.3239735209180837
+          ],
+          "yield_ci": [
+            0.6760264790819164,
+            0.6896213523831887
+          ],
+          "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:encoded",
+          "decision_target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:discrete-float",
+          "decision_ci": [
+            0.31037864761681133,
+            0.3239735209180837
+          ],
+          "decision": "misses modeled target",
+          "alpha": 0.016666666666666666,
+          "elapsed_s": 1.2465937999950256,
+          "seed": 44,
+          "model_evaluations": 0,
+          "oracle_calls": 5120,
+          "interval_method": "IQAE beta intervals",
+          "quantum": {
+            "p_fail_estimate": 0.3171760842674475,
+            "yield_estimate": 0.6828239157325525,
+            "p_fail_ci_lower": 0.31037864761681133,
+            "p_fail_ci_upper": 0.3239735209180837,
+            "yield_ci_lower": 0.6760264790819164,
+            "yield_ci_upper": 0.6896213523831887,
+            "amplitude_estimate": 0.5631838813988265,
+            "amplitude_ci": [
+              0.557116368110659,
+              0.5691867188525077
+            ],
+            "epsilon_target": 0.025,
+            "alpha": 0.016666666666666666,
+            "confint_method": "beta",
+            "powers": [
+              0,
+              4
+            ],
+            "shots_per_circuit": [
+              512,
+              512
+            ],
+            "num_oracle_queries": 2048,
+            "NA_our_count": 5120,
+            "n_total_qubits": 12,
+            "circuit_depth_raw": 2,
+            "n_acc_qubits": 5,
+            "elapsed_s": 1.2465937999950256,
+            "seed": 44,
+            "backend": "StatevectorSampler (ideal, finite-shot)",
+            "exact_p_fail": 0.3125,
+            "error_vs_exact": 0.004676084267447478,
+            "interval_contains_exact": true,
+            "grover_power_notes": [],
+            "executed_rounds": [
+              {
+                "circuit_id": "round_1_k0",
+                "k": 0,
+                "shots": 512,
+                "counts": {
+                  "0": 351,
+                  "1": 161
+                },
+                "probability_interval": [
+                  0.2557584378633775,
+                  0.3776254953294203
+                ],
+                "A_calls": 512,
+                "A_inverse_calls": 0,
+                "predicate_calls": 512,
+                "seed": 44,
+                "qubits": 12,
+                "depth": 2083,
+                "two_qubit_gates": 1462
+              },
+              {
+                "circuit_id": "round_2_k4",
+                "k": 4,
+                "shots": 512,
+                "counts": {
+                  "0": 198,
+                  "1": 314
+                },
+                "probability_interval": [
+                  0.31037864761681133,
+                  0.3239735209180837
+                ],
+                "A_calls": 2560,
+                "A_inverse_calls": 2048,
+                "predicate_calls": 4608,
+                "seed": 44,
+                "qubits": 12,
+                "depth": 23259,
+                "two_qubit_gates": 15414
+              }
+            ],
+            "resources": {
+              "A": {
+                "qubits": 12,
+                "depth": 2082,
+                "two_qubit_gates": 1462
+              },
+              "state_preparation": {
+                "qubits": 6,
+                "depth": 3,
+                "two_qubit_gates": 0
+              },
+              "basis_gates": [
+                "cx",
+                "rz",
+                "sx",
+                "x"
+              ],
+              "optimization_level": 1,
+              "hardware_connectivity": "All-to-all abstract basis; no physical-device routing",
+              "compilation_s": 0.9293746999901487,
+              "total_shots": 1024,
+              "total_two_qubit_gate_executions": 8640512,
+              "max_executed_depth": 23259,
+              "state_preparation_note": "Included inside every A/A-inverse; not a free oracle",
+              "query_convention": "A and A-inverse each contain one failure predicate; sum shots*(2k+1)",
+              "library_query_convention": "sum shots*k Grover iterations, excluding initial A"
+            }
+          }
+        },
+        {
+          "method": "MLAE",
+          "p_fail": 0.31473335036735633,
+          "yield_estimate": 0.6852666496326436,
+          "ci": [
+            0.3064281013320248,
+            0.32303859940268786
+          ],
+          "yield_ci": [
+            0.6769614005973121,
+            0.6935718986679752
+          ],
+          "target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:encoded",
+          "decision_target_id": "illustrative-bulk-nmos-v2:a19caf019382fafb:discrete-float",
+          "decision_ci": [
+            0.3064281013320248,
+            0.32303859940268786
+          ],
+          "decision": "misses modeled target",
+          "alpha": 0.016666666666666666,
+          "elapsed_s": 1.2305193000065628,
+          "seed": 44,
+          "model_evaluations": 0,
+          "oracle_calls": 4608,
+          "interval_method": "MLAE fisher intervals",
+          "quantum": {
+            "p_fail_estimate": 0.31473335036735633,
+            "yield_estimate": 0.6852666496326436,
+            "p_fail_ci_lower": 0.3064281013320248,
+            "p_fail_ci_upper": 0.32303859940268786,
+            "yield_ci_lower": 0.6769614005973121,
+            "yield_ci_upper": 0.6935718986679752,
+            "amplitude_estimate": 0.5610110073495496,
+            "amplitude_ci": [
+              0.5535594831018839,
+              0.5683648470856444
+            ],
+            "theta_estimate": 0.5956066013597501,
+            "fisher_information": 83087.49090391338,
+            "evaluation_schedule": [
+              0,
+              1,
+              2
+            ],
+            "epsilon_target": 0.025,
+            "alpha": 0.016666666666666666,
+            "confint_method": "fisher",
+            "powers": [
+              0,
+              1,
+              2
+            ],
+            "shots_per_circuit": [
+              512,
+              512,
+              512
+            ],
+            "good_counts": [
+              161.0,
+              481.0,
+              17.0
+            ],
+            "num_oracle_queries": 1536,
+            "NA_our_count": 4608,
+            "n_total_qubits": 12,
+            "circuit_depth_raw": 2,
+            "n_acc_qubits": 5,
+            "elapsed_s": 1.2305193000065628,
+            "seed": 44,
+            "backend": "StatevectorSampler (ideal, finite-shot)",
+            "exact_p_fail": 0.3125,
+            "error_vs_exact": 0.002233350367356335,
+            "interval_contains_exact": true,
+            "grover_power_notes": [],
+            "executed_rounds": [
+              {
+                "circuit_id": "mlae_round_1_k0",
+                "k": 0,
+                "shots": 512,
+                "counts": {
+                  "0": 351,
+                  "1": 161
+                },
+                "good_count": 161.0,
+                "A_calls": 512,
+                "A_inverse_calls": 0,
+                "predicate_calls": 512,
+                "seed": 44,
+                "qubits": 12,
+                "depth": 2083,
+                "two_qubit_gates": 1462
+              },
+              {
+                "circuit_id": "mlae_round_2_k1",
+                "k": 1,
+                "shots": 512,
+                "counts": {
+                  "1": 481,
+                  "0": 31
+                },
+                "good_count": 481.0,
+                "A_calls": 1024,
+                "A_inverse_calls": 512,
+                "predicate_calls": 1536,
+                "seed": 44,
+                "qubits": 12,
+                "depth": 7377,
+                "two_qubit_gates": 4950
+              },
+              {
+                "circuit_id": "mlae_round_3_k2",
+                "k": 2,
+                "shots": 512,
+                "counts": {
+                  "0": 495,
+                  "1": 17
+                },
+                "good_count": 17.0,
+                "A_calls": 1536,
+                "A_inverse_calls": 1024,
+                "predicate_calls": 2560,
+                "seed": 44,
+                "qubits": 12,
+                "depth": 12671,
+                "two_qubit_gates": 8438
+              }
+            ],
+            "resources": {
+              "A": {
+                "qubits": 12,
+                "depth": 2082,
+                "two_qubit_gates": 1462
+              },
+              "state_preparation": {
+                "qubits": 6,
+                "depth": 3,
+                "two_qubit_gates": 0
+              },
+              "basis_gates": [
+                "cx",
+                "rz",
+                "sx",
+                "x"
+              ],
+              "optimization_level": 1,
+              "hardware_connectivity": "All-to-all abstract basis; no physical-device routing",
+              "compilation_s": 0.8737946999899577,
+              "total_shots": 1536,
+              "total_two_qubit_gate_executions": 7603200,
+              "max_executed_depth": 12671,
+              "state_preparation_note": "Included inside every A/A-inverse; not a free oracle",
+              "query_convention": "A and A-inverse each contain one failure predicate; sum shots*(2k+1)",
+              "library_query_convention": "sum shots*k Grover iterations, excluding initial A"
+            }
+          }
+        }
+      ],
+      "elapsed_s": 4.30220360000385
+    },
+    "family_alpha": 0.05,
+    "stopping": "Bonferroni alpha/3; at most three checks; no sample reuse",
+    "total_oracle_calls": 8704,
+    "total_elapsed_s": 10.284485800017137,
+    "exhausted": false
+  },
+  "fixed": {
+    "schema_version": 2,
+    "scenario": {
+      "label": "Illustrative 65 nm bulk nMOS",
+      "sigma_L_nm": 3.0,
+      "sigma_tox_nm": 0.1,
+      "sigma_vth_mV": 15.0,
+      "I_limit_A": 1.25e-10,
+      "temperature_K": 300.0,
+      "bins": 4,
+      "scale": 32,
+      "max_failure_probability": 0.3,
+      "reduction": 0.25,
+      "alpha": 0.05,
+      "epsilon": 0.02,
+      "samples": 4096,
+      "shots": 256,
+      "seed": 42,
+      "quantum": true,
+      "adaptive": false,
+      "compare": false
+    },
+    "target_id": "illustrative-bulk-nmos-v2:950c977c97670891",
+    "model": {
+      "id": "illustrative-bulk-nmos-v2",
+      "device": {
+        "L0_nm": 65.0,
+        "tox0_nm": 1.8,
+        "Vth0_V": 0.35,
+        "I0_A_per_um": 1e-07,
+        "n_ideality": 1.4,
+        "alpha_L_V_per_nm": 0.0015,
+        "alpha_tox_V_per_nm": 0.008,
+        "I_ref_A": 1e-09
+      },
+      "operating": {
+        "Vds": 1.0,
+        "Vgs": 0.0,
+        "Vbs": 0.0,
+        "temperature_K": 300.0,
+        "W_um": 1.0
+      },
+      "formula": "Ioff = I0*(W/L_um)*exp(-(Vth0 + alpha_L*dL + alpha_tox*dtox + dVth_mV/1000 - Vgs)/(n*kT/q))",
+      "provenance": "Illustrative educational subthreshold expression, not a foundry-calibrated BSIM implementation.",
+      "reference": "https://bsim.berkeley.edu/models/bsim4/",
+      "validation": "Numerical implementation checks only; no independent SPICE or fabrication validation supplied.",
+      "limitations": [
+        "Independent inputs; no correlations.",
+        "Vds and Vbs are metadata only: this model has no drain/body dependence.",
+        "No aging, circuit-level aggregation or overall chip-yield prediction.",
+        "Distribution and device parameters are illustrative.",
+        "Continuous Gaussian tails include physically invalid geometries: only the truncated domain is modeled."
+      ],
+      "distribution": "Independent N(0,sigma), conditioned on all three inputs lying within \u00b13 sigma; equal-mass bins represented by conditional means.",
+      "units": {
+        "sigma_L_nm": "nm",
+        "sigma_tox_nm": "nm",
+        "sigma_vth_mV": "mV",
+        "I_limit_A": "A",
+        "temperature_K": "K"
+      },
+      "failure": "Ioff >= I_limit; equality is failure",
+      "default_scenario": {
+        "label": "Illustrative 65 nm bulk nMOS",
+        "sigma_L_nm": 3.0,
+        "sigma_tox_nm": 0.1,
+        "sigma_vth_mV": 15.0,
+        "I_limit_A": 1.25e-10,
+        "temperature_K": 300.0,
+        "bins": 4,
+        "scale": 8,
+        "max_failure_probability": 0.3,
+        "reduction": 0.25,
+        "alpha": 0.05,
+        "epsilon": 0.05,
+        "samples": 4096,
+        "shots": 256,
+        "seed": 42,
+        "quantum": true,
+        "adaptive": false,
+        "compare": true
+      }
+    },
+    "distribution": {
+      "var_L": {
+        "name": "delta_L",
+        "unit": "nm",
+        "values": [
+          -3.7757848974431365,
+          -0.9711560589373657,
+          0.9711560589373657,
+          3.7757848974431365
+        ],
+        "probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "sigma": 3.0,
+        "truncation_sigma": 3.0,
+        "omitted_tail_mass": 0.002699796063260207,
+        "distribution_source": "Truncated Gaussian, illustrative sigma"
+      },
+      "var_tox": {
+        "name": "delta_tox",
+        "unit": "nm",
+        "values": [
+          -0.1258594965814379,
+          -0.03237186863124552,
+          0.03237186863124552,
+          0.12585949658143789
+        ],
+        "probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "sigma": 0.1,
+        "truncation_sigma": 3.0,
+        "omitted_tail_mass": 0.002699796063260207,
+        "distribution_source": "Truncated Gaussian, illustrative sigma"
+      },
+      "var_vth": {
+        "name": "delta_vth",
+        "unit": "mV",
+        "values": [
+          -18.878924487215677,
+          -4.855780294686828,
+          4.855780294686828,
+          18.878924487215677
+        ],
+        "probabilities": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "sigma": 15.0,
+        "truncation_sigma": 3.0,
+        "omitted_tail_mass": 0.002699796063260207,
+        "distribution_source": "Truncated Gaussian, illustrative sigma"
+      }
+    },
+    "execution": "fresh",
+    "reference": {
+      "encoded": 0.3125,
+      "discrete_float": 0.3125,
+      "signed_encoding_difference": 0.0,
+      "states": 64,
+      "preprocessing_s": 0.00791620000381954,
+      "reference_evaluations": 64
+    },
+    "approximation": {
+      "disagreement_mass": 0.0,
+      "score_error_observed": 0.036061225241625916,
+      "score_error_bound": 0.0625,
+      "float_probability_bracket": [
+        0.25,
+        0.328125
+      ],
+      "omitted_tail_mass": 0.008077541171971236,
+      "discretization": "Not covered by decision interval; see continuous reference and resolution study.",
+      "physical_model": "Unquantified; illustrative, not fabrication validated.",
+      "rounding": "Python nearest integer (ties to even); threshold ceil(scale*log(limit/Iref)).",
+      "bound_scope": "Exact weighted disagreement on this finite grid; exhaustive validation cost included separately. No scalable shortcut claimed."
+    },
+    "results": [
+      {
+        "method": "Monte Carlo",
+        "p_fail": 0.316650390625,
+        "yield_estimate": 0.683349609375,
+        "ci": [
+          0.3024176807736617,
+          0.3311450576578671
+        ],
+        "yield_ci": [
+          0.6688549423421328,
+          0.6975823192263383
+        ],
+        "target_id": "illustrative-bulk-nmos-v2:950c977c97670891:encoded",
+        "decision_target_id": "illustrative-bulk-nmos-v2:950c977c97670891:discrete-float",
+        "decision_ci": [
+          0.3024176807736617,
+          0.3311450576578671
+        ],
+        "decision": "misses modeled target",
+        "alpha": 0.05,
+        "elapsed_s": 0.0005792999872937799,
+        "seed": 42,
+        "model_evaluations": 4096,
+        "failures": 1297,
+        "interval_method": "Clopper-Pearson fixed sample"
+      },
+      {
+        "method": "IQAE",
+        "p_fail": 0.3155633277831328,
+        "yield_estimate": 0.6844366722168672,
+        "ci": [
+          0.3068707297972842,
+          0.32425592576898143
+        ],
+        "yield_ci": [
+          0.6757440742310186,
+          0.6931292702027159
+        ],
+        "target_id": "illustrative-bulk-nmos-v2:950c977c97670891:encoded",
+        "decision_target_id": "illustrative-bulk-nmos-v2:950c977c97670891:discrete-float",
+        "decision_ci": [
+          0.3068707297972842,
+          0.32425592576898143
+        ],
+        "decision": "misses modeled target",
+        "alpha": 0.05,
+        "elapsed_s": 2.6959582999988925,
+        "seed": 42,
+        "model_evaluations": 0,
+        "oracle_calls": 2816,
+        "interval_method": "IQAE beta intervals",
+        "quantum": {
+          "p_fail_estimate": 0.3155633277831328,
+          "yield_estimate": 0.6844366722168672,
+          "p_fail_ci_lower": 0.3068707297972842,
+          "p_fail_ci_upper": 0.32425592576898143,
+          "yield_ci_lower": 0.6757440742310186,
+          "yield_ci_upper": 0.6931292702027159,
+          "amplitude_estimate": 0.5617502361220089,
+          "amplitude_ci": [
+            0.5539591409095839,
+            0.5694347423269689
+          ],
+          "epsilon_target": 0.02,
+          "alpha": 0.05,
+          "confint_method": "beta",
+          "powers": [
+            0,
+            0,
+            4
+          ],
+          "shots_per_circuit": [
+            256,
+            256,
+            256
+          ],
+          "num_oracle_queries": 1024,
+          "NA_our_count": 2816,
+          "n_total_qubits": 13,
+          "circuit_depth_raw": 2,
+          "n_acc_qubits": 6,
+          "elapsed_s": 2.6959582999988925,
+          "seed": 42,
+          "backend": "StatevectorSampler (ideal, finite-shot)",
+          "exact_p_fail": 0.3125,
+          "error_vs_exact": 0.0030633277831327854,
+          "interval_contains_exact": true,
+          "grover_power_notes": [],
+          "executed_rounds": [
+            {
+              "circuit_id": "round_1_k0",
+              "k": 0,
+              "shots": 256,
+              "counts": {
+                "1": 79,
+                "0": 177
+              },
+              "probability_interval": [
+                0.2348625766392481,
+                0.3899484052987859
+              ],
+              "A_calls": 256,
+              "A_inverse_calls": 0,
+              "predicate_calls": 256,
+              "seed": 42,
+              "qubits": 13,
+              "depth": 3292,
+              "two_qubit_gates": 2580
+            },
+            {
+              "circuit_id": "round_2_k0",
+              "k": 0,
+              "shots": 256,
+              "counts": {
+                "1": 79,
+                "0": 177
+              },
+              "probability_interval": [
+                0.2558569264100124,
+                0.3651236659244155
+              ],
+              "A_calls": 256,
+              "A_inverse_calls": 0,
+              "predicate_calls": 256,
+              "seed": 42,
+              "qubits": 13,
+              "depth": 3292,
+              "two_qubit_gates": 2580
+            },
+            {
+              "circuit_id": "round_3_k4",
+              "k": 4,
+              "shots": 256,
+              "counts": {
+                "0": 95,
+                "1": 161
+              },
+              "probability_interval": [
+                0.3068707297972842,
+                0.32425592576898143
+              ],
+              "A_calls": 1280,
+              "A_inverse_calls": 1024,
+              "predicate_calls": 2304,
+              "seed": 42,
+              "qubits": 13,
+              "depth": 35432,
+              "two_qubit_gates": 26084
+            }
+          ],
+          "resources": {
+            "A": {
+              "qubits": 13,
+              "depth": 3291,
+              "two_qubit_gates": 2580
+            },
+            "state_preparation": {
+              "qubits": 6,
+              "depth": 3,
+              "two_qubit_gates": 0
+            },
+            "basis_gates": [
+              "cx",
+              "rz",
+              "sx",
+              "x"
+            ],
+            "optimization_level": 1,
+            "hardware_connectivity": "All-to-all abstract basis; no physical-device routing",
+            "compilation_s": 1.6655018000019481,
+            "total_shots": 768,
+            "total_two_qubit_gate_executions": 7998464,
+            "max_executed_depth": 35432,
+            "state_preparation_note": "Included inside every A/A-inverse; not a free oracle",
+            "query_convention": "A and A-inverse each contain one failure predicate; sum shots*(2k+1)",
+            "library_query_convention": "sum shots*k Grover iterations, excluding initial A"
+          }
+        }
+      },
+      {
+        "method": "MLAE",
+        "p_fail": 0.3055241331213925,
+        "yield_estimate": 0.6944758668786075,
+        "ci": [
+          0.29598639429872275,
+          0.3150618719440622
+        ],
+        "yield_ci": [
+          0.6849381280559378,
+          0.7040136057012772
+        ],
+        "target_id": "illustrative-bulk-nmos-v2:950c977c97670891:encoded",
+        "decision_target_id": "illustrative-bulk-nmos-v2:950c977c97670891:discrete-float",
+        "decision_ci": [
+          0.29598639429872275,
+          0.3150618719440622
+        ],
+        "decision": "unresolved",
+        "alpha": 0.05,
+        "elapsed_s": 2.1061705999891274,
+        "seed": 42,
+        "model_evaluations": 0,
+        "oracle_calls": 2304,
+        "interval_method": "MLAE fisher intervals",
+        "quantum": {
+          "p_fail_estimate": 0.3055241331213925,
+          "yield_estimate": 0.6944758668786075,
+          "p_fail_ci_lower": 0.29598639429872275,
+          "p_fail_ci_upper": 0.3150618719440622,
+          "yield_ci_lower": 0.6849381280559378,
+          "yield_ci_upper": 0.7040136057012772,
+          "amplitude_estimate": 0.5527423750006801,
+          "amplitude_ci": [
+            0.5440463163175749,
+            0.5613037252184081
+          ],
+          "theta_estimate": 0.5856514357727148,
+          "fisher_information": 42228.46844493339,
+          "evaluation_schedule": [
+            0,
+            1,
+            2
+          ],
+          "epsilon_target": 0.02,
+          "alpha": 0.05,
+          "confint_method": "fisher",
+          "powers": [
+            0,
+            1,
+            2
+          ],
+          "shots_per_circuit": [
+            256,
+            256,
+            256
+          ],
+          "good_counts": [
+            79.0,
+            248.0,
+            11.0
+          ],
+          "num_oracle_queries": 768,
+          "NA_our_count": 2304,
+          "n_total_qubits": 13,
+          "circuit_depth_raw": 2,
+          "n_acc_qubits": 6,
+          "elapsed_s": 2.1061705999891274,
+          "seed": 42,
+          "backend": "StatevectorSampler (ideal, finite-shot)",
+          "exact_p_fail": 0.3125,
+          "error_vs_exact": 0.006975866878607517,
+          "interval_contains_exact": true,
+          "grover_power_notes": [],
+          "executed_rounds": [
+            {
+              "circuit_id": "mlae_round_1_k0",
+              "k": 0,
+              "shots": 256,
+              "counts": {
+                "1": 79,
+                "0": 177
+              },
+              "good_count": 79.0,
+              "A_calls": 256,
+              "A_inverse_calls": 0,
+              "predicate_calls": 256,
+              "seed": 42,
+              "qubits": 13,
+              "depth": 3292,
+              "two_qubit_gates": 2580
+            },
+            {
+              "circuit_id": "mlae_round_2_k1",
+              "k": 1,
+              "shots": 256,
+              "counts": {
+                "1": 248,
+                "0": 8
+              },
+              "good_count": 248.0,
+              "A_calls": 512,
+              "A_inverse_calls": 256,
+              "predicate_calls": 768,
+              "seed": 42,
+              "qubits": 13,
+              "depth": 11327,
+              "two_qubit_gates": 8456
+            },
+            {
+              "circuit_id": "mlae_round_3_k2",
+              "k": 2,
+              "shots": 256,
+              "counts": {
+                "0": 245,
+                "1": 11
+              },
+              "good_count": 11.0,
+              "A_calls": 768,
+              "A_inverse_calls": 512,
+              "predicate_calls": 1280,
+              "seed": 42,
+              "qubits": 13,
+              "depth": 19362,
+              "two_qubit_gates": 14332
+            }
+          ],
+          "resources": {
+            "A": {
+              "qubits": 13,
+              "depth": 3291,
+              "two_qubit_gates": 2580
+            },
+            "state_preparation": {
+              "qubits": 6,
+              "depth": 3,
+              "two_qubit_gates": 0
+            },
+            "basis_gates": [
+              "cx",
+              "rz",
+              "sx",
+              "x"
+            ],
+            "optimization_level": 1,
+            "hardware_connectivity": "All-to-all abstract basis; no physical-device routing",
+            "compilation_s": 1.4497584999917308,
+            "total_shots": 768,
+            "total_two_qubit_gate_executions": 6494208,
+            "max_executed_depth": 19362,
+            "state_preparation_note": "Included inside every A/A-inverse; not a free oracle",
+            "query_convention": "A and A-inverse each contain one failure predicate; sum shots*(2k+1)",
+            "library_query_convention": "sum shots*k Grover iterations, excluding initial A"
+          }
+        }
+      }
+    ],
+    "elapsed_s": 7.9502716999995755
+  },
+  "fixed_iqae_calls": 2816,
+  "note": "Same nominal family confidence; different stopping goals. Report costs and decisions without assuming savings."
+}
