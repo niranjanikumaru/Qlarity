@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from .app.routes_critical_paths import router as critical_paths_router
 from .app.routes_timing import router as timing_router
 from .app.workbench import Scenario, model_card, run_experiment
 
@@ -321,6 +322,7 @@ def oracle_verification():
     }
 
 app.include_router(timing_router)
+app.include_router(critical_paths_router)
 
 app.mount('/evidence',StaticFiles(directory=ROOT/'evidence'),name='evidence')
 

@@ -33,8 +33,10 @@ from ..physics.timing import (
     build_variation_marginals,
     evaluate_macro,
     evaluate_signoff,
+    gate_delay_ps,
     select_bottleneck_stages,
     stage_timing_and_leakage,
+    wire_delay_ps,
 )
 
 
@@ -399,20 +401,68 @@ def run_grover_corner_search(
         corner_by_int = {c["state_int"]: c for c in context["corners"]}
         fail_hits = 0
         fail_counts: Dict[int, int] = {}
+        grid = [[0.0 for _ in range(8)] for _ in range(4)]
+        state_probs: List[Dict[str, Any]] = []
         for bitstr, cnt in counts.items():
             st = int(bitstr, 2)
             c = corner_by_int[st]
+            p_meas = cnt / shots
+            grid[c["i_leff"]][c["i_vth"]] = round(p_meas, 5)
+            state_probs.append(
+                {
+                    "state_int": st,
+                    "delta_vth_mV": c["delta_vth_mV"],
+                    "delta_leff_nm": c["delta_leff_nm"],
+                    "prob": round(p_meas, 5),
+                    "fail": c["fail"],
+                    "worst_path": c["worst_path"],
+                    "worst_path_kind": c["worst_path_kind"],
+                }
+            )
             if c["fail"]:
                 fail_hits += cnt
                 fail_counts[st] = fail_counts.get(st, 0) + cnt
+        state_probs.sort(key=lambda x: x["prob"], reverse=True)
         return {
             "hit_rate": fail_hits / shots,
             "fail_counts": fail_counts,
+            "grid": grid,
+            "top_states": state_probs[:6],
             "resources": _transpile_metrics(circ, seed=seed),
         }
 
-    base = _measure_corners(0)
-    amp = _measure_corners(best_k)
+    sweeps = {0: _measure_corners(0), 1: _measure_corners(1), 2: _measure_corners(2)}
+    base = sweeps[0]
+    amp = sweeps[best_k]
+
+    vth_bins = sorted({c["i_vth"]: c["delta_vth_mV"] for c in context["corners"]}.items())
+    leff_bins = sorted({c["i_leff"]: c["delta_leff_nm"] for c in context["corners"]}.items())
+    fail_mask = [[False for _ in range(8)] for _ in range(4)]
+    corner_meta: List[List[Dict[str, Any]]] = [[{} for _ in range(8)] for _ in range(4)]
+    for c in context["corners"]:
+        fail_mask[c["i_leff"]][c["i_vth"]] = bool(c["fail"])
+        corner_meta[c["i_leff"]][c["i_vth"]] = {
+            "delta_vth_mV": c["delta_vth_mV"],
+            "delta_leff_nm": c["delta_leff_nm"],
+            "setup_wns_ps": c["setup_wns_ps"],
+            "hold_wns_ps": c["hold_wns_ps"],
+            "worst_path": c["worst_path"],
+            "worst_path_kind": c["worst_path_kind"],
+            "fail": bool(c["fail"]),
+        }
+
+    baseline_rate_floor = max(base["hit_rate"], 1e-6)
+    iterations_payload = {
+        str(k): {
+            "k": k,
+            "hit_rate": round(sweeps[k]["hit_rate"], 4),
+            "boost_vs_k0": round(sweeps[k]["hit_rate"] / baseline_rate_floor, 2) if p_exact > 0 else 1.0,
+            "grid": sweeps[k]["grid"],
+            "top_states": sweeps[k]["top_states"],
+        }
+        for k in (0, 1, 2)
+    }
+    peak_k = max((1, 2), key=lambda k: sweeps[k]["hit_rate"])
 
     corner_by_int = {c["state_int"]: c for c in context["corners"]}
     top_corners = []
@@ -446,6 +496,14 @@ def run_grover_corner_search(
         "amplified_failure_hit_rate": round(amp["hit_rate"], 4),
         "amplification_gain": round(gain, 2),
         "top_amplified_corners": top_corners,
+        "iteration_sweeps": {
+            "vth_bins_mV": [v for _, v in vth_bins],
+            "leff_bins_nm": [v for _, v in leff_bins],
+            "fail_mask": fail_mask,
+            "corner_meta": corner_meta,
+            "iterations": iterations_payload,
+            "peak_k": peak_k,
+        },
         "circuit_resources": amp["resources"],
     }
 
@@ -766,18 +824,46 @@ def optimize_timing_qaoa(
     final_counts = sampler.run([final_circ], shots=1024).result()[0].data.c.get_counts()
 
     qaoa_best_bits = [0] * n_qubits
+    qaoa_best_bitstring = "0" * n_qubits
     qaoa_best_en = float("inf")
     top_sampled: List[Dict[str, Any]] = []
+    all_shots: List[Tuple[float, str, bool]] = []
     for bitstr, cnt in sorted(final_counts.items(), key=lambda kv: kv[1], reverse=True):
         code = int(bitstr, 2)
         bits = [(code >> i) & 1 for i in range(n_qubits)]
         valid = not any(bits[2 * j] == 1 and bits[2 * j + 1] == 1 for j in range(k_stages))
         en = _eval_qubo(Q, const_offset, bits)
+        all_shots.extend([(en, bitstr, valid)] * cnt)
         if valid and en < qaoa_best_en:
             qaoa_best_en = en
             qaoa_best_bits = bits
+            qaoa_best_bitstring = bitstr
         if len(top_sampled) < 5:
             top_sampled.append({"bitstring": bitstr, "count": cnt, "energy": round(en, 3), "valid": valid})
+
+    all_shots.sort(key=lambda item: item[0])
+    n_shots_total = max(len(all_shots), 1)
+    elite_cutoff = max(1, int(math.ceil(cvar_alpha * n_shots_total)))
+    cvar_mean_en = float(np.mean([s[0] for s in all_shots[:elite_cutoff]]))
+    full_mean_en = float(np.mean([s[0] for s in all_shots]))
+
+    n_buckets = 32
+    sorted_bins: List[Dict[str, Any]] = []
+    for b_idx in range(n_buckets):
+        lo_i = int(b_idx * n_shots_total / n_buckets)
+        hi_i = max(lo_i + 1, int((b_idx + 1) * n_shots_total / n_buckets))
+        chunk = all_shots[lo_i:hi_i]
+        sorted_bins.append(
+            {
+                "bucket": b_idx,
+                "pct_mid": round(100.0 * (b_idx + 0.5) / n_buckets, 1),
+                "mean_energy": round(float(np.mean([x[0] for x in chunk])), 3),
+                "min_energy": round(float(min(x[0] for x in chunk)), 3),
+                "max_energy": round(float(max(x[0] for x in chunk)), 3),
+                "in_cvar_tail": (b_idx + 0.5) / n_buckets <= cvar_alpha + 1e-9,
+                "valid_fraction": round(sum(1 for x in chunk if x[2]) / len(chunk), 3),
+            }
+        )
 
     if not math.isfinite(qaoa_best_en):
         qaoa_best_en = _eval_qubo(Q, const_offset, qaoa_best_bits)
@@ -819,6 +905,16 @@ def optimize_timing_qaoa(
         "greedy_approx_ratio": round(greedy_approx_ratio, 4),
         "baselines": baselines,
         "top_sampled": top_sampled,
+        "cvar_distribution": {
+            "cvar_alpha": cvar_alpha,
+            "total_shots": n_shots_total,
+            "winning_bitstring": qaoa_best_bitstring,
+            "winning_energy": round(qaoa_best_en, 4),
+            "exact_energy": baselines["exact_energy"],
+            "cvar_mean_energy": round(cvar_mean_en, 4),
+            "full_mean_energy": round(full_mean_en, 4),
+            "sorted_bins": sorted_bins,
+        },
         "circuit_resources": qaoa_resources,
         "elapsed_s": round(time.perf_counter() - t0, 4),
     }
@@ -869,26 +965,138 @@ def analyze_and_optimize_timing(
         seed=seed + 100,
     )
 
+    # Stage-level telemetry for interactive DAG topology & tooltips
+    ov_lookup = dict(macro_eff.overflow_map)
+    edit_badges = {
+        CellClass.LVT: "SVT → LVT",
+        CellClass.BUFFER: "+BUF",
+        CellClass.HVT: "SVT → HVT",
+    }
+    stage_details: List[Dict[str, Any]] = []
+    for st_pre, st_post in zip(macro_eff.stages, post_macro.stages):
+        ev_pre = pre_sta["stages"][st_pre.stage_id]
+        ev_post = post_sta["stages"][st_post.stage_id]
+        ov = ov_lookup.get(st_pre.stage_id, st_pre.default_overflow)
+        edited = st_post.cell_class != st_pre.cell_class
+        badge = edit_badges.get(st_post.cell_class, "") if edited else ""
+        stage_details.append(
+            {
+                "stage_id": st_pre.stage_id,
+                "label": st_pre.label,
+                "overflow": round(float(ov), 3),
+                "before_class": st_pre.cell_class.value,
+                "after_class": st_post.cell_class.value,
+                "edited": edited,
+                "edit_badge": badge,
+                "before_gate_delay_ps": round(float(ev_pre["gate_delay_max_ps"]), 2),
+                "before_wire_delay_ps": round(float(ev_pre["wire_delay_ps"]), 2),
+                "before_buffer_delay_ps": round(float(ev_pre["buffer_delay_ps"]), 2),
+                "before_stage_delay_ps": round(float(ev_pre["stage_delay_max_ps"]), 2),
+                "before_leakage_nW": round(float(ev_pre["leakage_nW"]), 4),
+                "after_gate_delay_ps": round(float(ev_post["gate_delay_max_ps"]), 2),
+                "after_wire_delay_ps": round(float(ev_post["wire_delay_ps"]), 2),
+                "after_buffer_delay_ps": round(float(ev_post["buffer_delay_ps"]), 2),
+                "after_stage_delay_ps": round(float(ev_post["stage_delay_max_ps"]), 2),
+                "after_leakage_nW": round(float(ev_post["leakage_nW"]), 4),
+                "delta_delay_ps": round(
+                    float(ev_post["stage_delay_max_ps"] - ev_pre["stage_delay_max_ps"]), 2
+                ),
+            }
+        )
+
+    # Exact signoff corner arrival decomposition for Part B arrival race bars
+    nom_fac = gate_delay_ps(1.0, 1.0, macro_eff.v_dd_V, macro_eff.device.Vth0_V, 0.0, 0.0, 1.35, macro_eff.device)
+    ss_fac = gate_delay_ps(
+        1.0,
+        1.0,
+        macro_eff.v_dd_V,
+        macro_eff.device.Vth0_V,
+        macro_eff.sigma_vth_mV * 1e-3,
+        0.5 * macro_eff.sigma_leff_nm,
+        1.35,
+        macro_eff.device,
+    )
+    ff_fac = gate_delay_ps(
+        1.0,
+        1.0,
+        macro_eff.v_dd_V,
+        macro_eff.device.Vth0_V,
+        -macro_eff.sigma_vth_mV * 1e-3,
+        -0.5 * macro_eff.sigma_leff_nm,
+        1.35,
+        macro_eff.device,
+    )
+    ss_ratio = ss_fac / nom_fac
+    ff_ratio = ff_fac / nom_fac
+
+    path_spec_map = {p.path_id: p for p in macro_eff.paths}
+    pre_stage_map = macro_eff.stage_map()
+    post_stage_map = post_macro.stage_map()
+
+    def _path_arrival(spec, s_map, is_setup: bool) -> Dict[str, float]:
+        dv = macro_eff.sigma_vth_mV if is_setup else -macro_eff.sigma_vth_mV
+        dl = 0.5 * macro_eff.sigma_leff_nm if is_setup else -0.5 * macro_eff.sigma_leff_nm
+        gate_sum = 0.0
+        wire_sum = 0.0
+        buf_sum = 0.0
+        for sid in spec.stage_ids:
+            ev = stage_timing_and_leakage(
+                s_map[sid],
+                v_dd_V=macro_eff.v_dd_V,
+                temperature_K=macro_eff.temperature_K,
+                delta_vth_mV=dv,
+                delta_leff_nm=dl,
+                overflow_override=ov_lookup.get(sid),
+                device=macro_eff.device,
+            )
+            if is_setup:
+                gate_sum += ev["gate_delay_max_ps"]
+                wire_sum += ev["wire_delay_ps"]
+                buf_sum += ev["buffer_delay_ps"]
+            else:
+                # Match stage_timing_and_leakage d_min scaling (0.80 gate, 0.88 wire)
+                gate_sum += 0.80 * ev["gate_delay_max_ps"]
+                wire_sum += 0.88 * ev["wire_delay_ps"]
+                buf_sum += max(0.0, ev["stage_delay_min_ps"] - 0.80 * ev["gate_delay_max_ps"] - 0.88 * ev["wire_delay_ps"])
+        tcq = spec.t_clk_q_max_ps * ss_ratio if is_setup else spec.t_clk_q_min_ps * ff_ratio
+        total = tcq + gate_sum + wire_sum + buf_sum
+        return {
+            "t_clk_q_ps": round(tcq, 2),
+            "gate_delay_ps": round(gate_sum, 2),
+            "wire_delay_ps": round(wire_sum, 2),
+            "buffer_delay_ps": round(buf_sum, 2),
+            "total_arrival_ps": round(total, 2),
+        }
+
     # Build unified path comparison table
     post_paths_map = {p["path_id"]: p for p in post_sta["paths"]}
     action_by_stage = {a["stage_id"]: a["action"] for a in qaoa["applied_actions"]}
     path_table = []
     for p_pre in pre_sta["paths"]:
         p_post = post_paths_map[p_pre["path_id"]]
+        spec = path_spec_map[p_pre["path_id"]]
         path_fixes = [
             f"{sid}: {action_by_stage[sid]}"
             for sid in p_pre["stage_ids"]
             if sid in action_by_stage and action_by_stage[sid] != "SVT (Unchanged)"
         ]
         check = "Setup" if p_pre["dominant_check"] == "setup" else "Hold"
-        before_sl = p_pre["setup_slack_ps"] if check == "Setup" else p_pre["hold_slack_ps"]
-        after_sl = p_post["setup_slack_ps"] if check == "Setup" else p_post["hold_slack_ps"]
+        is_setup = check == "Setup"
+        before_sl = p_pre["setup_slack_ps"] if is_setup else p_pre["hold_slack_ps"]
+        after_sl = p_post["setup_slack_ps"] if is_setup else p_post["hold_slack_ps"]
+        setup_deadline = round(macro_eff.t_clk_ps + spec.t_skew_ps - spec.t_setup_ps, 2)
+        hold_window = round(spec.t_hold_ps + spec.t_skew_ps, 2)
         path_table.append(
             {
                 "path_id": p_pre["path_id"],
                 "label": p_pre["label"],
                 "type": check,
                 "stages": p_pre["stage_ids"],
+                "t_skew_ps": spec.t_skew_ps,
+                "setup_deadline_ps": setup_deadline,
+                "hold_window_ps": hold_window,
+                "before_arrival": _path_arrival(spec, pre_stage_map, is_setup),
+                "after_arrival": _path_arrival(spec, post_stage_map, is_setup),
                 "before_slack_ps": before_sl,
                 "after_slack_ps": after_sl,
                 "delta_slack_ps": round(after_sl - before_sl, 3),
@@ -946,5 +1154,6 @@ def analyze_and_optimize_timing(
         },
         "grover_search": grover,
         "qaoa_optimization": qaoa,
+        "stage_details": stage_details,
         "paths": path_table,
     }

@@ -1,10 +1,11 @@
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Activity, BarChart3, Clock, Cpu, SlidersHorizontal } from "lucide-react";
+import { Activity, BarChart3, Clock, Cpu, GitBranch, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Brand } from "@/components/home/Logo";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Benchmarks } from "@/components/workspace/Benchmarks";
+import { CriticalPathsTab } from "@/components/workspace/CriticalPathsTab";
 import { OracleDialog } from "@/components/workspace/OracleDialog";
 import { ParameterStudio } from "@/components/workspace/ParameterStudio";
 import { TimingClosureTab } from "@/components/workspace/TimingClosureTab";
@@ -159,11 +160,15 @@ function Workspace() {
             <TabsTrigger value="timing" className="gap-2 rounded-full px-4 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
               <Clock className="size-4" /> Timing Closure
             </TabsTrigger>
+            <TabsTrigger value="critical" className="gap-2 rounded-full px-4 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+              <GitBranch className="size-4" /> Critical Paths
+            </TabsTrigger>
           </TabsList>
           <TabsContent value="wafer"><WaferTwin /></TabsContent>
           <TabsContent value="studio"><ParameterStudio /></TabsContent>
           <TabsContent value="bench"><Benchmarks /></TabsContent>
           <TabsContent value="timing"><TimingClosureTab /></TabsContent>
+          <TabsContent value="critical"><CriticalPathsTab /></TabsContent>
         </Tabs>
       </main>
     </div>

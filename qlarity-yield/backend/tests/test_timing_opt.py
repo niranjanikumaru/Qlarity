@@ -109,6 +109,12 @@ class TestQuantumTimingClosure:
         assert g["amplified_failure_hit_rate"] > g["baseline_failure_hit_rate"]
         assert q["qaoa_approx_ratio"] >= 0.85
 
+        # Optional visual telemetry fields for TimingClosureTab UI
+        assert set(g["iteration_sweeps"]["iterations"].keys()) == {"0", "1", "2"}
+        assert len(q["cvar_distribution"]["sorted_bins"]) == 32
+        assert len(rep["stage_details"]) == 12
+        assert "before_arrival" in rep["paths"][0] and "after_arrival" in rep["paths"][0]
+
 
 class TestTimingAPIRoutes:
 

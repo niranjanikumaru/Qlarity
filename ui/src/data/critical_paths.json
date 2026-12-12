@@ -1,0 +1,3371 @@
+{
+  "default_preset": "balanced_setup_hold",
+  "default_grover_k": 2,
+  "presets": [
+    {
+      "id": "balanced_setup_hold",
+      "name": "Balanced Setup & Hold",
+      "description": "Setup violations on ALU/Crossbar paired with short-path hold races on Bypass & Tag paths.",
+      "t_clk_ps": 574.0,
+      "i_leak_limit_nW": 7.5
+    },
+    {
+      "id": "litho_gate_length_drift",
+      "name": "Gate-Length & Congestion Drift",
+      "description": "Lithographic delta-Leff drift and dense routing congestion driving late arrival setup failures.",
+      "t_clk_ps": 672.0,
+      "i_leak_limit_nW": 7.5
+    },
+    {
+      "id": "clock_tree_skew_stress",
+      "name": "Clock-Skew Hold Stress",
+      "description": "Elevated capture clock skew and fast-Vth silicon stressing minimum-delay hold margins.",
+      "t_clk_ps": 538.0,
+      "i_leak_limit_nW": 7.5
+    }
+  ],
+  "runs": {
+    "balanced_setup_hold": {
+      "1": {
+        "preset_id": "balanced_setup_hold",
+        "preset_name": "Balanced Setup & Hold",
+        "t_clk_ps": 574.0,
+        "i_leak_limit_nW": 7.5,
+        "before_summary": {
+          "setup_violations": 1,
+          "hold_violations": 2,
+          "setup_wns_ps": -22.5,
+          "hold_wns_ps": -3.95,
+          "min_setup_slack_ps": -22.5,
+          "min_hold_slack_ps": -3.95,
+          "total_leakage_nW": 0.144
+        },
+        "after_summary": {
+          "setup_violations": 0,
+          "hold_violations": 0,
+          "setup_wns_ps": 0.0,
+          "hold_wns_ps": 0.0,
+          "min_setup_slack_ps": 29.51,
+          "min_hold_slack_ps": 30.27,
+          "total_leakage_nW": 0.1574,
+          "within_leakage_budget": true,
+          "new_cross_violations": 0
+        },
+        "setup_root_cause": [
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 46.0,
+            "avg_ps_impact": 71.05
+          },
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 32.6,
+            "avg_ps_impact": 48.83
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 17.2,
+            "avg_ps_impact": 25.31
+          },
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 4.2,
+            "avg_ps_impact": 6.06
+          }
+        ],
+        "hold_root_cause": [
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 58.9,
+            "avg_ps_impact": 27.65
+          },
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 24.2,
+            "avg_ps_impact": 11.51
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 15.0,
+            "avg_ps_impact": 7.05
+          },
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 1.9,
+            "avg_ps_impact": 0.86
+          }
+        ],
+        "grover_boost": {
+          "setup_p0": 0.123,
+          "setup_p_amplified": 0.7446,
+          "setup_boost_x": 6.05,
+          "hold_p0": 0.0918,
+          "hold_p_amplified": 0.6641,
+          "hold_boost_x": 7.23,
+          "setup_marked_states": 30,
+          "hold_marked_states": 25
+        },
+        "top_amplified_corners": {
+          "setup": [
+            {
+              "bitstring": "00111110",
+              "summary": "+3\u03c3 \u0394L_eff | +1\u03c3 \u0394V_th | +60% Wire RC | -15ps Skew",
+              "slack_ps": -73.45,
+              "grover_samples": 67,
+              "grover_share_pct": 3.27,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "01111111",
+              "summary": "+3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +60% Wire RC | 0ps Skew",
+              "slack_ps": -97.12,
+              "grover_samples": 61,
+              "grover_share_pct": 2.98,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "00110111",
+              "summary": "-1\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +60% Wire RC | -15ps Skew",
+              "slack_ps": -13.75,
+              "grover_samples": 57,
+              "grover_share_pct": 2.78,
+              "worst_path": "Crossbar_Long"
+            }
+          ],
+          "hold": [
+            {
+              "bitstring": "11100100",
+              "summary": "-1\u03c3 \u0394L_eff | -3\u03c3 \u0394V_th | +35% Wire RC | +30ps Skew",
+              "slack_ps": -6.61,
+              "grover_samples": 64,
+              "grover_share_pct": 3.12,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11110000",
+              "summary": "-3\u03c3 \u0394L_eff | -3\u03c3 \u0394V_th | +60% Wire RC | +30ps Skew",
+              "slack_ps": -10.92,
+              "grover_samples": 63,
+              "grover_share_pct": 3.08,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11100010",
+              "summary": "-3\u03c3 \u0394L_eff | +1\u03c3 \u0394V_th | +35% Wire RC | +30ps Skew",
+              "slack_ps": -3.22,
+              "grover_samples": 62,
+              "grover_share_pct": 3.03,
+              "worst_path": "Bypass_Short"
+            }
+          ]
+        },
+        "circuit_metrics": {
+          "num_qubits": 8,
+          "grover_iterations": 1,
+          "two_qubit_gate_count": 435,
+          "transpiled_depth": 722
+        },
+        "eco_summary": {
+          "qaoa_qubits": 8,
+          "chosen_actions": {
+            "ST_ALU_CRY": "SVT",
+            "ST_XBAR_SW": "WIRE_BUFFER",
+            "ST_BYP_IN": "DELAY_BUFFER",
+            "ST_TAG_CMP": "SVT"
+          },
+          "new_cross_violations": 0
+        },
+        "stages": [
+          {
+            "stage_id": "ST_ALU_PRE",
+            "label": "ALU_Precharge",
+            "col": 0,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 84.51,
+            "before_wire_delay_ps": 44.0,
+            "before_delay_ps": 128.52,
+            "after_gate_delay_ps": 84.51,
+            "after_wire_delay_ps": 44.0,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 128.52,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_MAC_PP",
+            "label": "MAC_PartialProd",
+            "col": 0,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 80.82,
+            "before_wire_delay_ps": 40.22,
+            "before_delay_ps": 121.04,
+            "after_gate_delay_ps": 80.82,
+            "after_wire_delay_ps": 40.22,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 121.04,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_XBAR_IN",
+            "label": "Crossbar_Ingress",
+            "col": 0,
+            "row": 2,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 50.93,
+            "before_wire_delay_ps": 104.47,
+            "before_delay_ps": 155.4,
+            "after_gate_delay_ps": 50.93,
+            "after_wire_delay_ps": 104.47,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 155.4,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_BYP_IN",
+            "label": "Bypass_Mux_In",
+            "col": 0,
+            "row": 3,
+            "edited": true,
+            "eco_action": "DELAY_BUFFER",
+            "eco_badge": "+BUF",
+            "eco_label": "Delay Buffer Insertion",
+            "before_gate_delay_ps": 18.68,
+            "before_wire_delay_ps": 12.82,
+            "before_delay_ps": 31.5,
+            "after_gate_delay_ps": 19.34,
+            "after_wire_delay_ps": 12.82,
+            "after_buffer_delay_ps": 38.0,
+            "after_delay_ps": 70.16,
+            "delta_delay_ps": 38.66,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0114
+          },
+          {
+            "stage_id": "ST_ALU_CRY",
+            "label": "ALU_Carry",
+            "col": 1,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 104.66,
+            "before_wire_delay_ps": 55.93,
+            "before_delay_ps": 160.59,
+            "after_gate_delay_ps": 104.66,
+            "after_wire_delay_ps": 55.93,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 160.59,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_MAC_CSA",
+            "label": "MAC_Compress",
+            "col": 1,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 93.72,
+            "before_wire_delay_ps": 47.88,
+            "before_delay_ps": 141.6,
+            "after_gate_delay_ps": 93.72,
+            "after_wire_delay_ps": 47.88,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 141.6,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_XBAR_SW",
+            "label": "Crossbar_Switch",
+            "col": 1,
+            "row": 2,
+            "edited": true,
+            "eco_action": "WIRE_BUFFER",
+            "eco_badge": "Wire Buf",
+            "eco_label": "Repeater Wire Buffer",
+            "before_gate_delay_ps": 56.75,
+            "before_wire_delay_ps": 127.97,
+            "before_delay_ps": 184.72,
+            "after_gate_delay_ps": 51.74,
+            "after_wire_delay_ps": 61.43,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 113.17,
+            "delta_delay_ps": -71.55,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0308
+          },
+          {
+            "stage_id": "ST_TAG_CMP",
+            "label": "Cache_Tag_Cmp",
+            "col": 1,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 19.72,
+            "before_wire_delay_ps": 12.82,
+            "before_delay_ps": 32.54,
+            "after_gate_delay_ps": 19.72,
+            "after_wire_delay_ps": 12.82,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 32.54,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_ALU_SUM",
+            "label": "ALU_Sum_Out",
+            "col": 2,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 76.72,
+            "before_wire_delay_ps": 42.43,
+            "before_delay_ps": 119.15,
+            "after_gate_delay_ps": 76.72,
+            "after_wire_delay_ps": 42.43,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 119.15,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_HOLD_TAP",
+            "label": "Shared_Hold_Tap",
+            "col": 2,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 20.72,
+            "before_wire_delay_ps": 14.24,
+            "before_delay_ps": 34.96,
+            "after_gate_delay_ps": 20.72,
+            "after_wire_delay_ps": 14.24,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 34.96,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          }
+        ],
+        "paths": [
+          {
+            "path_id": "Crossbar_Long",
+            "label": "Crossbar_Long",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_XBAR_SW",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "SETUP_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Routing Congestion (Wire RC)",
+            "before_setup_slack_ps": -22.5,
+            "after_setup_slack_ps": 49.05,
+            "before_hold_slack_ps": 229.56,
+            "after_hold_slack_ps": 186.83,
+            "before_slack_ps": -22.5,
+            "after_slack_ps": 49.05,
+            "applied_fixes": [
+              "Wire Buf"
+            ],
+            "before_gate_delay_ps": 184.4,
+            "before_wire_delay_ps": 274.87,
+            "after_gate_delay_ps": 179.39,
+            "after_wire_delay_ps": 208.33,
+            "closed": true
+          },
+          {
+            "path_id": "Bypass_Short",
+            "label": "Bypass_Short",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 393.31,
+            "after_setup_slack_ps": 354.65,
+            "before_hold_slack_ps": -3.95,
+            "after_hold_slack_ps": 30.27,
+            "before_slack_ps": -3.95,
+            "after_slack_ps": 30.27,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 39.4,
+            "before_wire_delay_ps": 27.06,
+            "after_gate_delay_ps": 40.06,
+            "after_wire_delay_ps": 27.06,
+            "closed": true
+          },
+          {
+            "path_id": "Cache_Tag_Fast",
+            "label": "Cache_Tag_Fast",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 392.73,
+            "after_setup_slack_ps": 354.07,
+            "before_hold_slack_ps": -2.23,
+            "after_hold_slack_ps": 31.99,
+            "before_slack_ps": -2.23,
+            "after_slack_ps": 31.99,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 38.4,
+            "before_wire_delay_ps": 25.64,
+            "after_gate_delay_ps": 39.06,
+            "after_wire_delay_ps": 25.64,
+            "closed": true
+          },
+          {
+            "path_id": "ALU_Carry",
+            "label": "ALU_Carry",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_ALU_CRY",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 29.51,
+            "after_setup_slack_ps": 29.51,
+            "before_hold_slack_ps": 179.91,
+            "after_hold_slack_ps": 179.91,
+            "before_slack_ps": 29.51,
+            "after_slack_ps": 29.51,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 265.89,
+            "before_wire_delay_ps": 142.36,
+            "after_gate_delay_ps": 265.89,
+            "after_wire_delay_ps": 142.36,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Bypass_Mid",
+            "label": "MAC_Bypass_Mid",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 295.77,
+            "after_setup_slack_ps": 295.77,
+            "before_hold_slack_ps": 45.86,
+            "after_hold_slack_ps": 45.86,
+            "before_slack_ps": 45.86,
+            "after_slack_ps": 45.86,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 101.54,
+            "before_wire_delay_ps": 54.46,
+            "after_gate_delay_ps": 101.54,
+            "after_wire_delay_ps": 54.46,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Accum",
+            "label": "MAC_Accum",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_MAC_CSA",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 56.98,
+            "after_setup_slack_ps": 56.98,
+            "before_hold_slack_ps": 165.76,
+            "after_hold_slack_ps": 165.76,
+            "before_slack_ps": 56.98,
+            "after_slack_ps": 56.98,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 251.26,
+            "before_wire_delay_ps": 130.53,
+            "after_gate_delay_ps": 251.26,
+            "after_wire_delay_ps": 130.53,
+            "closed": true
+          },
+          {
+            "path_id": "Xbar_Fast_Ctrl",
+            "label": "Xbar_Fast_Ctrl",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 257.83,
+            "after_setup_slack_ps": 257.83,
+            "before_hold_slack_ps": 78.04,
+            "after_hold_slack_ps": 78.04,
+            "before_slack_ps": 78.04,
+            "after_slack_ps": 78.04,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 70.65,
+            "before_wire_delay_ps": 117.29,
+            "after_gate_delay_ps": 70.65,
+            "after_wire_delay_ps": 117.29,
+            "closed": true
+          },
+          {
+            "path_id": "Shared_Mux_Path",
+            "label": "Shared_Mux_Path",
+            "check_kind": "Setup + Hold",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_MAC_CSA",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "DUAL_CONSTRAINED",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Shared Setup/Hold Branch",
+            "before_setup_slack_ps": 148.69,
+            "after_setup_slack_ps": 148.69,
+            "before_hold_slack_ps": 114.75,
+            "after_hold_slack_ps": 114.75,
+            "before_slack_ps": 114.75,
+            "after_slack_ps": 114.75,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 198.95,
+            "before_wire_delay_ps": 106.12,
+            "after_gate_delay_ps": 198.95,
+            "after_wire_delay_ps": 106.12,
+            "closed": true
+          }
+        ]
+      },
+      "2": {
+        "preset_id": "balanced_setup_hold",
+        "preset_name": "Balanced Setup & Hold",
+        "t_clk_ps": 574.0,
+        "i_leak_limit_nW": 7.5,
+        "before_summary": {
+          "setup_violations": 1,
+          "hold_violations": 2,
+          "setup_wns_ps": -22.5,
+          "hold_wns_ps": -3.95,
+          "min_setup_slack_ps": -22.5,
+          "min_hold_slack_ps": -3.95,
+          "total_leakage_nW": 0.144
+        },
+        "after_summary": {
+          "setup_violations": 0,
+          "hold_violations": 0,
+          "setup_wns_ps": 0.0,
+          "hold_wns_ps": 0.0,
+          "min_setup_slack_ps": 29.51,
+          "min_hold_slack_ps": 30.27,
+          "total_leakage_nW": 0.1574,
+          "within_leakage_budget": true,
+          "new_cross_violations": 0
+        },
+        "setup_root_cause": [
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 45.9,
+            "avg_ps_impact": 70.61
+          },
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 32.9,
+            "avg_ps_impact": 49.07
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 17.1,
+            "avg_ps_impact": 25.06
+          },
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 4.1,
+            "avg_ps_impact": 5.95
+          }
+        ],
+        "hold_root_cause": [
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 58.9,
+            "avg_ps_impact": 27.52
+          },
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 24.3,
+            "avg_ps_impact": 11.51
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 14.9,
+            "avg_ps_impact": 7.01
+          },
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 1.9,
+            "avg_ps_impact": 0.89
+          }
+        ],
+        "grover_boost": {
+          "setup_p0": 0.123,
+          "setup_p_amplified": 0.9692,
+          "setup_boost_x": 7.88,
+          "hold_p0": 0.0918,
+          "hold_p_amplified": 0.999,
+          "hold_boost_x": 10.88,
+          "setup_marked_states": 30,
+          "hold_marked_states": 25
+        },
+        "top_amplified_corners": {
+          "setup": [
+            {
+              "bitstring": "00111101",
+              "summary": "+3\u03c3 \u0394L_eff | -1\u03c3 \u0394V_th | +60% Wire RC | -15ps Skew",
+              "slack_ps": -42.33,
+              "grover_samples": 82,
+              "grover_share_pct": 4.0,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "01011111",
+              "summary": "+3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +15% Wire RC | 0ps Skew",
+              "slack_ps": -8.77,
+              "grover_samples": 81,
+              "grover_share_pct": 3.96,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "01111110",
+              "summary": "+3\u03c3 \u0394L_eff | +1\u03c3 \u0394V_th | +60% Wire RC | 0ps Skew",
+              "slack_ps": -58.45,
+              "grover_samples": 77,
+              "grover_share_pct": 3.76,
+              "worst_path": "Crossbar_Long"
+            }
+          ],
+          "hold": [
+            {
+              "bitstring": "11110000",
+              "summary": "-3\u03c3 \u0394L_eff | -3\u03c3 \u0394V_th | +60% Wire RC | +30ps Skew",
+              "slack_ps": -10.92,
+              "grover_samples": 92,
+              "grover_share_pct": 4.49,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11100100",
+              "summary": "-1\u03c3 \u0394L_eff | -3\u03c3 \u0394V_th | +35% Wire RC | +30ps Skew",
+              "slack_ps": -6.61,
+              "grover_samples": 92,
+              "grover_share_pct": 4.49,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11010000",
+              "summary": "-3\u03c3 \u0394L_eff | -3\u03c3 \u0394V_th | +15% Wire RC | +30ps Skew",
+              "slack_ps": -18.4,
+              "grover_samples": 89,
+              "grover_share_pct": 4.35,
+              "worst_path": "Bypass_Short"
+            }
+          ]
+        },
+        "circuit_metrics": {
+          "num_qubits": 8,
+          "grover_iterations": 2,
+          "two_qubit_gate_count": 869,
+          "transpiled_depth": 1440
+        },
+        "eco_summary": {
+          "qaoa_qubits": 8,
+          "chosen_actions": {
+            "ST_ALU_CRY": "SVT",
+            "ST_XBAR_SW": "WIRE_BUFFER",
+            "ST_BYP_IN": "DELAY_BUFFER",
+            "ST_TAG_CMP": "SVT"
+          },
+          "new_cross_violations": 0
+        },
+        "stages": [
+          {
+            "stage_id": "ST_ALU_PRE",
+            "label": "ALU_Precharge",
+            "col": 0,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 84.51,
+            "before_wire_delay_ps": 44.0,
+            "before_delay_ps": 128.52,
+            "after_gate_delay_ps": 84.51,
+            "after_wire_delay_ps": 44.0,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 128.52,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_MAC_PP",
+            "label": "MAC_PartialProd",
+            "col": 0,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 80.82,
+            "before_wire_delay_ps": 40.22,
+            "before_delay_ps": 121.04,
+            "after_gate_delay_ps": 80.82,
+            "after_wire_delay_ps": 40.22,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 121.04,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_XBAR_IN",
+            "label": "Crossbar_Ingress",
+            "col": 0,
+            "row": 2,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 50.93,
+            "before_wire_delay_ps": 104.47,
+            "before_delay_ps": 155.4,
+            "after_gate_delay_ps": 50.93,
+            "after_wire_delay_ps": 104.47,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 155.4,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_BYP_IN",
+            "label": "Bypass_Mux_In",
+            "col": 0,
+            "row": 3,
+            "edited": true,
+            "eco_action": "DELAY_BUFFER",
+            "eco_badge": "+BUF",
+            "eco_label": "Delay Buffer Insertion",
+            "before_gate_delay_ps": 18.68,
+            "before_wire_delay_ps": 12.82,
+            "before_delay_ps": 31.5,
+            "after_gate_delay_ps": 19.34,
+            "after_wire_delay_ps": 12.82,
+            "after_buffer_delay_ps": 38.0,
+            "after_delay_ps": 70.16,
+            "delta_delay_ps": 38.66,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0114
+          },
+          {
+            "stage_id": "ST_ALU_CRY",
+            "label": "ALU_Carry",
+            "col": 1,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 104.66,
+            "before_wire_delay_ps": 55.93,
+            "before_delay_ps": 160.59,
+            "after_gate_delay_ps": 104.66,
+            "after_wire_delay_ps": 55.93,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 160.59,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_MAC_CSA",
+            "label": "MAC_Compress",
+            "col": 1,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 93.72,
+            "before_wire_delay_ps": 47.88,
+            "before_delay_ps": 141.6,
+            "after_gate_delay_ps": 93.72,
+            "after_wire_delay_ps": 47.88,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 141.6,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_XBAR_SW",
+            "label": "Crossbar_Switch",
+            "col": 1,
+            "row": 2,
+            "edited": true,
+            "eco_action": "WIRE_BUFFER",
+            "eco_badge": "Wire Buf",
+            "eco_label": "Repeater Wire Buffer",
+            "before_gate_delay_ps": 56.75,
+            "before_wire_delay_ps": 127.97,
+            "before_delay_ps": 184.72,
+            "after_gate_delay_ps": 51.74,
+            "after_wire_delay_ps": 61.43,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 113.17,
+            "delta_delay_ps": -71.55,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0308
+          },
+          {
+            "stage_id": "ST_TAG_CMP",
+            "label": "Cache_Tag_Cmp",
+            "col": 1,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 19.72,
+            "before_wire_delay_ps": 12.82,
+            "before_delay_ps": 32.54,
+            "after_gate_delay_ps": 19.72,
+            "after_wire_delay_ps": 12.82,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 32.54,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_ALU_SUM",
+            "label": "ALU_Sum_Out",
+            "col": 2,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 76.72,
+            "before_wire_delay_ps": 42.43,
+            "before_delay_ps": 119.15,
+            "after_gate_delay_ps": 76.72,
+            "after_wire_delay_ps": 42.43,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 119.15,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          },
+          {
+            "stage_id": "ST_HOLD_TAP",
+            "label": "Shared_Hold_Tap",
+            "col": 2,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 20.72,
+            "before_wire_delay_ps": 14.24,
+            "before_delay_ps": 34.96,
+            "after_gate_delay_ps": 20.72,
+            "after_wire_delay_ps": 14.24,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 34.96,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0144,
+            "after_leakage_nW": 0.0144
+          }
+        ],
+        "paths": [
+          {
+            "path_id": "Crossbar_Long",
+            "label": "Crossbar_Long",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_XBAR_SW",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "SETUP_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Routing Congestion (Wire RC)",
+            "before_setup_slack_ps": -22.5,
+            "after_setup_slack_ps": 49.05,
+            "before_hold_slack_ps": 229.56,
+            "after_hold_slack_ps": 186.83,
+            "before_slack_ps": -22.5,
+            "after_slack_ps": 49.05,
+            "applied_fixes": [
+              "Wire Buf"
+            ],
+            "before_gate_delay_ps": 184.4,
+            "before_wire_delay_ps": 274.87,
+            "after_gate_delay_ps": 179.39,
+            "after_wire_delay_ps": 208.33,
+            "closed": true
+          },
+          {
+            "path_id": "Bypass_Short",
+            "label": "Bypass_Short",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 393.31,
+            "after_setup_slack_ps": 354.65,
+            "before_hold_slack_ps": -3.95,
+            "after_hold_slack_ps": 30.27,
+            "before_slack_ps": -3.95,
+            "after_slack_ps": 30.27,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 39.4,
+            "before_wire_delay_ps": 27.06,
+            "after_gate_delay_ps": 40.06,
+            "after_wire_delay_ps": 27.06,
+            "closed": true
+          },
+          {
+            "path_id": "Cache_Tag_Fast",
+            "label": "Cache_Tag_Fast",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 392.73,
+            "after_setup_slack_ps": 354.07,
+            "before_hold_slack_ps": -2.23,
+            "after_hold_slack_ps": 31.99,
+            "before_slack_ps": -2.23,
+            "after_slack_ps": 31.99,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 38.4,
+            "before_wire_delay_ps": 25.64,
+            "after_gate_delay_ps": 39.06,
+            "after_wire_delay_ps": 25.64,
+            "closed": true
+          },
+          {
+            "path_id": "ALU_Carry",
+            "label": "ALU_Carry",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_ALU_CRY",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 29.51,
+            "after_setup_slack_ps": 29.51,
+            "before_hold_slack_ps": 179.91,
+            "after_hold_slack_ps": 179.91,
+            "before_slack_ps": 29.51,
+            "after_slack_ps": 29.51,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 265.89,
+            "before_wire_delay_ps": 142.36,
+            "after_gate_delay_ps": 265.89,
+            "after_wire_delay_ps": 142.36,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Bypass_Mid",
+            "label": "MAC_Bypass_Mid",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 295.77,
+            "after_setup_slack_ps": 295.77,
+            "before_hold_slack_ps": 45.86,
+            "after_hold_slack_ps": 45.86,
+            "before_slack_ps": 45.86,
+            "after_slack_ps": 45.86,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 101.54,
+            "before_wire_delay_ps": 54.46,
+            "after_gate_delay_ps": 101.54,
+            "after_wire_delay_ps": 54.46,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Accum",
+            "label": "MAC_Accum",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_MAC_CSA",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 56.98,
+            "after_setup_slack_ps": 56.98,
+            "before_hold_slack_ps": 165.76,
+            "after_hold_slack_ps": 165.76,
+            "before_slack_ps": 56.98,
+            "after_slack_ps": 56.98,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 251.26,
+            "before_wire_delay_ps": 130.53,
+            "after_gate_delay_ps": 251.26,
+            "after_wire_delay_ps": 130.53,
+            "closed": true
+          },
+          {
+            "path_id": "Xbar_Fast_Ctrl",
+            "label": "Xbar_Fast_Ctrl",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 257.83,
+            "after_setup_slack_ps": 257.83,
+            "before_hold_slack_ps": 78.04,
+            "after_hold_slack_ps": 78.04,
+            "before_slack_ps": 78.04,
+            "after_slack_ps": 78.04,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 70.65,
+            "before_wire_delay_ps": 117.29,
+            "after_gate_delay_ps": 70.65,
+            "after_wire_delay_ps": 117.29,
+            "closed": true
+          },
+          {
+            "path_id": "Shared_Mux_Path",
+            "label": "Shared_Mux_Path",
+            "check_kind": "Setup + Hold",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_MAC_CSA",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "DUAL_CONSTRAINED",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Shared Setup/Hold Branch",
+            "before_setup_slack_ps": 148.69,
+            "after_setup_slack_ps": 148.69,
+            "before_hold_slack_ps": 114.75,
+            "after_hold_slack_ps": 114.75,
+            "before_slack_ps": 114.75,
+            "after_slack_ps": 114.75,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 198.95,
+            "before_wire_delay_ps": 106.12,
+            "after_gate_delay_ps": 198.95,
+            "after_wire_delay_ps": 106.12,
+            "closed": true
+          }
+        ]
+      }
+    },
+    "litho_gate_length_drift": {
+      "1": {
+        "preset_id": "litho_gate_length_drift",
+        "preset_name": "Gate-Length & Congestion Drift",
+        "t_clk_ps": 672.0,
+        "i_leak_limit_nW": 7.5,
+        "before_summary": {
+          "setup_violations": 1,
+          "hold_violations": 2,
+          "setup_wns_ps": -15.68,
+          "hold_wns_ps": -3.2,
+          "min_setup_slack_ps": -15.68,
+          "min_hold_slack_ps": -3.2,
+          "total_leakage_nW": 0.299
+        },
+        "after_summary": {
+          "setup_violations": 0,
+          "hold_violations": 0,
+          "setup_wns_ps": 0.0,
+          "hold_wns_ps": 0.0,
+          "min_setup_slack_ps": 50.99,
+          "min_hold_slack_ps": 30.98,
+          "total_leakage_nW": 0.3269,
+          "within_leakage_budget": true,
+          "new_cross_violations": 0
+        },
+        "setup_root_cause": [
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 60.2,
+            "avg_ps_impact": 130.79
+          },
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 34.0,
+            "avg_ps_impact": 76.92
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 3.2,
+            "avg_ps_impact": 6.74
+          },
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 2.6,
+            "avg_ps_impact": 5.4
+          }
+        ],
+        "hold_root_cause": [
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 52.2,
+            "avg_ps_impact": 27.13
+          },
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 41.5,
+            "avg_ps_impact": 21.74
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 4.1,
+            "avg_ps_impact": 2.13
+          },
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 2.2,
+            "avg_ps_impact": 1.11
+          }
+        ],
+        "grover_boost": {
+          "setup_p0": 0.1489,
+          "setup_p_amplified": 0.8247,
+          "setup_boost_x": 5.54,
+          "hold_p0": 0.0991,
+          "hold_p_amplified": 0.6787,
+          "hold_boost_x": 6.85,
+          "setup_marked_states": 36,
+          "hold_marked_states": 26
+        },
+        "top_amplified_corners": {
+          "setup": [
+            {
+              "bitstring": "10101111",
+              "summary": "+3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +35% Wire RC | +15ps Skew",
+              "slack_ps": -45.29,
+              "grover_samples": 59,
+              "grover_share_pct": 2.88,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "00111111",
+              "summary": "+3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +60% Wire RC | -15ps Skew",
+              "slack_ps": -135.17,
+              "grover_samples": 54,
+              "grover_share_pct": 2.64,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "00111110",
+              "summary": "+3\u03c3 \u0394L_eff | +1\u03c3 \u0394V_th | +60% Wire RC | -15ps Skew",
+              "slack_ps": -115.99,
+              "grover_samples": 54,
+              "grover_share_pct": 2.64,
+              "worst_path": "Crossbar_Long"
+            }
+          ],
+          "hold": [
+            {
+              "bitstring": "11100011",
+              "summary": "-3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +35% Wire RC | +30ps Skew",
+              "slack_ps": -7.17,
+              "grover_samples": 62,
+              "grover_share_pct": 3.03,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11010000",
+              "summary": "-3\u03c3 \u0394L_eff | -3\u03c3 \u0394V_th | +15% Wire RC | +30ps Skew",
+              "slack_ps": -18.17,
+              "grover_samples": 60,
+              "grover_share_pct": 2.93,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11100010",
+              "summary": "-3\u03c3 \u0394L_eff | +1\u03c3 \u0394V_th | +35% Wire RC | +30ps Skew",
+              "slack_ps": -9.68,
+              "grover_samples": 60,
+              "grover_share_pct": 2.93,
+              "worst_path": "Bypass_Short"
+            }
+          ]
+        },
+        "circuit_metrics": {
+          "num_qubits": 8,
+          "grover_iterations": 1,
+          "two_qubit_gate_count": 435,
+          "transpiled_depth": 719
+        },
+        "eco_summary": {
+          "qaoa_qubits": 8,
+          "chosen_actions": {
+            "ST_ALU_CRY": "SVT",
+            "ST_XBAR_SW": "WIRE_BUFFER",
+            "ST_BYP_IN": "DELAY_BUFFER",
+            "ST_TAG_CMP": "SVT"
+          },
+          "new_cross_violations": 0
+        },
+        "stages": [
+          {
+            "stage_id": "ST_ALU_PRE",
+            "label": "ALU_Precharge",
+            "col": 0,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 99.54,
+            "before_wire_delay_ps": 53.68,
+            "before_delay_ps": 153.22,
+            "after_gate_delay_ps": 99.54,
+            "after_wire_delay_ps": 53.68,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 153.22,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_MAC_PP",
+            "label": "MAC_PartialProd",
+            "col": 0,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 95.19,
+            "before_wire_delay_ps": 49.07,
+            "before_delay_ps": 144.26,
+            "after_gate_delay_ps": 95.19,
+            "after_wire_delay_ps": 49.07,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 144.26,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_XBAR_IN",
+            "label": "Crossbar_Ingress",
+            "col": 0,
+            "row": 2,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 59.99,
+            "before_wire_delay_ps": 127.45,
+            "before_delay_ps": 187.44,
+            "after_gate_delay_ps": 59.99,
+            "after_wire_delay_ps": 127.45,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 187.44,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_BYP_IN",
+            "label": "Bypass_Mux_In",
+            "col": 0,
+            "row": 3,
+            "edited": true,
+            "eco_action": "DELAY_BUFFER",
+            "eco_badge": "+BUF",
+            "eco_label": "Delay Buffer Insertion",
+            "before_gate_delay_ps": 22.0,
+            "before_wire_delay_ps": 15.64,
+            "before_delay_ps": 37.64,
+            "after_gate_delay_ps": 22.75,
+            "after_wire_delay_ps": 15.64,
+            "after_buffer_delay_ps": 38.0,
+            "after_delay_ps": 76.39,
+            "delta_delay_ps": 38.75,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0237
+          },
+          {
+            "stage_id": "ST_ALU_CRY",
+            "label": "ALU_Carry",
+            "col": 1,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 123.27,
+            "before_wire_delay_ps": 68.23,
+            "before_delay_ps": 191.51,
+            "after_gate_delay_ps": 123.27,
+            "after_wire_delay_ps": 68.23,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 191.51,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_MAC_CSA",
+            "label": "MAC_Compress",
+            "col": 1,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 110.38,
+            "before_wire_delay_ps": 58.41,
+            "before_delay_ps": 168.8,
+            "after_gate_delay_ps": 110.38,
+            "after_wire_delay_ps": 58.41,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 168.8,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_XBAR_SW",
+            "label": "Crossbar_Switch",
+            "col": 1,
+            "row": 2,
+            "edited": true,
+            "eco_action": "WIRE_BUFFER",
+            "eco_badge": "Wire Buf",
+            "eco_label": "Repeater Wire Buffer",
+            "before_gate_delay_ps": 66.83,
+            "before_wire_delay_ps": 156.13,
+            "before_delay_ps": 222.96,
+            "after_gate_delay_ps": 61.06,
+            "after_wire_delay_ps": 74.94,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 136.0,
+            "delta_delay_ps": -86.96,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.064
+          },
+          {
+            "stage_id": "ST_TAG_CMP",
+            "label": "Cache_Tag_Cmp",
+            "col": 1,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 23.23,
+            "before_wire_delay_ps": 15.64,
+            "before_delay_ps": 38.87,
+            "after_gate_delay_ps": 23.23,
+            "after_wire_delay_ps": 15.64,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 38.87,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_ALU_SUM",
+            "label": "ALU_Sum_Out",
+            "col": 2,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 90.36,
+            "before_wire_delay_ps": 51.77,
+            "before_delay_ps": 142.12,
+            "after_gate_delay_ps": 90.36,
+            "after_wire_delay_ps": 51.77,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 142.12,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_HOLD_TAP",
+            "label": "Shared_Hold_Tap",
+            "col": 2,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 24.4,
+            "before_wire_delay_ps": 17.38,
+            "before_delay_ps": 41.78,
+            "after_gate_delay_ps": 24.4,
+            "after_wire_delay_ps": 17.38,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 41.78,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          }
+        ],
+        "paths": [
+          {
+            "path_id": "Crossbar_Long",
+            "label": "Crossbar_Long",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_XBAR_SW",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "SETUP_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Gate Length (\u0394L_eff)",
+            "before_setup_slack_ps": -15.68,
+            "after_setup_slack_ps": 71.28,
+            "before_hold_slack_ps": 252.41,
+            "after_hold_slack_ps": 201.03,
+            "before_slack_ps": -15.68,
+            "after_slack_ps": 71.28,
+            "applied_fixes": [
+              "Wire Buf"
+            ],
+            "before_gate_delay_ps": 217.18,
+            "before_wire_delay_ps": 335.35,
+            "after_gate_delay_ps": 211.41,
+            "after_wire_delay_ps": 254.16,
+            "closed": true
+          },
+          {
+            "path_id": "Bypass_Short",
+            "label": "Bypass_Short",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 480.42,
+            "after_setup_slack_ps": 441.67,
+            "before_hold_slack_ps": -3.2,
+            "after_hold_slack_ps": 30.98,
+            "before_slack_ps": -3.2,
+            "after_slack_ps": 30.98,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 46.4,
+            "before_wire_delay_ps": 33.02,
+            "after_gate_delay_ps": 47.15,
+            "after_wire_delay_ps": 33.02,
+            "closed": true
+          },
+          {
+            "path_id": "Cache_Tag_Fast",
+            "label": "Cache_Tag_Fast",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 480.33,
+            "after_setup_slack_ps": 441.58,
+            "before_hold_slack_ps": -1.59,
+            "after_hold_slack_ps": 32.59,
+            "before_slack_ps": -1.59,
+            "after_slack_ps": 32.59,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 45.23,
+            "before_wire_delay_ps": 31.28,
+            "after_gate_delay_ps": 45.98,
+            "after_wire_delay_ps": 31.28,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Bypass_Mid",
+            "label": "MAC_Bypass_Mid",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 365.8,
+            "after_setup_slack_ps": 365.8,
+            "before_hold_slack_ps": 45.44,
+            "after_hold_slack_ps": 45.44,
+            "before_slack_ps": 45.44,
+            "after_slack_ps": 45.44,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 119.59,
+            "before_wire_delay_ps": 66.45,
+            "after_gate_delay_ps": 119.59,
+            "after_wire_delay_ps": 66.45,
+            "closed": true
+          },
+          {
+            "path_id": "ALU_Carry",
+            "label": "ALU_Carry",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_ALU_CRY",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 50.99,
+            "after_setup_slack_ps": 50.99,
+            "before_hold_slack_ps": 178.46,
+            "after_hold_slack_ps": 178.46,
+            "before_slack_ps": 50.99,
+            "after_slack_ps": 50.99,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 313.17,
+            "before_wire_delay_ps": 173.68,
+            "after_gate_delay_ps": 313.17,
+            "after_wire_delay_ps": 173.68,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Accum",
+            "label": "MAC_Accum",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_MAC_CSA",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 83.66,
+            "after_setup_slack_ps": 83.66,
+            "before_hold_slack_ps": 163.87,
+            "after_hold_slack_ps": 163.87,
+            "before_slack_ps": 83.66,
+            "after_slack_ps": 83.66,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 295.93,
+            "before_wire_delay_ps": 159.25,
+            "after_gate_delay_ps": 295.93,
+            "after_wire_delay_ps": 159.25,
+            "closed": true
+          },
+          {
+            "path_id": "Xbar_Fast_Ctrl",
+            "label": "Xbar_Fast_Ctrl",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 319.53,
+            "after_setup_slack_ps": 319.53,
+            "before_hold_slack_ps": 88.53,
+            "after_hold_slack_ps": 88.53,
+            "before_slack_ps": 88.53,
+            "after_slack_ps": 88.53,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 83.22,
+            "before_wire_delay_ps": 143.09,
+            "after_gate_delay_ps": 83.22,
+            "after_wire_delay_ps": 143.09,
+            "closed": true
+          },
+          {
+            "path_id": "Shared_Mux_Path",
+            "label": "Shared_Mux_Path",
+            "check_kind": "Setup + Hold",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_MAC_CSA",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "DUAL_CONSTRAINED",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Shared Setup/Hold Branch",
+            "before_setup_slack_ps": 190.04,
+            "after_setup_slack_ps": 190.04,
+            "before_hold_slack_ps": 113.66,
+            "after_hold_slack_ps": 113.66,
+            "before_slack_ps": 113.66,
+            "after_slack_ps": 113.66,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 234.32,
+            "before_wire_delay_ps": 129.47,
+            "after_gate_delay_ps": 234.32,
+            "after_wire_delay_ps": 129.47,
+            "closed": true
+          }
+        ]
+      },
+      "2": {
+        "preset_id": "litho_gate_length_drift",
+        "preset_name": "Gate-Length & Congestion Drift",
+        "t_clk_ps": 672.0,
+        "i_leak_limit_nW": 7.5,
+        "before_summary": {
+          "setup_violations": 1,
+          "hold_violations": 2,
+          "setup_wns_ps": -15.68,
+          "hold_wns_ps": -3.2,
+          "min_setup_slack_ps": -15.68,
+          "min_hold_slack_ps": -3.2,
+          "total_leakage_nW": 0.299
+        },
+        "after_summary": {
+          "setup_violations": 0,
+          "hold_violations": 0,
+          "setup_wns_ps": 0.0,
+          "hold_wns_ps": 0.0,
+          "min_setup_slack_ps": 50.99,
+          "min_hold_slack_ps": 30.98,
+          "total_leakage_nW": 0.3269,
+          "within_leakage_budget": true,
+          "new_cross_violations": 0
+        },
+        "setup_root_cause": [
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 60.3,
+            "avg_ps_impact": 131.01
+          },
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 33.9,
+            "avg_ps_impact": 76.6
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 3.2,
+            "avg_ps_impact": 6.71
+          },
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 2.6,
+            "avg_ps_impact": 5.44
+          }
+        ],
+        "hold_root_cause": [
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 52.0,
+            "avg_ps_impact": 27.05
+          },
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 41.7,
+            "avg_ps_impact": 21.84
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 3.9,
+            "avg_ps_impact": 2.03
+          },
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 2.4,
+            "avg_ps_impact": 1.17
+          }
+        ],
+        "grover_boost": {
+          "setup_p0": 0.1489,
+          "setup_p_amplified": 0.874,
+          "setup_boost_x": 5.87,
+          "hold_p0": 0.0991,
+          "hold_p_amplified": 0.9961,
+          "hold_boost_x": 10.05,
+          "setup_marked_states": 36,
+          "hold_marked_states": 26
+        },
+        "top_amplified_corners": {
+          "setup": [
+            {
+              "bitstring": "10101111",
+              "summary": "+3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +35% Wire RC | +15ps Skew",
+              "slack_ps": -45.29,
+              "grover_samples": 61,
+              "grover_share_pct": 2.98,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "00111111",
+              "summary": "+3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +60% Wire RC | -15ps Skew",
+              "slack_ps": -135.17,
+              "grover_samples": 59,
+              "grover_share_pct": 2.88,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "00011110",
+              "summary": "+3\u03c3 \u0394L_eff | +1\u03c3 \u0394V_th | +15% Wire RC | -15ps Skew",
+              "slack_ps": -8.21,
+              "grover_samples": 58,
+              "grover_share_pct": 2.83,
+              "worst_path": "Crossbar_Long"
+            }
+          ],
+          "hold": [
+            {
+              "bitstring": "11000011",
+              "summary": "-3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | 0% Wire RC | +30ps Skew",
+              "slack_ps": -14.26,
+              "grover_samples": 94,
+              "grover_share_pct": 4.59,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11100011",
+              "summary": "-3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +35% Wire RC | +30ps Skew",
+              "slack_ps": -7.17,
+              "grover_samples": 92,
+              "grover_share_pct": 4.49,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11010011",
+              "summary": "-3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +15% Wire RC | +30ps Skew",
+              "slack_ps": -11.22,
+              "grover_samples": 88,
+              "grover_share_pct": 4.3,
+              "worst_path": "Bypass_Short"
+            }
+          ]
+        },
+        "circuit_metrics": {
+          "num_qubits": 8,
+          "grover_iterations": 2,
+          "two_qubit_gate_count": 869,
+          "transpiled_depth": 1434
+        },
+        "eco_summary": {
+          "qaoa_qubits": 8,
+          "chosen_actions": {
+            "ST_ALU_CRY": "SVT",
+            "ST_XBAR_SW": "WIRE_BUFFER",
+            "ST_BYP_IN": "DELAY_BUFFER",
+            "ST_TAG_CMP": "SVT"
+          },
+          "new_cross_violations": 0
+        },
+        "stages": [
+          {
+            "stage_id": "ST_ALU_PRE",
+            "label": "ALU_Precharge",
+            "col": 0,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 99.54,
+            "before_wire_delay_ps": 53.68,
+            "before_delay_ps": 153.22,
+            "after_gate_delay_ps": 99.54,
+            "after_wire_delay_ps": 53.68,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 153.22,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_MAC_PP",
+            "label": "MAC_PartialProd",
+            "col": 0,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 95.19,
+            "before_wire_delay_ps": 49.07,
+            "before_delay_ps": 144.26,
+            "after_gate_delay_ps": 95.19,
+            "after_wire_delay_ps": 49.07,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 144.26,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_XBAR_IN",
+            "label": "Crossbar_Ingress",
+            "col": 0,
+            "row": 2,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 59.99,
+            "before_wire_delay_ps": 127.45,
+            "before_delay_ps": 187.44,
+            "after_gate_delay_ps": 59.99,
+            "after_wire_delay_ps": 127.45,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 187.44,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_BYP_IN",
+            "label": "Bypass_Mux_In",
+            "col": 0,
+            "row": 3,
+            "edited": true,
+            "eco_action": "DELAY_BUFFER",
+            "eco_badge": "+BUF",
+            "eco_label": "Delay Buffer Insertion",
+            "before_gate_delay_ps": 22.0,
+            "before_wire_delay_ps": 15.64,
+            "before_delay_ps": 37.64,
+            "after_gate_delay_ps": 22.75,
+            "after_wire_delay_ps": 15.64,
+            "after_buffer_delay_ps": 38.0,
+            "after_delay_ps": 76.39,
+            "delta_delay_ps": 38.75,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0237
+          },
+          {
+            "stage_id": "ST_ALU_CRY",
+            "label": "ALU_Carry",
+            "col": 1,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 123.27,
+            "before_wire_delay_ps": 68.23,
+            "before_delay_ps": 191.51,
+            "after_gate_delay_ps": 123.27,
+            "after_wire_delay_ps": 68.23,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 191.51,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_MAC_CSA",
+            "label": "MAC_Compress",
+            "col": 1,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 110.38,
+            "before_wire_delay_ps": 58.41,
+            "before_delay_ps": 168.8,
+            "after_gate_delay_ps": 110.38,
+            "after_wire_delay_ps": 58.41,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 168.8,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_XBAR_SW",
+            "label": "Crossbar_Switch",
+            "col": 1,
+            "row": 2,
+            "edited": true,
+            "eco_action": "WIRE_BUFFER",
+            "eco_badge": "Wire Buf",
+            "eco_label": "Repeater Wire Buffer",
+            "before_gate_delay_ps": 66.83,
+            "before_wire_delay_ps": 156.13,
+            "before_delay_ps": 222.96,
+            "after_gate_delay_ps": 61.06,
+            "after_wire_delay_ps": 74.94,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 136.0,
+            "delta_delay_ps": -86.96,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.064
+          },
+          {
+            "stage_id": "ST_TAG_CMP",
+            "label": "Cache_Tag_Cmp",
+            "col": 1,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 23.23,
+            "before_wire_delay_ps": 15.64,
+            "before_delay_ps": 38.87,
+            "after_gate_delay_ps": 23.23,
+            "after_wire_delay_ps": 15.64,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 38.87,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_ALU_SUM",
+            "label": "ALU_Sum_Out",
+            "col": 2,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 90.36,
+            "before_wire_delay_ps": 51.77,
+            "before_delay_ps": 142.12,
+            "after_gate_delay_ps": 90.36,
+            "after_wire_delay_ps": 51.77,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 142.12,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          },
+          {
+            "stage_id": "ST_HOLD_TAP",
+            "label": "Shared_Hold_Tap",
+            "col": 2,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 24.4,
+            "before_wire_delay_ps": 17.38,
+            "before_delay_ps": 41.78,
+            "after_gate_delay_ps": 24.4,
+            "after_wire_delay_ps": 17.38,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 41.78,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0299,
+            "after_leakage_nW": 0.0299
+          }
+        ],
+        "paths": [
+          {
+            "path_id": "Crossbar_Long",
+            "label": "Crossbar_Long",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_XBAR_SW",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "SETUP_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Gate Length (\u0394L_eff)",
+            "before_setup_slack_ps": -15.68,
+            "after_setup_slack_ps": 71.28,
+            "before_hold_slack_ps": 252.41,
+            "after_hold_slack_ps": 201.03,
+            "before_slack_ps": -15.68,
+            "after_slack_ps": 71.28,
+            "applied_fixes": [
+              "Wire Buf"
+            ],
+            "before_gate_delay_ps": 217.18,
+            "before_wire_delay_ps": 335.35,
+            "after_gate_delay_ps": 211.41,
+            "after_wire_delay_ps": 254.16,
+            "closed": true
+          },
+          {
+            "path_id": "Bypass_Short",
+            "label": "Bypass_Short",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 480.42,
+            "after_setup_slack_ps": 441.67,
+            "before_hold_slack_ps": -3.2,
+            "after_hold_slack_ps": 30.98,
+            "before_slack_ps": -3.2,
+            "after_slack_ps": 30.98,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 46.4,
+            "before_wire_delay_ps": 33.02,
+            "after_gate_delay_ps": 47.15,
+            "after_wire_delay_ps": 33.02,
+            "closed": true
+          },
+          {
+            "path_id": "Cache_Tag_Fast",
+            "label": "Cache_Tag_Fast",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 480.33,
+            "after_setup_slack_ps": 441.58,
+            "before_hold_slack_ps": -1.59,
+            "after_hold_slack_ps": 32.59,
+            "before_slack_ps": -1.59,
+            "after_slack_ps": 32.59,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 45.23,
+            "before_wire_delay_ps": 31.28,
+            "after_gate_delay_ps": 45.98,
+            "after_wire_delay_ps": 31.28,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Bypass_Mid",
+            "label": "MAC_Bypass_Mid",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 365.8,
+            "after_setup_slack_ps": 365.8,
+            "before_hold_slack_ps": 45.44,
+            "after_hold_slack_ps": 45.44,
+            "before_slack_ps": 45.44,
+            "after_slack_ps": 45.44,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 119.59,
+            "before_wire_delay_ps": 66.45,
+            "after_gate_delay_ps": 119.59,
+            "after_wire_delay_ps": 66.45,
+            "closed": true
+          },
+          {
+            "path_id": "ALU_Carry",
+            "label": "ALU_Carry",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_ALU_CRY",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 50.99,
+            "after_setup_slack_ps": 50.99,
+            "before_hold_slack_ps": 178.46,
+            "after_hold_slack_ps": 178.46,
+            "before_slack_ps": 50.99,
+            "after_slack_ps": 50.99,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 313.17,
+            "before_wire_delay_ps": 173.68,
+            "after_gate_delay_ps": 313.17,
+            "after_wire_delay_ps": 173.68,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Accum",
+            "label": "MAC_Accum",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_MAC_CSA",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 83.66,
+            "after_setup_slack_ps": 83.66,
+            "before_hold_slack_ps": 163.87,
+            "after_hold_slack_ps": 163.87,
+            "before_slack_ps": 83.66,
+            "after_slack_ps": 83.66,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 295.93,
+            "before_wire_delay_ps": 159.25,
+            "after_gate_delay_ps": 295.93,
+            "after_wire_delay_ps": 159.25,
+            "closed": true
+          },
+          {
+            "path_id": "Xbar_Fast_Ctrl",
+            "label": "Xbar_Fast_Ctrl",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 319.53,
+            "after_setup_slack_ps": 319.53,
+            "before_hold_slack_ps": 88.53,
+            "after_hold_slack_ps": 88.53,
+            "before_slack_ps": 88.53,
+            "after_slack_ps": 88.53,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 83.22,
+            "before_wire_delay_ps": 143.09,
+            "after_gate_delay_ps": 83.22,
+            "after_wire_delay_ps": 143.09,
+            "closed": true
+          },
+          {
+            "path_id": "Shared_Mux_Path",
+            "label": "Shared_Mux_Path",
+            "check_kind": "Setup + Hold",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_MAC_CSA",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "DUAL_CONSTRAINED",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Shared Setup/Hold Branch",
+            "before_setup_slack_ps": 190.04,
+            "after_setup_slack_ps": 190.04,
+            "before_hold_slack_ps": 113.66,
+            "after_hold_slack_ps": 113.66,
+            "before_slack_ps": 113.66,
+            "after_slack_ps": 113.66,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 234.32,
+            "before_wire_delay_ps": 129.47,
+            "after_gate_delay_ps": 234.32,
+            "after_wire_delay_ps": 129.47,
+            "closed": true
+          }
+        ]
+      }
+    },
+    "clock_tree_skew_stress": {
+      "1": {
+        "preset_id": "clock_tree_skew_stress",
+        "preset_name": "Clock-Skew Hold Stress",
+        "t_clk_ps": 538.0,
+        "i_leak_limit_nW": 7.5,
+        "before_summary": {
+          "setup_violations": 1,
+          "hold_violations": 2,
+          "setup_wns_ps": -8.27,
+          "hold_wns_ps": -7.58,
+          "min_setup_slack_ps": -8.27,
+          "min_hold_slack_ps": -7.58,
+          "total_leakage_nW": 0.111
+        },
+        "after_summary": {
+          "setup_violations": 0,
+          "hold_violations": 0,
+          "setup_wns_ps": 0.0,
+          "hold_wns_ps": 0.0,
+          "min_setup_slack_ps": 42.23,
+          "min_hold_slack_ps": 26.67,
+          "total_leakage_nW": 0.1213,
+          "within_leakage_budget": true,
+          "new_cross_violations": 0
+        },
+        "setup_root_cause": [
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 54.4,
+            "avg_ps_impact": 71.65
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 33.8,
+            "avg_ps_impact": 44.78
+          },
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 7.3,
+            "avg_ps_impact": 9.47
+          },
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 4.5,
+            "avg_ps_impact": 5.89
+          }
+        ],
+        "hold_root_cause": [
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 67.5,
+            "avg_ps_impact": 27.37
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 22.8,
+            "avg_ps_impact": 9.34
+          },
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 7.6,
+            "avg_ps_impact": 3.02
+          },
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 2.1,
+            "avg_ps_impact": 0.82
+          }
+        ],
+        "grover_boost": {
+          "setup_p0": 0.1196,
+          "setup_p_amplified": 0.7163,
+          "setup_boost_x": 5.99,
+          "hold_p0": 0.1611,
+          "hold_p_amplified": 0.8813,
+          "hold_boost_x": 5.47,
+          "setup_marked_states": 28,
+          "hold_marked_states": 40
+        },
+        "top_amplified_corners": {
+          "setup": [
+            {
+              "bitstring": "00111111",
+              "summary": "+3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +60% Wire RC | -15ps Skew",
+              "slack_ps": -80.59,
+              "grover_samples": 64,
+              "grover_share_pct": 3.12,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "10111111",
+              "summary": "+3\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +60% Wire RC | +15ps Skew",
+              "slack_ps": -50.59,
+              "grover_samples": 61,
+              "grover_share_pct": 2.98,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "00111110",
+              "summary": "+3\u03c3 \u0394L_eff | +1\u03c3 \u0394V_th | +60% Wire RC | -15ps Skew",
+              "slack_ps": -36.77,
+              "grover_samples": 61,
+              "grover_share_pct": 2.98,
+              "worst_path": "Crossbar_Long"
+            }
+          ],
+          "hold": [
+            {
+              "bitstring": "11000000",
+              "summary": "-3\u03c3 \u0394L_eff | -3\u03c3 \u0394V_th | 0% Wire RC | +30ps Skew",
+              "slack_ps": -23.03,
+              "grover_samples": 57,
+              "grover_share_pct": 2.78,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11000100",
+              "summary": "-1\u03c3 \u0394L_eff | -3\u03c3 \u0394V_th | 0% Wire RC | +30ps Skew",
+              "slack_ps": -19.6,
+              "grover_samples": 53,
+              "grover_share_pct": 2.59,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11001100",
+              "summary": "+3\u03c3 \u0394L_eff | -3\u03c3 \u0394V_th | 0% Wire RC | +30ps Skew",
+              "slack_ps": -12.56,
+              "grover_samples": 52,
+              "grover_share_pct": 2.54,
+              "worst_path": "Bypass_Short"
+            }
+          ]
+        },
+        "circuit_metrics": {
+          "num_qubits": 8,
+          "grover_iterations": 1,
+          "two_qubit_gate_count": 433,
+          "transpiled_depth": 706
+        },
+        "eco_summary": {
+          "qaoa_qubits": 8,
+          "chosen_actions": {
+            "ST_ALU_CRY": "SVT",
+            "ST_XBAR_SW": "WIRE_BUFFER",
+            "ST_BYP_IN": "DELAY_BUFFER",
+            "ST_TAG_CMP": "SVT"
+          },
+          "new_cross_violations": 0
+        },
+        "stages": [
+          {
+            "stage_id": "ST_ALU_PRE",
+            "label": "ALU_Precharge",
+            "col": 0,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 75.09,
+            "before_wire_delay_ps": 40.48,
+            "before_delay_ps": 115.57,
+            "after_gate_delay_ps": 75.09,
+            "after_wire_delay_ps": 40.48,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 115.57,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_MAC_PP",
+            "label": "MAC_PartialProd",
+            "col": 0,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 71.81,
+            "before_wire_delay_ps": 37.0,
+            "before_delay_ps": 108.81,
+            "after_gate_delay_ps": 71.81,
+            "after_wire_delay_ps": 37.0,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 108.81,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_XBAR_IN",
+            "label": "Crossbar_Ingress",
+            "col": 0,
+            "row": 2,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 45.26,
+            "before_wire_delay_ps": 96.11,
+            "before_delay_ps": 141.37,
+            "after_gate_delay_ps": 45.26,
+            "after_wire_delay_ps": 96.11,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 141.37,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_BYP_IN",
+            "label": "Bypass_Mux_In",
+            "col": 0,
+            "row": 3,
+            "edited": true,
+            "eco_action": "DELAY_BUFFER",
+            "eco_badge": "+BUF",
+            "eco_label": "Delay Buffer Insertion",
+            "before_gate_delay_ps": 16.59,
+            "before_wire_delay_ps": 11.79,
+            "before_delay_ps": 28.39,
+            "after_gate_delay_ps": 17.2,
+            "after_wire_delay_ps": 11.79,
+            "after_buffer_delay_ps": 38.0,
+            "after_delay_ps": 66.99,
+            "delta_delay_ps": 38.6,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0088
+          },
+          {
+            "stage_id": "ST_ALU_CRY",
+            "label": "ALU_Carry",
+            "col": 1,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 92.99,
+            "before_wire_delay_ps": 51.46,
+            "before_delay_ps": 144.45,
+            "after_gate_delay_ps": 92.99,
+            "after_wire_delay_ps": 51.46,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 144.45,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_MAC_CSA",
+            "label": "MAC_Compress",
+            "col": 1,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 83.27,
+            "before_wire_delay_ps": 44.05,
+            "before_delay_ps": 127.32,
+            "after_gate_delay_ps": 83.27,
+            "after_wire_delay_ps": 44.05,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 127.32,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_XBAR_SW",
+            "label": "Crossbar_Switch",
+            "col": 1,
+            "row": 2,
+            "edited": true,
+            "eco_action": "WIRE_BUFFER",
+            "eco_badge": "Wire Buf",
+            "eco_label": "Repeater Wire Buffer",
+            "before_gate_delay_ps": 50.42,
+            "before_wire_delay_ps": 117.74,
+            "before_delay_ps": 168.15,
+            "after_gate_delay_ps": 45.94,
+            "after_wire_delay_ps": 56.51,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 102.45,
+            "delta_delay_ps": -65.7,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0237
+          },
+          {
+            "stage_id": "ST_TAG_CMP",
+            "label": "Cache_Tag_Cmp",
+            "col": 1,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 17.52,
+            "before_wire_delay_ps": 11.79,
+            "before_delay_ps": 29.32,
+            "after_gate_delay_ps": 17.52,
+            "after_wire_delay_ps": 11.79,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 29.32,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_ALU_SUM",
+            "label": "ALU_Sum_Out",
+            "col": 2,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 68.16,
+            "before_wire_delay_ps": 39.04,
+            "before_delay_ps": 107.2,
+            "after_gate_delay_ps": 68.16,
+            "after_wire_delay_ps": 39.04,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 107.2,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_HOLD_TAP",
+            "label": "Shared_Hold_Tap",
+            "col": 2,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 18.41,
+            "before_wire_delay_ps": 13.11,
+            "before_delay_ps": 31.51,
+            "after_gate_delay_ps": 18.41,
+            "after_wire_delay_ps": 13.11,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 31.51,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          }
+        ],
+        "paths": [
+          {
+            "path_id": "Crossbar_Long",
+            "label": "Crossbar_Long",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_XBAR_SW",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "SETUP_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Routing Congestion (Wire RC)",
+            "before_setup_slack_ps": -8.27,
+            "after_setup_slack_ps": 57.43,
+            "before_hold_slack_ps": 222.59,
+            "after_hold_slack_ps": 182.86,
+            "before_slack_ps": -8.27,
+            "after_slack_ps": 57.43,
+            "applied_fixes": [
+              "Wire Buf"
+            ],
+            "before_gate_delay_ps": 163.84,
+            "before_wire_delay_ps": 252.89,
+            "after_gate_delay_ps": 159.36,
+            "after_wire_delay_ps": 191.66,
+            "closed": true
+          },
+          {
+            "path_id": "Bypass_Short",
+            "label": "Bypass_Short",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 371.55,
+            "after_setup_slack_ps": 332.95,
+            "before_hold_slack_ps": -7.58,
+            "after_hold_slack_ps": 26.67,
+            "before_slack_ps": -7.58,
+            "after_slack_ps": 26.67,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 35.0,
+            "before_wire_delay_ps": 24.9,
+            "after_gate_delay_ps": 35.61,
+            "after_wire_delay_ps": 24.9,
+            "closed": true
+          },
+          {
+            "path_id": "Cache_Tag_Fast",
+            "label": "Cache_Tag_Fast",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 370.74,
+            "after_setup_slack_ps": 332.14,
+            "before_hold_slack_ps": -5.85,
+            "after_hold_slack_ps": 28.4,
+            "before_slack_ps": -5.85,
+            "after_slack_ps": 28.4,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 34.11,
+            "before_wire_delay_ps": 23.58,
+            "after_gate_delay_ps": 34.72,
+            "after_wire_delay_ps": 23.58,
+            "closed": true
+          },
+          {
+            "path_id": "ALU_Carry",
+            "label": "ALU_Carry",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_ALU_CRY",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 42.23,
+            "after_setup_slack_ps": 42.23,
+            "before_hold_slack_ps": 184.42,
+            "after_hold_slack_ps": 184.42,
+            "before_slack_ps": 42.23,
+            "after_slack_ps": 42.23,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 236.24,
+            "before_wire_delay_ps": 130.98,
+            "after_gate_delay_ps": 236.24,
+            "after_wire_delay_ps": 130.98,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Bypass_Mid",
+            "label": "MAC_Bypass_Mid",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 283.13,
+            "after_setup_slack_ps": 283.13,
+            "before_hold_slack_ps": 44.67,
+            "after_hold_slack_ps": 44.67,
+            "before_slack_ps": 44.67,
+            "after_slack_ps": 44.67,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 90.22,
+            "before_wire_delay_ps": 50.11,
+            "after_gate_delay_ps": 90.22,
+            "after_wire_delay_ps": 50.11,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Accum",
+            "label": "MAC_Accum",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_MAC_CSA",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 67.12,
+            "after_setup_slack_ps": 67.12,
+            "before_hold_slack_ps": 169.96,
+            "after_hold_slack_ps": 169.96,
+            "before_slack_ps": 67.12,
+            "after_slack_ps": 67.12,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 223.24,
+            "before_wire_delay_ps": 120.09,
+            "after_gate_delay_ps": 223.24,
+            "after_wire_delay_ps": 120.09,
+            "closed": true
+          },
+          {
+            "path_id": "Xbar_Fast_Ctrl",
+            "label": "Xbar_Fast_Ctrl",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 246.76,
+            "after_setup_slack_ps": 246.76,
+            "before_hold_slack_ps": 71.88,
+            "after_hold_slack_ps": 71.88,
+            "before_slack_ps": 71.88,
+            "after_slack_ps": 71.88,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 62.78,
+            "before_wire_delay_ps": 107.9,
+            "after_gate_delay_ps": 62.78,
+            "after_wire_delay_ps": 107.9,
+            "closed": true
+          },
+          {
+            "path_id": "Shared_Mux_Path",
+            "label": "Shared_Mux_Path",
+            "check_kind": "Setup + Hold",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_MAC_CSA",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "DUAL_CONSTRAINED",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Shared Setup/Hold Branch",
+            "before_setup_slack_ps": 151.05,
+            "after_setup_slack_ps": 151.05,
+            "before_hold_slack_ps": 116.96,
+            "after_hold_slack_ps": 116.96,
+            "before_slack_ps": 116.96,
+            "after_slack_ps": 116.96,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 176.77,
+            "before_wire_delay_ps": 97.64,
+            "after_gate_delay_ps": 176.77,
+            "after_wire_delay_ps": 97.64,
+            "closed": true
+          }
+        ]
+      },
+      "2": {
+        "preset_id": "clock_tree_skew_stress",
+        "preset_name": "Clock-Skew Hold Stress",
+        "t_clk_ps": 538.0,
+        "i_leak_limit_nW": 7.5,
+        "before_summary": {
+          "setup_violations": 1,
+          "hold_violations": 2,
+          "setup_wns_ps": -8.27,
+          "hold_wns_ps": -7.58,
+          "min_setup_slack_ps": -8.27,
+          "min_hold_slack_ps": -7.58,
+          "total_leakage_nW": 0.111
+        },
+        "after_summary": {
+          "setup_violations": 0,
+          "hold_violations": 0,
+          "setup_wns_ps": 0.0,
+          "hold_wns_ps": 0.0,
+          "min_setup_slack_ps": 42.23,
+          "min_hold_slack_ps": 26.67,
+          "total_leakage_nW": 0.1213,
+          "within_leakage_budget": true,
+          "new_cross_violations": 0
+        },
+        "setup_root_cause": [
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 54.3,
+            "avg_ps_impact": 71.28
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 33.7,
+            "avg_ps_impact": 44.42
+          },
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 7.4,
+            "avg_ps_impact": 9.49
+          },
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 4.6,
+            "avg_ps_impact": 5.84
+          }
+        ],
+        "hold_root_cause": [
+          {
+            "factor": "Clock Skew (t_skew)",
+            "pct": 67.7,
+            "avg_ps_impact": 27.43
+          },
+          {
+            "factor": "Threshold Voltage (\u0394V_th)",
+            "pct": 22.6,
+            "avg_ps_impact": 9.29
+          },
+          {
+            "factor": "Gate Length (\u0394L_eff)",
+            "pct": 7.7,
+            "avg_ps_impact": 3.09
+          },
+          {
+            "factor": "Routing Congestion (Wire RC)",
+            "pct": 2.0,
+            "avg_ps_impact": 0.79
+          }
+        ],
+        "grover_boost": {
+          "setup_p0": 0.1196,
+          "setup_p_amplified": 0.9878,
+          "setup_boost_x": 8.26,
+          "hold_p0": 0.1611,
+          "hold_p_amplified": 0.8032,
+          "hold_boost_x": 4.98,
+          "setup_marked_states": 28,
+          "hold_marked_states": 40
+        },
+        "top_amplified_corners": {
+          "setup": [
+            {
+              "bitstring": "10111110",
+              "summary": "+3\u03c3 \u0394L_eff | +1\u03c3 \u0394V_th | +60% Wire RC | +15ps Skew",
+              "slack_ps": -6.77,
+              "grover_samples": 84,
+              "grover_share_pct": 4.1,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "00111110",
+              "summary": "+3\u03c3 \u0394L_eff | +1\u03c3 \u0394V_th | +60% Wire RC | -15ps Skew",
+              "slack_ps": -36.77,
+              "grover_samples": 82,
+              "grover_share_pct": 4.0,
+              "worst_path": "Crossbar_Long"
+            },
+            {
+              "bitstring": "01101011",
+              "summary": "+1\u03c3 \u0394L_eff | +3\u03c3 \u0394V_th | +35% Wire RC | 0ps Skew",
+              "slack_ps": -3.6,
+              "grover_samples": 81,
+              "grover_share_pct": 3.96,
+              "worst_path": "Crossbar_Long"
+            }
+          ],
+          "hold": [
+            {
+              "bitstring": "11110001",
+              "summary": "-3\u03c3 \u0394L_eff | -1\u03c3 \u0394V_th | +60% Wire RC | +30ps Skew",
+              "slack_ps": -6.19,
+              "grover_samples": 50,
+              "grover_share_pct": 2.44,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "11010101",
+              "summary": "-1\u03c3 \u0394L_eff | -1\u03c3 \u0394V_th | +15% Wire RC | +30ps Skew",
+              "slack_ps": -9.1,
+              "grover_samples": 49,
+              "grover_share_pct": 2.39,
+              "worst_path": "Bypass_Short"
+            },
+            {
+              "bitstring": "10100000",
+              "summary": "-3\u03c3 \u0394L_eff | -3\u03c3 \u0394V_th | +35% Wire RC | +15ps Skew",
+              "slack_ps": -2.67,
+              "grover_samples": 49,
+              "grover_share_pct": 2.39,
+              "worst_path": "Bypass_Short"
+            }
+          ]
+        },
+        "circuit_metrics": {
+          "num_qubits": 8,
+          "grover_iterations": 2,
+          "two_qubit_gate_count": 865,
+          "transpiled_depth": 1408
+        },
+        "eco_summary": {
+          "qaoa_qubits": 8,
+          "chosen_actions": {
+            "ST_ALU_CRY": "SVT",
+            "ST_XBAR_SW": "WIRE_BUFFER",
+            "ST_BYP_IN": "DELAY_BUFFER",
+            "ST_TAG_CMP": "SVT"
+          },
+          "new_cross_violations": 0
+        },
+        "stages": [
+          {
+            "stage_id": "ST_ALU_PRE",
+            "label": "ALU_Precharge",
+            "col": 0,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 75.09,
+            "before_wire_delay_ps": 40.48,
+            "before_delay_ps": 115.57,
+            "after_gate_delay_ps": 75.09,
+            "after_wire_delay_ps": 40.48,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 115.57,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_MAC_PP",
+            "label": "MAC_PartialProd",
+            "col": 0,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 71.81,
+            "before_wire_delay_ps": 37.0,
+            "before_delay_ps": 108.81,
+            "after_gate_delay_ps": 71.81,
+            "after_wire_delay_ps": 37.0,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 108.81,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_XBAR_IN",
+            "label": "Crossbar_Ingress",
+            "col": 0,
+            "row": 2,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 45.26,
+            "before_wire_delay_ps": 96.11,
+            "before_delay_ps": 141.37,
+            "after_gate_delay_ps": 45.26,
+            "after_wire_delay_ps": 96.11,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 141.37,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_BYP_IN",
+            "label": "Bypass_Mux_In",
+            "col": 0,
+            "row": 3,
+            "edited": true,
+            "eco_action": "DELAY_BUFFER",
+            "eco_badge": "+BUF",
+            "eco_label": "Delay Buffer Insertion",
+            "before_gate_delay_ps": 16.59,
+            "before_wire_delay_ps": 11.79,
+            "before_delay_ps": 28.39,
+            "after_gate_delay_ps": 17.2,
+            "after_wire_delay_ps": 11.79,
+            "after_buffer_delay_ps": 38.0,
+            "after_delay_ps": 66.99,
+            "delta_delay_ps": 38.6,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0088
+          },
+          {
+            "stage_id": "ST_ALU_CRY",
+            "label": "ALU_Carry",
+            "col": 1,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 92.99,
+            "before_wire_delay_ps": 51.46,
+            "before_delay_ps": 144.45,
+            "after_gate_delay_ps": 92.99,
+            "after_wire_delay_ps": 51.46,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 144.45,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_MAC_CSA",
+            "label": "MAC_Compress",
+            "col": 1,
+            "row": 1,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 83.27,
+            "before_wire_delay_ps": 44.05,
+            "before_delay_ps": 127.32,
+            "after_gate_delay_ps": 83.27,
+            "after_wire_delay_ps": 44.05,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 127.32,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_XBAR_SW",
+            "label": "Crossbar_Switch",
+            "col": 1,
+            "row": 2,
+            "edited": true,
+            "eco_action": "WIRE_BUFFER",
+            "eco_badge": "Wire Buf",
+            "eco_label": "Repeater Wire Buffer",
+            "before_gate_delay_ps": 50.42,
+            "before_wire_delay_ps": 117.74,
+            "before_delay_ps": 168.15,
+            "after_gate_delay_ps": 45.94,
+            "after_wire_delay_ps": 56.51,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 102.45,
+            "delta_delay_ps": -65.7,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0237
+          },
+          {
+            "stage_id": "ST_TAG_CMP",
+            "label": "Cache_Tag_Cmp",
+            "col": 1,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 17.52,
+            "before_wire_delay_ps": 11.79,
+            "before_delay_ps": 29.32,
+            "after_gate_delay_ps": 17.52,
+            "after_wire_delay_ps": 11.79,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 29.32,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_ALU_SUM",
+            "label": "ALU_Sum_Out",
+            "col": 2,
+            "row": 0,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 68.16,
+            "before_wire_delay_ps": 39.04,
+            "before_delay_ps": 107.2,
+            "after_gate_delay_ps": 68.16,
+            "after_wire_delay_ps": 39.04,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 107.2,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          },
+          {
+            "stage_id": "ST_HOLD_TAP",
+            "label": "Shared_Hold_Tap",
+            "col": 2,
+            "row": 3,
+            "edited": false,
+            "eco_action": "SVT",
+            "eco_badge": "",
+            "eco_label": "SVT (Baseline)",
+            "before_gate_delay_ps": 18.41,
+            "before_wire_delay_ps": 13.11,
+            "before_delay_ps": 31.51,
+            "after_gate_delay_ps": 18.41,
+            "after_wire_delay_ps": 13.11,
+            "after_buffer_delay_ps": 0.0,
+            "after_delay_ps": 31.51,
+            "delta_delay_ps": 0.0,
+            "before_leakage_nW": 0.0111,
+            "after_leakage_nW": 0.0111
+          }
+        ],
+        "paths": [
+          {
+            "path_id": "Crossbar_Long",
+            "label": "Crossbar_Long",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_XBAR_SW",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "SETUP_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Routing Congestion (Wire RC)",
+            "before_setup_slack_ps": -8.27,
+            "after_setup_slack_ps": 57.43,
+            "before_hold_slack_ps": 222.59,
+            "after_hold_slack_ps": 182.86,
+            "before_slack_ps": -8.27,
+            "after_slack_ps": 57.43,
+            "applied_fixes": [
+              "Wire Buf"
+            ],
+            "before_gate_delay_ps": 163.84,
+            "before_wire_delay_ps": 252.89,
+            "after_gate_delay_ps": 159.36,
+            "after_wire_delay_ps": 191.66,
+            "closed": true
+          },
+          {
+            "path_id": "Bypass_Short",
+            "label": "Bypass_Short",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 371.55,
+            "after_setup_slack_ps": 332.95,
+            "before_hold_slack_ps": -7.58,
+            "after_hold_slack_ps": 26.67,
+            "before_slack_ps": -7.58,
+            "after_slack_ps": 26.67,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 35.0,
+            "before_wire_delay_ps": 24.9,
+            "after_gate_delay_ps": 35.61,
+            "after_wire_delay_ps": 24.9,
+            "closed": true
+          },
+          {
+            "path_id": "Cache_Tag_Fast",
+            "label": "Cache_Tag_Fast",
+            "check_kind": "Hold",
+            "stage_ids": [
+              "ST_BYP_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "HOLD_VIOLATION",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Clock Skew (t_skew)",
+            "before_setup_slack_ps": 370.74,
+            "after_setup_slack_ps": 332.14,
+            "before_hold_slack_ps": -5.85,
+            "after_hold_slack_ps": 28.4,
+            "before_slack_ps": -5.85,
+            "after_slack_ps": 28.4,
+            "applied_fixes": [
+              "+BUF"
+            ],
+            "before_gate_delay_ps": 34.11,
+            "before_wire_delay_ps": 23.58,
+            "after_gate_delay_ps": 34.72,
+            "after_wire_delay_ps": 23.58,
+            "closed": true
+          },
+          {
+            "path_id": "ALU_Carry",
+            "label": "ALU_Carry",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_ALU_CRY",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 42.23,
+            "after_setup_slack_ps": 42.23,
+            "before_hold_slack_ps": 184.42,
+            "after_hold_slack_ps": 184.42,
+            "before_slack_ps": 42.23,
+            "after_slack_ps": 42.23,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 236.24,
+            "before_wire_delay_ps": 130.98,
+            "after_gate_delay_ps": 236.24,
+            "after_wire_delay_ps": 130.98,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Bypass_Mid",
+            "label": "MAC_Bypass_Mid",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 283.13,
+            "after_setup_slack_ps": 283.13,
+            "before_hold_slack_ps": 44.67,
+            "after_hold_slack_ps": 44.67,
+            "before_slack_ps": 44.67,
+            "after_slack_ps": 44.67,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 90.22,
+            "before_wire_delay_ps": 50.11,
+            "after_gate_delay_ps": 90.22,
+            "after_wire_delay_ps": 50.11,
+            "closed": true
+          },
+          {
+            "path_id": "MAC_Accum",
+            "label": "MAC_Accum",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_MAC_PP",
+              "ST_MAC_CSA",
+              "ST_ALU_SUM"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 67.12,
+            "after_setup_slack_ps": 67.12,
+            "before_hold_slack_ps": 169.96,
+            "after_hold_slack_ps": 169.96,
+            "before_slack_ps": 67.12,
+            "after_slack_ps": 67.12,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 223.24,
+            "before_wire_delay_ps": 120.09,
+            "after_gate_delay_ps": 223.24,
+            "after_wire_delay_ps": 120.09,
+            "closed": true
+          },
+          {
+            "path_id": "Xbar_Fast_Ctrl",
+            "label": "Xbar_Fast_Ctrl",
+            "check_kind": "Setup",
+            "stage_ids": [
+              "ST_XBAR_IN",
+              "ST_TAG_CMP"
+            ],
+            "before_violation_type": "PASS",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Within Margin",
+            "before_setup_slack_ps": 246.76,
+            "after_setup_slack_ps": 246.76,
+            "before_hold_slack_ps": 71.88,
+            "after_hold_slack_ps": 71.88,
+            "before_slack_ps": 71.88,
+            "after_slack_ps": 71.88,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 62.78,
+            "before_wire_delay_ps": 107.9,
+            "after_gate_delay_ps": 62.78,
+            "after_wire_delay_ps": 107.9,
+            "closed": true
+          },
+          {
+            "path_id": "Shared_Mux_Path",
+            "label": "Shared_Mux_Path",
+            "check_kind": "Setup + Hold",
+            "stage_ids": [
+              "ST_ALU_PRE",
+              "ST_MAC_CSA",
+              "ST_HOLD_TAP"
+            ],
+            "before_violation_type": "DUAL_CONSTRAINED",
+            "after_violation_type": "PASS",
+            "dominant_cause": "Shared Setup/Hold Branch",
+            "before_setup_slack_ps": 151.05,
+            "after_setup_slack_ps": 151.05,
+            "before_hold_slack_ps": 116.96,
+            "after_hold_slack_ps": 116.96,
+            "before_slack_ps": 116.96,
+            "after_slack_ps": 116.96,
+            "applied_fixes": [],
+            "before_gate_delay_ps": 176.77,
+            "before_wire_delay_ps": 97.64,
+            "after_gate_delay_ps": 176.77,
+            "after_wire_delay_ps": 97.64,
+            "closed": true
+          }
+        ]
+      }
+    }
+  }
+}

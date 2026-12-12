@@ -33,6 +33,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
 
 from backend.app import jobs as job_store
+from backend.app.routes_critical_paths import router as critical_paths_router
 from backend.app.routes_timing import router as timing_router
 from backend.app.schemas import (
     Estimator,
@@ -91,6 +92,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(timing_router)
+app.include_router(critical_paths_router)
 
 
 # ---------------------------------------------------------------------------

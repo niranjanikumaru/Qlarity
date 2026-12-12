@@ -2,7 +2,7 @@
   "success": true,
   "states_verified": 64,
   "reversibility_verified": true,
-  "max_unitary_deviation": 9.571943527989777e-15,
+  "max_unitary_deviation": 9.8665260810783e-15,
   "calibrated_node": "28nm HKMG Planar CMOS",
   "device_nominal": {
     "Lg_nm": 28.0,
@@ -10,5 +10,5 @@
     "Vth_V": 0.35,
     "subthreshold_n": 1.26
   },
-  "timestamp": "2026-12-12T10:56:59.984664+00:00"
+  "timestamp": "2026-12-12T11:39:07.904190+00:00"
 }

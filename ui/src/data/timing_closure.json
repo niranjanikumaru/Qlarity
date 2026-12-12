@@ -65,7 +65,7 @@
             4
           ],
           "error_vs_exact": 0.001004,
-          "elapsed_s": 1.1495
+          "elapsed_s": 3.2942
         },
         "iqae": {
           "method": "IQAE",
@@ -80,7 +80,7 @@
             2
           ],
           "error_vs_exact": 0.00369,
-          "elapsed_s": 0.3784
+          "elapsed_s": 1.224
         },
         "monte_carlo": {
           "method": "Monte Carlo",
@@ -91,7 +91,7 @@
           ],
           "oracle_queries": 2304,
           "error_vs_exact": 0.008247,
-          "elapsed_s": 0.0003
+          "elapsed_s": 0.0005
         },
         "oracle_resources": {
           "num_qubits": 6,
@@ -129,7 +129,7 @@
             4
           ],
           "error_vs_exact": 0.0,
-          "elapsed_s": 0.0823
+          "elapsed_s": 0.0735
         },
         "iqae": {
           "method": "IQAE",
@@ -143,7 +143,7 @@
             0
           ],
           "error_vs_exact": 0.009815,
-          "elapsed_s": 0.0032
+          "elapsed_s": 0.0034
         },
         "monte_carlo": {
           "method": "Monte Carlo",
@@ -227,6 +227,676 @@
             "worst_path_kind": "hold"
           }
         ],
+        "iteration_sweeps": {
+          "vth_bins_mV": [
+            -29.251,
+            -16.058,
+            -8.818,
+            -2.836,
+            2.836,
+            8.818,
+            16.058,
+            29.251
+          ],
+          "leff_bins_nm": [
+            -3.776,
+            -0.971,
+            0.971,
+            3.776
+          ],
+          "fail_mask": [
+            [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true
+            ],
+            [
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "corner_meta": [
+            [
+              {
+                "delta_vth_mV": -29.251,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -8.214,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -16.058,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -5.766,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -8.818,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -4.374,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -2.836,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -3.197,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 2.836,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -2.057,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 8.818,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -0.829,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 16.058,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 29.251,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              }
+            ],
+            [
+              {
+                "delta_vth_mV": -29.251,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -3.195,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -16.058,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -0.598,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -8.818,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -2.836,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 2.836,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 8.818,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 16.058,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 29.251,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              }
+            ],
+            [
+              {
+                "delta_vth_mV": -29.251,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -16.058,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -8.818,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -2.836,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 2.836,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 8.818,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 16.058,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 29.251,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": -9.515,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              }
+            ],
+            [
+              {
+                "delta_vth_mV": -29.251,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -16.058,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -8.818,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -2.836,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -2.99,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 2.836,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -7.33,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 8.818,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -12.007,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 16.058,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -17.807,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 29.251,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -28.79,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              }
+            ]
+          ],
+          "iterations": {
+            "0": {
+              "k": 0,
+              "hit_rate": 0.4336,
+              "boost_vs_k0": 1.0,
+              "grid": [
+                [
+                  0.02344,
+                  0.0332,
+                  0.02148,
+                  0.05469,
+                  0.05078,
+                  0.02539,
+                  0.02344,
+                  0.0293
+                ],
+                [
+                  0.02148,
+                  0.03906,
+                  0.02539,
+                  0.02539,
+                  0.01758,
+                  0.03516,
+                  0.03711,
+                  0.03125
+                ],
+                [
+                  0.03125,
+                  0.02344,
+                  0.04102,
+                  0.02344,
+                  0.04102,
+                  0.03711,
+                  0.0293,
+                  0.02734
+                ],
+                [
+                  0.03711,
+                  0.04297,
+                  0.03516,
+                  0.02539,
+                  0.02539,
+                  0.03906,
+                  0.02539,
+                  0.02148
+                ]
+              ],
+              "top_states": [
+                {
+                  "state_int": 3,
+                  "delta_vth_mV": -2.836,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.05469,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 4,
+                  "delta_vth_mV": 2.836,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.05078,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 25,
+                  "delta_vth_mV": -16.058,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.04297,
+                  "fail": false,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 20,
+                  "delta_vth_mV": 2.836,
+                  "delta_leff_nm": 0.971,
+                  "prob": 0.04102,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 18,
+                  "delta_vth_mV": -8.818,
+                  "delta_leff_nm": 0.971,
+                  "prob": 0.04102,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 29,
+                  "delta_vth_mV": 8.818,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.03906,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                }
+              ]
+            },
+            "1": {
+              "k": 1,
+              "hit_rate": 0.6797,
+              "boost_vs_k0": 1.57,
+              "grid": [
+                [
+                  0.06055,
+                  0.03516,
+                  0.05664,
+                  0.05664,
+                  0.04492,
+                  0.04297,
+                  0.01758,
+                  0.02344
+                ],
+                [
+                  0.04492,
+                  0.05273,
+                  0.01367,
+                  0.01758,
+                  0.02148,
+                  0.01953,
+                  0.01172,
+                  0.02148
+                ],
+                [
+                  0.01562,
+                  0.01562,
+                  0.00977,
+                  0.0293,
+                  0.01367,
+                  0.01758,
+                  0.01562,
+                  0.0332
+                ],
+                [
+                  0.01562,
+                  0.01562,
+                  0.02539,
+                  0.05078,
+                  0.04492,
+                  0.05078,
+                  0.04297,
+                  0.0625
+                ]
+              ],
+              "top_states": [
+                {
+                  "state_int": 31,
+                  "delta_vth_mV": 29.251,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.0625,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 0,
+                  "delta_vth_mV": -29.251,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.06055,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 3,
+                  "delta_vth_mV": -2.836,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.05664,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 2,
+                  "delta_vth_mV": -8.818,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.05664,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 9,
+                  "delta_vth_mV": -16.058,
+                  "delta_leff_nm": -0.971,
+                  "prob": 0.05273,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 29,
+                  "delta_vth_mV": 8.818,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.05078,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                }
+              ]
+            },
+            "2": {
+              "k": 2,
+              "hit_rate": 0.209,
+              "boost_vs_k0": 0.48,
+              "grid": [
+                [
+                  0.00977,
+                  0.00977,
+                  0.01367,
+                  0.01562,
+                  0.01953,
+                  0.00586,
+                  0.05664,
+                  0.05469
+                ],
+                [
+                  0.00977,
+                  0.02344,
+                  0.03711,
+                  0.03516,
+                  0.03906,
+                  0.04102,
+                  0.06055,
+                  0.04883
+                ],
+                [
+                  0.04297,
+                  0.04492,
+                  0.04102,
+                  0.03906,
+                  0.05469,
+                  0.02344,
+                  0.04297,
+                  0.00977
+                ],
+                [
+                  0.05078,
+                  0.04492,
+                  0.0332,
+                  0.02148,
+                  0.01562,
+                  0.01367,
+                  0.02734,
+                  0.01367
+                ]
+              ],
+              "top_states": [
+                {
+                  "state_int": 14,
+                  "delta_vth_mV": 16.058,
+                  "delta_leff_nm": -0.971,
+                  "prob": 0.06055,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 6,
+                  "delta_vth_mV": 16.058,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.05664,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 20,
+                  "delta_vth_mV": 2.836,
+                  "delta_leff_nm": 0.971,
+                  "prob": 0.05469,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 7,
+                  "delta_vth_mV": 29.251,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.05469,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 24,
+                  "delta_vth_mV": -29.251,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.05078,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 15,
+                  "delta_vth_mV": 29.251,
+                  "delta_leff_nm": -0.971,
+                  "prob": 0.04883,
+                  "fail": false,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                }
+              ]
+            }
+          },
+          "peak_k": 1
+        },
         "circuit_resources": {
           "num_qubits": 6,
           "transpiled_depth": 6952,
@@ -345,14 +1015,555 @@
             "valid": true
           }
         ],
+        "cvar_distribution": {
+          "cvar_alpha": 0.25,
+          "total_shots": 1024,
+          "winning_bitstring": "01011000",
+          "winning_energy": 25.3455,
+          "exact_energy": 25.3455,
+          "cvar_mean_energy": 52.1296,
+          "full_mean_energy": 341.9294,
+          "sorted_bins": [
+            {
+              "bucket": 0,
+              "pct_mid": 1.6,
+              "mean_energy": 25.843,
+              "min_energy": 25.345,
+              "max_energy": 26.673,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 1,
+              "pct_mid": 4.7,
+              "mean_energy": 29.763,
+              "min_energy": 26.673,
+              "max_energy": 31.168,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 2,
+              "pct_mid": 7.8,
+              "mean_energy": 33.014,
+              "min_energy": 31.168,
+              "max_energy": 33.982,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 3,
+              "pct_mid": 10.9,
+              "mean_energy": 34.508,
+              "min_energy": 33.982,
+              "max_energy": 34.525,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 4,
+              "pct_mid": 14.1,
+              "mean_energy": 38.742,
+              "min_energy": 34.525,
+              "max_energy": 60.858,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 5,
+              "pct_mid": 17.2,
+              "mean_energy": 69.453,
+              "min_energy": 60.858,
+              "max_energy": 77.037,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 6,
+              "pct_mid": 20.3,
+              "mean_energy": 87.564,
+              "min_energy": 77.037,
+              "max_energy": 97.664,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 7,
+              "pct_mid": 23.4,
+              "mean_energy": 98.15,
+              "min_energy": 97.664,
+              "max_energy": 99.39,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 8,
+              "pct_mid": 26.6,
+              "mean_energy": 106.228,
+              "min_energy": 99.39,
+              "max_energy": 115.667,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 9,
+              "pct_mid": 29.7,
+              "mean_energy": 116.254,
+              "min_energy": 115.667,
+              "max_energy": 116.485,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 10,
+              "pct_mid": 32.8,
+              "mean_energy": 141.851,
+              "min_energy": 116.485,
+              "max_energy": 158.722,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 11,
+              "pct_mid": 35.9,
+              "mean_energy": 160.934,
+              "min_energy": 158.722,
+              "max_energy": 161.963,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.844
+            },
+            {
+              "bucket": 12,
+              "pct_mid": 39.1,
+              "mean_energy": 167.585,
+              "min_energy": 161.963,
+              "max_energy": 177.908,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.469
+            },
+            {
+              "bucket": 13,
+              "pct_mid": 42.2,
+              "mean_energy": 183.968,
+              "min_energy": 177.908,
+              "max_energy": 191.76,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.719
+            },
+            {
+              "bucket": 14,
+              "pct_mid": 45.3,
+              "mean_energy": 199.546,
+              "min_energy": 191.766,
+              "max_energy": 204.034,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.469
+            },
+            {
+              "bucket": 15,
+              "pct_mid": 48.4,
+              "mean_energy": 207.42,
+              "min_energy": 204.034,
+              "max_energy": 215.658,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.594
+            },
+            {
+              "bucket": 16,
+              "pct_mid": 51.6,
+              "mean_energy": 229.879,
+              "min_energy": 215.658,
+              "max_energy": 236.724,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.469
+            },
+            {
+              "bucket": 17,
+              "pct_mid": 54.7,
+              "mean_energy": 244.87,
+              "min_energy": 236.724,
+              "max_energy": 249.868,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.812
+            },
+            {
+              "bucket": 18,
+              "pct_mid": 57.8,
+              "mean_energy": 264.535,
+              "min_energy": 251.724,
+              "max_energy": 279.443,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.406
+            },
+            {
+              "bucket": 19,
+              "pct_mid": 60.9,
+              "mean_energy": 285.858,
+              "min_energy": 279.443,
+              "max_energy": 296.426,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.469
+            },
+            {
+              "bucket": 20,
+              "pct_mid": 64.1,
+              "mean_energy": 316.415,
+              "min_energy": 297.337,
+              "max_energy": 333.802,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.344
+            },
+            {
+              "bucket": 21,
+              "pct_mid": 67.2,
+              "mean_energy": 369.706,
+              "min_energy": 342.178,
+              "max_energy": 409.936,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.031
+            },
+            {
+              "bucket": 22,
+              "pct_mid": 70.3,
+              "mean_energy": 448.318,
+              "min_energy": 409.936,
+              "max_energy": 487.311,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.062
+            },
+            {
+              "bucket": 23,
+              "pct_mid": 73.4,
+              "mean_energy": 518.649,
+              "min_energy": 487.311,
+              "max_energy": 541.755,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.031
+            },
+            {
+              "bucket": 24,
+              "pct_mid": 76.6,
+              "mean_energy": 585.642,
+              "min_energy": 541.755,
+              "max_energy": 616.883,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.0
+            },
+            {
+              "bucket": 25,
+              "pct_mid": 79.7,
+              "mean_energy": 633.82,
+              "min_energy": 621.851,
+              "max_energy": 646.659,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.188
+            },
+            {
+              "bucket": 26,
+              "pct_mid": 82.8,
+              "mean_energy": 672.218,
+              "min_energy": 646.659,
+              "max_energy": 687.518,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.0
+            },
+            {
+              "bucket": 27,
+              "pct_mid": 85.9,
+              "mean_energy": 701.22,
+              "min_energy": 688.063,
+              "max_energy": 727.964,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.062
+            },
+            {
+              "bucket": 28,
+              "pct_mid": 89.1,
+              "mean_energy": 869.263,
+              "min_energy": 727.97,
+              "max_energy": 934.435,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.0
+            },
+            {
+              "bucket": 29,
+              "pct_mid": 92.2,
+              "mean_energy": 965.276,
+              "min_energy": 953.171,
+              "max_energy": 988.873,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.0
+            },
+            {
+              "bucket": 30,
+              "pct_mid": 95.3,
+              "mean_energy": 1020.295,
+              "min_energy": 988.873,
+              "max_energy": 1060.313,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.0
+            },
+            {
+              "bucket": 31,
+              "pct_mid": 98.4,
+              "mean_energy": 1114.955,
+              "min_energy": 1060.313,
+              "max_energy": 1320.239,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.0
+            }
+          ]
+        },
         "circuit_resources": {
           "num_qubits": 8,
           "transpiled_depth": 70,
           "two_qubit_gate_count": 80,
           "raw_depth": 24
         },
-        "elapsed_s": 0.5256
+        "elapsed_s": 0.4956
       },
+      "stage_details": [
+        {
+          "stage_id": "S0",
+          "label": "ALU Carry Precharge",
+          "overflow": 0.65,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 73.25,
+          "before_wire_delay_ps": 29.46,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 102.71,
+          "before_leakage_nW": 0.1165,
+          "after_gate_delay_ps": 73.25,
+          "after_wire_delay_ps": 29.46,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 102.71,
+          "after_leakage_nW": 0.1165,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S1",
+          "label": "ALU Prefix Tree",
+          "overflow": 0.8,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 82.64,
+          "before_wire_delay_ps": 35.84,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 118.48,
+          "before_leakage_nW": 0.1262,
+          "after_gate_delay_ps": 82.64,
+          "after_wire_delay_ps": 35.84,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 118.48,
+          "after_leakage_nW": 0.1262,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S2",
+          "label": "ALU Sum XOR",
+          "overflow": 0.45,
+          "before_class": "SVT",
+          "after_class": "LVT",
+          "edited": true,
+          "edit_badge": "SVT \u2192 LVT",
+          "before_gate_delay_ps": 64.58,
+          "before_wire_delay_ps": 25.46,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 90.04,
+          "before_leakage_nW": 0.1068,
+          "after_gate_delay_ps": 48.59,
+          "after_wire_delay_ps": 25.46,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 74.05,
+          "after_leakage_nW": 1.4125,
+          "delta_delay_ps": -15.99
+        },
+        {
+          "stage_id": "S3",
+          "label": "Shared Bus Crossbar",
+          "overflow": 0.5,
+          "before_class": "SVT",
+          "after_class": "LVT",
+          "edited": true,
+          "edit_badge": "SVT \u2192 LVT",
+          "before_gate_delay_ps": 48.66,
+          "before_wire_delay_ps": 21.15,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 69.81,
+          "before_leakage_nW": 0.0971,
+          "after_gate_delay_ps": 36.61,
+          "after_wire_delay_ps": 21.15,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 57.76,
+          "after_leakage_nW": 1.2841,
+          "delta_delay_ps": -12.05
+        },
+        {
+          "stage_id": "S4",
+          "label": "MAC Booth Mux",
+          "overflow": 0.55,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 71.55,
+          "before_wire_delay_ps": 29.81,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 101.37,
+          "before_leakage_nW": 0.1165,
+          "after_gate_delay_ps": 71.55,
+          "after_wire_delay_ps": 29.81,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 101.37,
+          "after_leakage_nW": 0.1165,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S5",
+          "label": "MAC CSA Adder",
+          "overflow": 0.4,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 77.01,
+          "before_wire_delay_ps": 29.64,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 106.65,
+          "before_leakage_nW": 0.1165,
+          "after_gate_delay_ps": 77.01,
+          "after_wire_delay_ps": 29.64,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 106.65,
+          "after_leakage_nW": 0.1165,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S6",
+          "label": "Bus Output Mux",
+          "overflow": 0.6,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 59.25,
+          "before_wire_delay_ps": 25.41,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 84.66,
+          "before_leakage_nW": 0.0971,
+          "after_gate_delay_ps": 59.25,
+          "after_wire_delay_ps": 25.41,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 84.66,
+          "after_leakage_nW": 0.0971,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S7",
+          "label": "Writeback Latch Drive",
+          "overflow": 0.25,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 50.18,
+          "before_wire_delay_ps": 18.49,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 68.66,
+          "before_leakage_nW": 0.0971,
+          "after_gate_delay_ps": 50.18,
+          "after_wire_delay_ps": 18.49,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 68.66,
+          "after_leakage_nW": 0.0971,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S8",
+          "label": "Fast Bypass Switch",
+          "overflow": 0.05,
+          "before_class": "SVT",
+          "after_class": "BUFFER",
+          "edited": true,
+          "edit_badge": "+BUF",
+          "before_gate_delay_ps": 17.39,
+          "before_wire_delay_ps": 8.14,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 25.53,
+          "before_leakage_nW": 0.0777,
+          "after_gate_delay_ps": 17.39,
+          "after_wire_delay_ps": 8.14,
+          "after_buffer_delay_ps": 32.0,
+          "after_stage_delay_ps": 57.53,
+          "after_leakage_nW": 0.0971,
+          "delta_delay_ps": 32.0
+        },
+        {
+          "stage_id": "S9",
+          "label": "Short Shift Tap",
+          "overflow": 0.05,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 19.53,
+          "before_wire_delay_ps": 9.16,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 28.69,
+          "before_leakage_nW": 0.0777,
+          "after_gate_delay_ps": 19.53,
+          "after_wire_delay_ps": 9.16,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 28.69,
+          "after_leakage_nW": 0.0777,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S10",
+          "label": "Shared Hold Branch",
+          "overflow": 0.1,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 16.9,
+          "before_wire_delay_ps": 7.76,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 24.67,
+          "before_leakage_nW": 0.0825,
+          "after_gate_delay_ps": 16.9,
+          "after_wire_delay_ps": 7.76,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 24.67,
+          "after_leakage_nW": 0.0825,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S11",
+          "label": "Control Decode Logic",
+          "overflow": 0.2,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 37.57,
+          "before_wire_delay_ps": 14.98,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 52.55,
+          "before_leakage_nW": 0.0923,
+          "after_gate_delay_ps": 37.57,
+          "after_wire_delay_ps": 14.98,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 52.55,
+          "after_leakage_nW": 0.0923,
+          "delta_delay_ps": 0.0
+        }
+      ],
       "paths": [
         {
           "path_id": "P_SETUP_ALU_CARRY",
@@ -364,6 +1575,23 @@
             "S2",
             "S3"
           ],
+          "t_skew_ps": -10.0,
+          "setup_deadline_ps": 472.0,
+          "hold_window_ps": 22.0,
+          "before_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 287.36,
+            "wire_delay_ps": 111.92,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 476.15
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 256.99,
+            "wire_delay_ps": 111.92,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 445.78
+          },
           "before_slack_ps": -4.15,
           "after_slack_ps": 26.22,
           "delta_slack_ps": 30.37,
@@ -379,6 +1607,23 @@
             "S3",
             "S8"
           ],
+          "t_skew_ps": 94.0,
+          "setup_deadline_ps": 576.0,
+          "hold_window_ps": 126.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 49.52,
+            "wire_delay_ps": 25.78,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 124.04
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 40.61,
+            "wire_delay_ps": 25.78,
+            "buffer_delay_ps": 26.0,
+            "total_arrival_ps": 141.12
+          },
           "before_slack_ps": -1.964,
           "after_slack_ps": 15.124,
           "delta_slack_ps": 17.088,
@@ -393,6 +1638,23 @@
           "stages": [
             "S8"
           ],
+          "t_skew_ps": 34.8,
+          "setup_deadline_ps": 516.8,
+          "hold_window_ps": 66.8,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 13.04,
+            "wire_delay_ps": 7.16,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 68.94
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 13.04,
+            "wire_delay_ps": 7.16,
+            "buffer_delay_ps": 26.0,
+            "total_arrival_ps": 94.94
+          },
           "before_slack_ps": 2.14,
           "after_slack_ps": 28.14,
           "delta_slack_ps": 26.0,
@@ -407,6 +1669,23 @@
           "stages": [
             "S9"
           ],
+          "t_skew_ps": 26.799999999999997,
+          "setup_deadline_ps": 508.8,
+          "hold_window_ps": 58.8,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 14.65,
+            "wire_delay_ps": 8.06,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 71.44
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 14.65,
+            "wire_delay_ps": 8.06,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 71.44
+          },
           "before_slack_ps": 12.645,
           "after_slack_ps": 12.645,
           "delta_slack_ps": 0.0,
@@ -423,6 +1702,23 @@
             "S4",
             "S5"
           ],
+          "t_skew_ps": -8.0,
+          "setup_deadline_ps": 474.0,
+          "hold_window_ps": 24.0,
+          "before_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 236.84,
+            "wire_delay_ps": 88.91,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 402.63
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 236.84,
+            "wire_delay_ps": 88.91,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 402.63
+          },
           "before_slack_ps": 71.372,
           "after_slack_ps": 71.372,
           "delta_slack_ps": 0.0,
@@ -438,6 +1734,23 @@
             "S11",
             "S7"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 482.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 65.79,
+            "wire_delay_ps": 29.45,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 143.98
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 65.79,
+            "wire_delay_ps": 29.45,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 143.98
+          },
           "before_slack_ps": 111.982,
           "after_slack_ps": 111.982,
           "delta_slack_ps": 0.0,
@@ -453,6 +1766,23 @@
             "S6",
             "S11"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 482.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 72.59,
+            "wire_delay_ps": 35.54,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 156.87
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 72.59,
+            "wire_delay_ps": 35.54,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 156.87
+          },
           "before_slack_ps": 124.874,
           "after_slack_ps": 124.874,
           "delta_slack_ps": 0.0,
@@ -468,6 +1798,23 @@
             "S2",
             "S11"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 482.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 76.59,
+            "wire_delay_ps": 35.59,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 160.92
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 64.76,
+            "wire_delay_ps": 35.59,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 149.09
+          },
           "before_slack_ps": 128.92,
           "after_slack_ps": 117.092,
           "delta_slack_ps": -11.828,
@@ -483,6 +1830,23 @@
             "S4",
             "S7"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 482.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 91.28,
+            "wire_delay_ps": 42.5,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 182.52
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 91.28,
+            "wire_delay_ps": 42.5,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 182.52
+          },
           "before_slack_ps": 150.52,
           "after_slack_ps": 150.52,
           "delta_slack_ps": 0.0,
@@ -499,6 +1863,23 @@
             "S6",
             "S7"
           ],
+          "t_skew_ps": -6.0,
+          "setup_deadline_ps": 476.0,
+          "hold_window_ps": 26.0,
+          "before_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 168.79,
+            "wire_delay_ps": 65.05,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 310.71
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 155.74,
+            "wire_delay_ps": 65.05,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 297.66
+          },
           "before_slack_ps": 165.29,
           "after_slack_ps": 178.34,
           "delta_slack_ps": 13.05,
@@ -540,7 +1921,7 @@
             4
           ],
           "error_vs_exact": 0.002336,
-          "elapsed_s": 0.874
+          "elapsed_s": 0.9177
         },
         "iqae": {
           "method": "IQAE",
@@ -555,7 +1936,7 @@
             1
           ],
           "error_vs_exact": 0.011356,
-          "elapsed_s": 0.1994
+          "elapsed_s": 0.54
         },
         "monte_carlo": {
           "method": "Monte Carlo",
@@ -566,7 +1947,7 @@
           ],
           "oracle_queries": 2304,
           "error_vs_exact": 0.005208,
-          "elapsed_s": 0.0003
+          "elapsed_s": 0.0005
         },
         "oracle_resources": {
           "num_qubits": 6,
@@ -604,7 +1985,7 @@
             4
           ],
           "error_vs_exact": 0.0,
-          "elapsed_s": 0.0801
+          "elapsed_s": 0.313
         },
         "iqae": {
           "method": "IQAE",
@@ -618,7 +1999,7 @@
             0
           ],
           "error_vs_exact": 0.009815,
-          "elapsed_s": 0.0039
+          "elapsed_s": 0.0083
         },
         "monte_carlo": {
           "method": "Monte Carlo",
@@ -702,6 +2083,676 @@
             "worst_path_kind": "setup"
           }
         ],
+        "iteration_sweeps": {
+          "vth_bins_mV": [
+            -29.251,
+            -16.058,
+            -8.818,
+            -2.836,
+            2.836,
+            8.818,
+            16.058,
+            29.251
+          ],
+          "leff_bins_nm": [
+            -3.776,
+            -0.971,
+            0.971,
+            3.776
+          ],
+          "fail_mask": [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true
+            ],
+            [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "corner_meta": [
+            [
+              {
+                "delta_vth_mV": -29.251,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -16.058,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -8.818,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -2.836,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 2.836,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 8.818,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 16.058,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 29.251,
+                "delta_leff_nm": -3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              }
+            ],
+            [
+              {
+                "delta_vth_mV": -29.251,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -16.058,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -8.818,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -2.836,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 2.836,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 8.818,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 16.058,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 29.251,
+                "delta_leff_nm": -0.971,
+                "setup_wns_ps": -6.368,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              }
+            ],
+            [
+              {
+                "delta_vth_mV": -29.251,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -16.058,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -8.818,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -2.836,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 2.836,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 8.818,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": -3.668,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 16.058,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": -9.146,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 29.251,
+                "delta_leff_nm": 0.971,
+                "setup_wns_ps": -19.515,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              }
+            ],
+            [
+              {
+                "delta_vth_mV": -29.251,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -16.058,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -3.21,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -8.818,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -8.508,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -2.836,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -12.99,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 2.836,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -17.33,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 8.818,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -22.007,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 16.058,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -27.807,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 29.251,
+                "delta_leff_nm": 3.776,
+                "setup_wns_ps": -38.79,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              }
+            ]
+          ],
+          "iterations": {
+            "0": {
+              "k": 0,
+              "hit_rate": 0.3398,
+              "boost_vs_k0": 1.0,
+              "grid": [
+                [
+                  0.02344,
+                  0.0332,
+                  0.02148,
+                  0.05469,
+                  0.05078,
+                  0.02539,
+                  0.02344,
+                  0.0293
+                ],
+                [
+                  0.02148,
+                  0.03906,
+                  0.02539,
+                  0.02539,
+                  0.01758,
+                  0.03516,
+                  0.03711,
+                  0.03125
+                ],
+                [
+                  0.03125,
+                  0.02344,
+                  0.04102,
+                  0.02344,
+                  0.04102,
+                  0.03711,
+                  0.0293,
+                  0.02734
+                ],
+                [
+                  0.03711,
+                  0.04297,
+                  0.03516,
+                  0.02539,
+                  0.02539,
+                  0.03906,
+                  0.02539,
+                  0.02148
+                ]
+              ],
+              "top_states": [
+                {
+                  "state_int": 3,
+                  "delta_vth_mV": -2.836,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.05469,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 4,
+                  "delta_vth_mV": 2.836,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.05078,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 25,
+                  "delta_vth_mV": -16.058,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.04297,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 20,
+                  "delta_vth_mV": 2.836,
+                  "delta_leff_nm": 0.971,
+                  "prob": 0.04102,
+                  "fail": false,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 18,
+                  "delta_vth_mV": -8.818,
+                  "delta_leff_nm": 0.971,
+                  "prob": 0.04102,
+                  "fail": false,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 29,
+                  "delta_vth_mV": 8.818,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.03906,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                }
+              ]
+            },
+            "1": {
+              "k": 1,
+              "hit_rate": 0.8867,
+              "boost_vs_k0": 2.61,
+              "grid": [
+                [
+                  0.00781,
+                  0.00586,
+                  0.00586,
+                  0.00391,
+                  0.00586,
+                  0.00391,
+                  0.00586,
+                  0.00195
+                ],
+                [
+                  0.00391,
+                  0.00586,
+                  0.00586,
+                  0.01172,
+                  0.00195,
+                  0.00391,
+                  0.00391,
+                  0.07422
+                ],
+                [
+                  0.00781,
+                  0.00586,
+                  0.00391,
+                  0.01367,
+                  0.0,
+                  0.08008,
+                  0.08008,
+                  0.08789
+                ],
+                [
+                  0.00391,
+                  0.07812,
+                  0.07617,
+                  0.07227,
+                  0.08203,
+                  0.06641,
+                  0.10352,
+                  0.08594
+                ]
+              ],
+              "top_states": [
+                {
+                  "state_int": 30,
+                  "delta_vth_mV": 16.058,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.10352,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 23,
+                  "delta_vth_mV": 29.251,
+                  "delta_leff_nm": 0.971,
+                  "prob": 0.08789,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 31,
+                  "delta_vth_mV": 29.251,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.08594,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 28,
+                  "delta_vth_mV": 2.836,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.08203,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 22,
+                  "delta_vth_mV": 16.058,
+                  "delta_leff_nm": 0.971,
+                  "prob": 0.08008,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 21,
+                  "delta_vth_mV": 8.818,
+                  "delta_leff_nm": 0.971,
+                  "prob": 0.08008,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                }
+              ]
+            },
+            "2": {
+              "k": 2,
+              "hit_rate": 0.0,
+              "boost_vs_k0": 0.0,
+              "grid": [
+                [
+                  0.03516,
+                  0.05273,
+                  0.05469,
+                  0.05273,
+                  0.05469,
+                  0.0332,
+                  0.04297,
+                  0.04492
+                ],
+                [
+                  0.0625,
+                  0.05078,
+                  0.05078,
+                  0.05469,
+                  0.0332,
+                  0.05273,
+                  0.04102,
+                  0.0
+                ],
+                [
+                  0.03906,
+                  0.03711,
+                  0.05273,
+                  0.04883,
+                  0.04883,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.05664,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "top_states": [
+                {
+                  "state_int": 8,
+                  "delta_vth_mV": -29.251,
+                  "delta_leff_nm": -0.971,
+                  "prob": 0.0625,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 24,
+                  "delta_vth_mV": -29.251,
+                  "delta_leff_nm": 3.776,
+                  "prob": 0.05664,
+                  "fail": false,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 11,
+                  "delta_vth_mV": -2.836,
+                  "delta_leff_nm": -0.971,
+                  "prob": 0.05469,
+                  "fail": false,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 2,
+                  "delta_vth_mV": -8.818,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.05469,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 4,
+                  "delta_vth_mV": 2.836,
+                  "delta_leff_nm": -3.776,
+                  "prob": 0.05469,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 13,
+                  "delta_vth_mV": 8.818,
+                  "delta_leff_nm": -0.971,
+                  "prob": 0.05273,
+                  "fail": false,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                }
+              ]
+            }
+          },
+          "peak_k": 1
+        },
         "circuit_resources": {
           "num_qubits": 6,
           "transpiled_depth": 5500,
@@ -820,14 +2871,555 @@
             "valid": true
           }
         ],
+        "cvar_distribution": {
+          "cvar_alpha": 0.25,
+          "total_shots": 1024,
+          "winning_bitstring": "01010000",
+          "winning_energy": 9.9284,
+          "exact_energy": 9.9284,
+          "cvar_mean_energy": 26.8568,
+          "full_mean_energy": 387.9708,
+          "sorted_bins": [
+            {
+              "bucket": 0,
+              "pct_mid": 1.6,
+              "mean_energy": 9.93,
+              "min_energy": 9.928,
+              "max_energy": 9.938,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 1,
+              "pct_mid": 4.7,
+              "mean_energy": 10.277,
+              "min_energy": 9.938,
+              "max_energy": 10.712,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 2,
+              "pct_mid": 7.8,
+              "mean_energy": 14.585,
+              "min_energy": 10.712,
+              "max_energy": 26.207,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 3,
+              "pct_mid": 10.9,
+              "mean_energy": 27.697,
+              "min_energy": 26.207,
+              "max_energy": 32.167,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 4,
+              "pct_mid": 14.1,
+              "mean_energy": 34.79,
+              "min_energy": 32.167,
+              "max_energy": 37.763,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 5,
+              "pct_mid": 17.2,
+              "mean_energy": 38.07,
+              "min_energy": 37.763,
+              "max_energy": 38.419,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 6,
+              "pct_mid": 20.3,
+              "mean_energy": 39.111,
+              "min_energy": 38.419,
+              "max_energy": 39.24,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 7,
+              "pct_mid": 23.4,
+              "mean_energy": 40.394,
+              "min_energy": 39.24,
+              "max_energy": 40.845,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 8,
+              "pct_mid": 26.6,
+              "mean_energy": 41.145,
+              "min_energy": 40.845,
+              "max_energy": 41.349,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 9,
+              "pct_mid": 29.7,
+              "mean_energy": 48.195,
+              "min_energy": 41.349,
+              "max_energy": 52.312,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 10,
+              "pct_mid": 32.8,
+              "mean_energy": 52.312,
+              "min_energy": 52.312,
+              "max_energy": 52.312,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 11,
+              "pct_mid": 35.9,
+              "mean_energy": 57.105,
+              "min_energy": 52.312,
+              "max_energy": 64.967,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 12,
+              "pct_mid": 39.1,
+              "mean_energy": 77.282,
+              "min_energy": 64.967,
+              "max_energy": 79.162,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 13,
+              "pct_mid": 42.2,
+              "mean_energy": 90.33,
+              "min_energy": 79.162,
+              "max_energy": 107.06,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 14,
+              "pct_mid": 45.3,
+              "mean_energy": 111.585,
+              "min_energy": 107.06,
+              "max_energy": 118.199,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 15,
+              "pct_mid": 48.4,
+              "mean_energy": 118.199,
+              "min_energy": 118.199,
+              "max_energy": 118.199,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 16,
+              "pct_mid": 51.6,
+              "mean_energy": 170.595,
+              "min_energy": 118.199,
+              "max_energy": 184.054,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.094
+            },
+            {
+              "bucket": 17,
+              "pct_mid": 54.7,
+              "mean_energy": 198.348,
+              "min_energy": 184.054,
+              "max_energy": 211.055,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.031
+            },
+            {
+              "bucket": 18,
+              "pct_mid": 57.8,
+              "mean_energy": 226.212,
+              "min_energy": 211.055,
+              "max_energy": 242.272,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.031
+            },
+            {
+              "bucket": 19,
+              "pct_mid": 60.9,
+              "mean_energy": 277.416,
+              "min_energy": 242.272,
+              "max_energy": 291.758,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.281
+            },
+            {
+              "bucket": 20,
+              "pct_mid": 64.1,
+              "mean_energy": 328.796,
+              "min_energy": 298.794,
+              "max_energy": 346.376,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.031
+            },
+            {
+              "bucket": 21,
+              "pct_mid": 67.2,
+              "mean_energy": 360.661,
+              "min_energy": 346.376,
+              "max_energy": 374.144,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.156
+            },
+            {
+              "bucket": 22,
+              "pct_mid": 70.3,
+              "mean_energy": 396.016,
+              "min_energy": 374.144,
+              "max_energy": 413.768,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.375
+            },
+            {
+              "bucket": 23,
+              "pct_mid": 73.4,
+              "mean_energy": 461.821,
+              "min_energy": 413.768,
+              "max_energy": 528.572,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.375
+            },
+            {
+              "bucket": 24,
+              "pct_mid": 76.6,
+              "mean_energy": 565.402,
+              "min_energy": 528.589,
+              "max_energy": 593.411,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.312
+            },
+            {
+              "bucket": 25,
+              "pct_mid": 79.7,
+              "mean_energy": 645.426,
+              "min_energy": 593.411,
+              "max_energy": 684.431,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.312
+            },
+            {
+              "bucket": 26,
+              "pct_mid": 82.8,
+              "mean_energy": 761.856,
+              "min_energy": 684.431,
+              "max_energy": 805.067,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.219
+            },
+            {
+              "bucket": 27,
+              "pct_mid": 85.9,
+              "mean_energy": 845.611,
+              "min_energy": 805.067,
+              "max_energy": 880.241,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.875
+            },
+            {
+              "bucket": 28,
+              "pct_mid": 89.1,
+              "mean_energy": 1110.197,
+              "min_energy": 880.241,
+              "max_energy": 1261.474,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.094
+            },
+            {
+              "bucket": 29,
+              "pct_mid": 92.2,
+              "mean_energy": 1357.731,
+              "min_energy": 1261.474,
+              "max_energy": 1474.992,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.344
+            },
+            {
+              "bucket": 30,
+              "pct_mid": 95.3,
+              "mean_energy": 1726.088,
+              "min_energy": 1474.992,
+              "max_energy": 1977.46,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.406
+            },
+            {
+              "bucket": 31,
+              "pct_mid": 98.4,
+              "mean_energy": 2171.884,
+              "min_energy": 1977.46,
+              "max_energy": 2233.602,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.719
+            }
+          ]
+        },
         "circuit_resources": {
           "num_qubits": 8,
           "transpiled_depth": 76,
           "two_qubit_gate_count": 112,
           "raw_depth": 26
         },
-        "elapsed_s": 0.4424
+        "elapsed_s": 1.2961
       },
+      "stage_details": [
+        {
+          "stage_id": "S0",
+          "label": "ALU Carry Precharge",
+          "overflow": 0.65,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 73.25,
+          "before_wire_delay_ps": 29.46,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 102.71,
+          "before_leakage_nW": 0.1165,
+          "after_gate_delay_ps": 73.25,
+          "after_wire_delay_ps": 29.46,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 102.71,
+          "after_leakage_nW": 0.1165,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S1",
+          "label": "ALU Prefix Tree",
+          "overflow": 0.8,
+          "before_class": "SVT",
+          "after_class": "LVT",
+          "edited": true,
+          "edit_badge": "SVT \u2192 LVT",
+          "before_gate_delay_ps": 82.64,
+          "before_wire_delay_ps": 35.84,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 118.48,
+          "before_leakage_nW": 0.1262,
+          "after_gate_delay_ps": 62.18,
+          "after_wire_delay_ps": 35.84,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 98.02,
+          "after_leakage_nW": 1.6693,
+          "delta_delay_ps": -20.47
+        },
+        {
+          "stage_id": "S2",
+          "label": "ALU Sum XOR",
+          "overflow": 0.45,
+          "before_class": "SVT",
+          "after_class": "LVT",
+          "edited": true,
+          "edit_badge": "SVT \u2192 LVT",
+          "before_gate_delay_ps": 64.58,
+          "before_wire_delay_ps": 25.46,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 90.04,
+          "before_leakage_nW": 0.1068,
+          "after_gate_delay_ps": 48.59,
+          "after_wire_delay_ps": 25.46,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 74.05,
+          "after_leakage_nW": 1.4125,
+          "delta_delay_ps": -15.99
+        },
+        {
+          "stage_id": "S3",
+          "label": "Shared Bus Crossbar",
+          "overflow": 0.5,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 48.66,
+          "before_wire_delay_ps": 21.15,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 69.81,
+          "before_leakage_nW": 0.0971,
+          "after_gate_delay_ps": 48.66,
+          "after_wire_delay_ps": 21.15,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 69.81,
+          "after_leakage_nW": 0.0971,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S4",
+          "label": "MAC Booth Mux",
+          "overflow": 0.55,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 71.55,
+          "before_wire_delay_ps": 29.81,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 101.37,
+          "before_leakage_nW": 0.1165,
+          "after_gate_delay_ps": 71.55,
+          "after_wire_delay_ps": 29.81,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 101.37,
+          "after_leakage_nW": 0.1165,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S5",
+          "label": "MAC CSA Adder",
+          "overflow": 0.4,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 77.01,
+          "before_wire_delay_ps": 29.64,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 106.65,
+          "before_leakage_nW": 0.1165,
+          "after_gate_delay_ps": 77.01,
+          "after_wire_delay_ps": 29.64,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 106.65,
+          "after_leakage_nW": 0.1165,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S6",
+          "label": "Bus Output Mux",
+          "overflow": 0.6,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 59.25,
+          "before_wire_delay_ps": 25.41,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 84.66,
+          "before_leakage_nW": 0.0971,
+          "after_gate_delay_ps": 59.25,
+          "after_wire_delay_ps": 25.41,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 84.66,
+          "after_leakage_nW": 0.0971,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S7",
+          "label": "Writeback Latch Drive",
+          "overflow": 0.25,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 50.18,
+          "before_wire_delay_ps": 18.49,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 68.66,
+          "before_leakage_nW": 0.0971,
+          "after_gate_delay_ps": 50.18,
+          "after_wire_delay_ps": 18.49,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 68.66,
+          "after_leakage_nW": 0.0971,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S8",
+          "label": "Fast Bypass Switch",
+          "overflow": 0.05,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 17.39,
+          "before_wire_delay_ps": 8.14,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 25.53,
+          "before_leakage_nW": 0.0777,
+          "after_gate_delay_ps": 17.39,
+          "after_wire_delay_ps": 8.14,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 25.53,
+          "after_leakage_nW": 0.0777,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S9",
+          "label": "Short Shift Tap",
+          "overflow": 0.05,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 19.53,
+          "before_wire_delay_ps": 9.16,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 28.69,
+          "before_leakage_nW": 0.0777,
+          "after_gate_delay_ps": 19.53,
+          "after_wire_delay_ps": 9.16,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 28.69,
+          "after_leakage_nW": 0.0777,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S10",
+          "label": "Shared Hold Branch",
+          "overflow": 0.1,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 16.9,
+          "before_wire_delay_ps": 7.76,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 24.67,
+          "before_leakage_nW": 0.0825,
+          "after_gate_delay_ps": 16.9,
+          "after_wire_delay_ps": 7.76,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 24.67,
+          "after_leakage_nW": 0.0825,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S11",
+          "label": "Control Decode Logic",
+          "overflow": 0.2,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 37.57,
+          "before_wire_delay_ps": 14.98,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 52.55,
+          "before_leakage_nW": 0.0923,
+          "after_gate_delay_ps": 37.57,
+          "after_wire_delay_ps": 14.98,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 52.55,
+          "after_leakage_nW": 0.0923,
+          "delta_delay_ps": 0.0
+        }
+      ],
       "paths": [
         {
           "path_id": "P_SETUP_ALU_CARRY",
@@ -839,6 +3431,23 @@
             "S2",
             "S3"
           ],
+          "t_skew_ps": -10.0,
+          "setup_deadline_ps": 462.0,
+          "hold_window_ps": 22.0,
+          "before_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 287.36,
+            "wire_delay_ps": 111.92,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 476.15
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 247.87,
+            "wire_delay_ps": 111.92,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 436.66
+          },
           "before_slack_ps": -14.15,
           "after_slack_ps": 25.336,
           "delta_slack_ps": 39.486,
@@ -854,6 +3463,23 @@
             "S3",
             "S8"
           ],
+          "t_skew_ps": 78.0,
+          "setup_deadline_ps": 550.0,
+          "hold_window_ps": 110.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 49.52,
+            "wire_delay_ps": 25.78,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 124.04
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 49.52,
+            "wire_delay_ps": 25.78,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 124.04
+          },
           "before_slack_ps": 14.036,
           "after_slack_ps": 14.036,
           "delta_slack_ps": 0.0,
@@ -868,6 +3494,23 @@
           "stages": [
             "S8"
           ],
+          "t_skew_ps": 20.0,
+          "setup_deadline_ps": 492.0,
+          "hold_window_ps": 52.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 13.04,
+            "wire_delay_ps": 7.16,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 68.94
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 13.04,
+            "wire_delay_ps": 7.16,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 68.94
+          },
           "before_slack_ps": 16.94,
           "after_slack_ps": 16.94,
           "delta_slack_ps": 0.0,
@@ -882,6 +3525,23 @@
           "stages": [
             "S9"
           ],
+          "t_skew_ps": 12.0,
+          "setup_deadline_ps": 484.0,
+          "hold_window_ps": 44.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 14.65,
+            "wire_delay_ps": 8.06,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 71.44
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 14.65,
+            "wire_delay_ps": 8.06,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 71.44
+          },
           "before_slack_ps": 27.445,
           "after_slack_ps": 27.445,
           "delta_slack_ps": 0.0,
@@ -898,6 +3558,23 @@
             "S4",
             "S5"
           ],
+          "t_skew_ps": -8.0,
+          "setup_deadline_ps": 464.0,
+          "hold_window_ps": 24.0,
+          "before_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 236.84,
+            "wire_delay_ps": 88.91,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 402.63
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 236.84,
+            "wire_delay_ps": 88.91,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 402.63
+          },
           "before_slack_ps": 61.372,
           "after_slack_ps": 61.372,
           "delta_slack_ps": 0.0,
@@ -913,6 +3590,23 @@
             "S11",
             "S7"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 472.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 65.79,
+            "wire_delay_ps": 29.45,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 143.98
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 65.79,
+            "wire_delay_ps": 29.45,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 143.98
+          },
           "before_slack_ps": 111.982,
           "after_slack_ps": 111.982,
           "delta_slack_ps": 0.0,
@@ -928,6 +3622,23 @@
             "S6",
             "S11"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 472.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 72.59,
+            "wire_delay_ps": 35.54,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 156.87
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 72.59,
+            "wire_delay_ps": 35.54,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 156.87
+          },
           "before_slack_ps": 124.874,
           "after_slack_ps": 124.874,
           "delta_slack_ps": 0.0,
@@ -943,6 +3654,23 @@
             "S2",
             "S11"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 472.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 76.59,
+            "wire_delay_ps": 35.59,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 160.92
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 64.76,
+            "wire_delay_ps": 35.59,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 149.09
+          },
           "before_slack_ps": 128.92,
           "after_slack_ps": 117.092,
           "delta_slack_ps": -11.828,
@@ -958,6 +3686,23 @@
             "S4",
             "S7"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 472.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 91.28,
+            "wire_delay_ps": 42.5,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 182.52
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.74,
+            "gate_delay_ps": 91.28,
+            "wire_delay_ps": 42.5,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 182.52
+          },
           "before_slack_ps": 150.52,
           "after_slack_ps": 150.52,
           "delta_slack_ps": 0.0,
@@ -974,6 +3719,23 @@
             "S6",
             "S7"
           ],
+          "t_skew_ps": -6.0,
+          "setup_deadline_ps": 466.0,
+          "hold_window_ps": 26.0,
+          "before_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 168.79,
+            "wire_delay_ps": 65.05,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 310.71
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 76.88,
+            "gate_delay_ps": 168.79,
+            "wire_delay_ps": 65.05,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 310.71
+          },
           "before_slack_ps": 155.29,
           "after_slack_ps": 155.29,
           "delta_slack_ps": 0.0,
@@ -1015,7 +3777,7 @@
             4
           ],
           "error_vs_exact": 0.001054,
-          "elapsed_s": 0.9857
+          "elapsed_s": 3.328
         },
         "iqae": {
           "method": "IQAE",
@@ -1030,7 +3792,7 @@
             1
           ],
           "error_vs_exact": 0.027387,
-          "elapsed_s": 0.2496
+          "elapsed_s": 0.6985
         },
         "monte_carlo": {
           "method": "Monte Carlo",
@@ -1041,7 +3803,7 @@
           ],
           "oracle_queries": 2304,
           "error_vs_exact": 0.013021,
-          "elapsed_s": 0.0004
+          "elapsed_s": 0.0005
         },
         "oracle_resources": {
           "num_qubits": 6,
@@ -1079,7 +3841,7 @@
             4
           ],
           "error_vs_exact": 0.003091,
-          "elapsed_s": 0.1508
+          "elapsed_s": 0.5697
         },
         "iqae": {
           "method": "IQAE",
@@ -1093,7 +3855,7 @@
             0
           ],
           "error_vs_exact": 0.002251,
-          "elapsed_s": 0.0074
+          "elapsed_s": 0.0275
         },
         "monte_carlo": {
           "method": "Monte Carlo",
@@ -1104,7 +3866,7 @@
           ],
           "oracle_queries": 2304,
           "error_vs_exact": 0.0,
-          "elapsed_s": 0.0003
+          "elapsed_s": 0.0005
         },
         "oracle_resources": {
           "num_qubits": 6,
@@ -1177,6 +3939,676 @@
             "worst_path_kind": "hold"
           }
         ],
+        "iteration_sweeps": {
+          "vth_bins_mV": [
+            -32.501,
+            -17.843,
+            -9.798,
+            -3.151,
+            3.151,
+            9.798,
+            17.843,
+            32.501
+          ],
+          "leff_bins_nm": [
+            -4.028,
+            -1.036,
+            1.036,
+            4.028
+          ],
+          "fail_mask": [
+            [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            [
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true
+            ]
+          ],
+          "corner_meta": [
+            [
+              {
+                "delta_vth_mV": -32.501,
+                "delta_leff_nm": -4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -10.244,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -17.843,
+                "delta_leff_nm": -4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -7.562,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -9.798,
+                "delta_leff_nm": -4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -6.031,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -3.151,
+                "delta_leff_nm": -4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -4.733,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 3.151,
+                "delta_leff_nm": -4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -3.473,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 9.798,
+                "delta_leff_nm": -4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -2.113,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 17.843,
+                "delta_leff_nm": -4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -0.423,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": 32.501,
+                "delta_leff_nm": -4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              }
+            ],
+            [
+              {
+                "delta_vth_mV": -32.501,
+                "delta_leff_nm": -1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -4.933,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -17.843,
+                "delta_leff_nm": -1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -2.076,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -9.798,
+                "delta_leff_nm": -1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -0.444,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -3.151,
+                "delta_leff_nm": -1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 3.151,
+                "delta_leff_nm": -1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 9.798,
+                "delta_leff_nm": -1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 17.843,
+                "delta_leff_nm": -1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_BYPASS_0",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 32.501,
+                "delta_leff_nm": -1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_BYPASS_0",
+                "worst_path_kind": "hold",
+                "fail": false
+              }
+            ],
+            [
+              {
+                "delta_vth_mV": -32.501,
+                "delta_leff_nm": 1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": -1.201,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": true
+              },
+              {
+                "delta_vth_mV": -17.843,
+                "delta_leff_nm": 1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -9.798,
+                "delta_leff_nm": 1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -3.151,
+                "delta_leff_nm": 1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_BYPASS_0",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 3.151,
+                "delta_leff_nm": 1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_BYPASS_0",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 9.798,
+                "delta_leff_nm": 1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_BYPASS_0",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 17.843,
+                "delta_leff_nm": 1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_BYPASS_0",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 32.501,
+                "delta_leff_nm": 1.036,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              }
+            ],
+            [
+              {
+                "delta_vth_mV": -32.501,
+                "delta_leff_nm": 4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_SHARED_TAP",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -17.843,
+                "delta_leff_nm": 4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_BYPASS_0",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -9.798,
+                "delta_leff_nm": 4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_BYPASS_0",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": -3.151,
+                "delta_leff_nm": 4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_BYPASS_0",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 3.151,
+                "delta_leff_nm": 4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_HOLD_BYPASS_0",
+                "worst_path_kind": "hold",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 9.798,
+                "delta_leff_nm": 4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 17.843,
+                "delta_leff_nm": 4.028,
+                "setup_wns_ps": 0.0,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": false
+              },
+              {
+                "delta_vth_mV": 32.501,
+                "delta_leff_nm": 4.028,
+                "setup_wns_ps": -12.343,
+                "hold_wns_ps": 0.0,
+                "worst_path": "P_SETUP_ALU_CARRY",
+                "worst_path_kind": "setup",
+                "fail": true
+              }
+            ]
+          ],
+          "iterations": {
+            "0": {
+              "k": 0,
+              "hit_rate": 0.3711,
+              "boost_vs_k0": 1.0,
+              "grid": [
+                [
+                  0.02344,
+                  0.0332,
+                  0.02148,
+                  0.05469,
+                  0.05078,
+                  0.02539,
+                  0.02344,
+                  0.0293
+                ],
+                [
+                  0.02148,
+                  0.03906,
+                  0.02539,
+                  0.02539,
+                  0.01758,
+                  0.03516,
+                  0.03711,
+                  0.03125
+                ],
+                [
+                  0.03125,
+                  0.02344,
+                  0.04102,
+                  0.02344,
+                  0.04102,
+                  0.03711,
+                  0.0293,
+                  0.02734
+                ],
+                [
+                  0.03711,
+                  0.04297,
+                  0.03516,
+                  0.02539,
+                  0.02539,
+                  0.03906,
+                  0.02539,
+                  0.02148
+                ]
+              ],
+              "top_states": [
+                {
+                  "state_int": 3,
+                  "delta_vth_mV": -3.151,
+                  "delta_leff_nm": -4.028,
+                  "prob": 0.05469,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 4,
+                  "delta_vth_mV": 3.151,
+                  "delta_leff_nm": -4.028,
+                  "prob": 0.05078,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 25,
+                  "delta_vth_mV": -17.843,
+                  "delta_leff_nm": 4.028,
+                  "prob": 0.04297,
+                  "fail": false,
+                  "worst_path": "P_HOLD_BYPASS_0",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 20,
+                  "delta_vth_mV": 3.151,
+                  "delta_leff_nm": 1.036,
+                  "prob": 0.04102,
+                  "fail": false,
+                  "worst_path": "P_HOLD_BYPASS_0",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 18,
+                  "delta_vth_mV": -9.798,
+                  "delta_leff_nm": 1.036,
+                  "prob": 0.04102,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 29,
+                  "delta_vth_mV": 9.798,
+                  "delta_leff_nm": 4.028,
+                  "prob": 0.03906,
+                  "fail": false,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                }
+              ]
+            },
+            "1": {
+              "k": 1,
+              "hit_rate": 0.8281,
+              "boost_vs_k0": 2.23,
+              "grid": [
+                [
+                  0.08008,
+                  0.06836,
+                  0.07812,
+                  0.0625,
+                  0.08008,
+                  0.06641,
+                  0.06836,
+                  0.00781
+                ],
+                [
+                  0.06641,
+                  0.06836,
+                  0.05078,
+                  0.00586,
+                  0.00977,
+                  0.00781,
+                  0.00977,
+                  0.00977
+                ],
+                [
+                  0.06641,
+                  0.00391,
+                  0.0,
+                  0.00977,
+                  0.01367,
+                  0.01758,
+                  0.00781,
+                  0.00586
+                ],
+                [
+                  0.00781,
+                  0.00977,
+                  0.00977,
+                  0.00781,
+                  0.00781,
+                  0.01367,
+                  0.00586,
+                  0.07227
+                ]
+              ],
+              "top_states": [
+                {
+                  "state_int": 0,
+                  "delta_vth_mV": -32.501,
+                  "delta_leff_nm": -4.028,
+                  "prob": 0.08008,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 4,
+                  "delta_vth_mV": 3.151,
+                  "delta_leff_nm": -4.028,
+                  "prob": 0.08008,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 2,
+                  "delta_vth_mV": -9.798,
+                  "delta_leff_nm": -4.028,
+                  "prob": 0.07812,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 31,
+                  "delta_vth_mV": 32.501,
+                  "delta_leff_nm": 4.028,
+                  "prob": 0.07227,
+                  "fail": true,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                },
+                {
+                  "state_int": 9,
+                  "delta_vth_mV": -17.843,
+                  "delta_leff_nm": -1.036,
+                  "prob": 0.06836,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 1,
+                  "delta_vth_mV": -17.843,
+                  "delta_leff_nm": -4.028,
+                  "prob": 0.06836,
+                  "fail": true,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                }
+              ]
+            },
+            "2": {
+              "k": 2,
+              "hit_rate": 0.0234,
+              "boost_vs_k0": 0.06,
+              "grid": [
+                [
+                  0.00391,
+                  0.0,
+                  0.00391,
+                  0.00195,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.04492
+                ],
+                [
+                  0.00391,
+                  0.00195,
+                  0.00391,
+                  0.04688,
+                  0.05273,
+                  0.06641,
+                  0.03516,
+                  0.03516
+                ],
+                [
+                  0.0,
+                  0.05078,
+                  0.05859,
+                  0.05469,
+                  0.05859,
+                  0.04492,
+                  0.04297,
+                  0.05469
+                ],
+                [
+                  0.04297,
+                  0.03906,
+                  0.04102,
+                  0.04688,
+                  0.05664,
+                  0.05078,
+                  0.05273,
+                  0.00391
+                ]
+              ],
+              "top_states": [
+                {
+                  "state_int": 13,
+                  "delta_vth_mV": 9.798,
+                  "delta_leff_nm": -1.036,
+                  "prob": 0.06641,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 18,
+                  "delta_vth_mV": -9.798,
+                  "delta_leff_nm": 1.036,
+                  "prob": 0.05859,
+                  "fail": false,
+                  "worst_path": "P_HOLD_SHARED_TAP",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 20,
+                  "delta_vth_mV": 3.151,
+                  "delta_leff_nm": 1.036,
+                  "prob": 0.05859,
+                  "fail": false,
+                  "worst_path": "P_HOLD_BYPASS_0",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 28,
+                  "delta_vth_mV": 3.151,
+                  "delta_leff_nm": 4.028,
+                  "prob": 0.05664,
+                  "fail": false,
+                  "worst_path": "P_HOLD_BYPASS_0",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 19,
+                  "delta_vth_mV": -3.151,
+                  "delta_leff_nm": 1.036,
+                  "prob": 0.05469,
+                  "fail": false,
+                  "worst_path": "P_HOLD_BYPASS_0",
+                  "worst_path_kind": "hold"
+                },
+                {
+                  "state_int": 23,
+                  "delta_vth_mV": 32.501,
+                  "delta_leff_nm": 1.036,
+                  "prob": 0.05469,
+                  "fail": false,
+                  "worst_path": "P_SETUP_ALU_CARRY",
+                  "worst_path_kind": "setup"
+                }
+              ]
+            }
+          },
+          "peak_k": 1
+        },
         "circuit_resources": {
           "num_qubits": 6,
           "transpiled_depth": 5986,
@@ -1295,14 +4727,555 @@
             "valid": false
           }
         ],
+        "cvar_distribution": {
+          "cvar_alpha": 0.25,
+          "total_shots": 1024,
+          "winning_bitstring": "00000010",
+          "winning_energy": 16.7779,
+          "exact_energy": 16.7779,
+          "cvar_mean_energy": 20.881,
+          "full_mean_energy": 190.0144,
+          "sorted_bins": [
+            {
+              "bucket": 0,
+              "pct_mid": 1.6,
+              "mean_energy": 16.778,
+              "min_energy": 16.778,
+              "max_energy": 16.778,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 1,
+              "pct_mid": 4.7,
+              "mean_energy": 16.778,
+              "min_energy": 16.778,
+              "max_energy": 16.778,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 2,
+              "pct_mid": 7.8,
+              "mean_energy": 17.714,
+              "min_energy": 16.778,
+              "max_energy": 18.354,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 3,
+              "pct_mid": 10.9,
+              "mean_energy": 18.354,
+              "min_energy": 18.354,
+              "max_energy": 18.354,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 4,
+              "pct_mid": 14.1,
+              "mean_energy": 18.354,
+              "min_energy": 18.354,
+              "max_energy": 18.354,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 5,
+              "pct_mid": 17.2,
+              "mean_energy": 24.791,
+              "min_energy": 18.354,
+              "max_energy": 25.368,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 6,
+              "pct_mid": 20.3,
+              "mean_energy": 25.368,
+              "min_energy": 25.368,
+              "max_energy": 25.368,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 7,
+              "pct_mid": 23.4,
+              "mean_energy": 28.91,
+              "min_energy": 25.368,
+              "max_energy": 30.111,
+              "in_cvar_tail": true,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 8,
+              "pct_mid": 26.6,
+              "mean_energy": 30.111,
+              "min_energy": 30.111,
+              "max_energy": 30.111,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 9,
+              "pct_mid": 29.7,
+              "mean_energy": 62.978,
+              "min_energy": 61.914,
+              "max_energy": 65.318,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 10,
+              "pct_mid": 32.8,
+              "mean_energy": 72.639,
+              "min_energy": 65.318,
+              "max_energy": 86.978,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 11,
+              "pct_mid": 35.9,
+              "mean_energy": 87.952,
+              "min_energy": 86.978,
+              "max_energy": 97.37,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 12,
+              "pct_mid": 39.1,
+              "mean_energy": 109.062,
+              "min_energy": 97.37,
+              "max_energy": 119.03,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 13,
+              "pct_mid": 42.2,
+              "mean_energy": 133.809,
+              "min_energy": 119.03,
+              "max_energy": 141.515,
+              "in_cvar_tail": false,
+              "valid_fraction": 1.0
+            },
+            {
+              "bucket": 14,
+              "pct_mid": 45.3,
+              "mean_energy": 147.908,
+              "min_energy": 146.258,
+              "max_energy": 149.779,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.531
+            },
+            {
+              "bucket": 15,
+              "pct_mid": 48.4,
+              "mean_energy": 149.779,
+              "min_energy": 149.779,
+              "max_energy": 149.779,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.0
+            },
+            {
+              "bucket": 16,
+              "pct_mid": 51.6,
+              "mean_energy": 157.296,
+              "min_energy": 149.779,
+              "max_energy": 158.369,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.0
+            },
+            {
+              "bucket": 17,
+              "pct_mid": 54.7,
+              "mean_energy": 161.846,
+              "min_energy": 158.369,
+              "max_energy": 161.98,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.031
+            },
+            {
+              "bucket": 18,
+              "pct_mid": 57.8,
+              "mean_energy": 162.617,
+              "min_energy": 161.98,
+              "max_energy": 163.112,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.0
+            },
+            {
+              "bucket": 19,
+              "pct_mid": 60.9,
+              "mean_energy": 172.527,
+              "min_energy": 163.112,
+              "max_energy": 183.243,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.469
+            },
+            {
+              "bucket": 20,
+              "pct_mid": 64.1,
+              "mean_energy": 187.657,
+              "min_energy": 183.243,
+              "max_energy": 191.833,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.938
+            },
+            {
+              "bucket": 21,
+              "pct_mid": 67.2,
+              "mean_energy": 193.804,
+              "min_energy": 191.833,
+              "max_energy": 196.576,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.906
+            },
+            {
+              "bucket": 22,
+              "pct_mid": 70.3,
+              "mean_energy": 199.97,
+              "min_energy": 196.576,
+              "max_energy": 205.54,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.719
+            },
+            {
+              "bucket": 23,
+              "pct_mid": 73.4,
+              "mean_energy": 220.885,
+              "min_energy": 205.54,
+              "max_energy": 252.737,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.219
+            },
+            {
+              "bucket": 24,
+              "pct_mid": 76.6,
+              "mean_energy": 274.394,
+              "min_energy": 252.737,
+              "max_energy": 291.319,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.531
+            },
+            {
+              "bucket": 25,
+              "pct_mid": 79.7,
+              "mean_energy": 315.429,
+              "min_energy": 291.319,
+              "max_energy": 326.725,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.281
+            },
+            {
+              "bucket": 26,
+              "pct_mid": 82.8,
+              "mean_energy": 343.284,
+              "min_energy": 326.725,
+              "max_energy": 361.296,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.125
+            },
+            {
+              "bucket": 27,
+              "pct_mid": 85.9,
+              "mean_energy": 373.152,
+              "min_energy": 361.296,
+              "max_energy": 383.939,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.031
+            },
+            {
+              "bucket": 28,
+              "pct_mid": 89.1,
+              "mean_energy": 400.833,
+              "min_energy": 383.939,
+              "max_energy": 430.742,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.156
+            },
+            {
+              "bucket": 29,
+              "pct_mid": 92.2,
+              "mean_energy": 467.07,
+              "min_energy": 430.742,
+              "max_energy": 503.48,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.156
+            },
+            {
+              "bucket": 30,
+              "pct_mid": 95.3,
+              "mean_energy": 620.053,
+              "min_energy": 503.48,
+              "max_energy": 744.368,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.094
+            },
+            {
+              "bucket": 31,
+              "pct_mid": 98.4,
+              "mean_energy": 868.358,
+              "min_energy": 744.368,
+              "max_energy": 1117.321,
+              "in_cvar_tail": false,
+              "valid_fraction": 0.219
+            }
+          ]
+        },
         "circuit_resources": {
           "num_qubits": 8,
           "transpiled_depth": 76,
           "two_qubit_gate_count": 80,
           "raw_depth": 26
         },
-        "elapsed_s": 0.5042
+        "elapsed_s": 1.8916
       },
+      "stage_details": [
+        {
+          "stage_id": "S0",
+          "label": "ALU Carry Precharge",
+          "overflow": 0.65,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 73.25,
+          "before_wire_delay_ps": 29.46,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 102.71,
+          "before_leakage_nW": 0.1165,
+          "after_gate_delay_ps": 73.25,
+          "after_wire_delay_ps": 29.46,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 102.71,
+          "after_leakage_nW": 0.1165,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S1",
+          "label": "ALU Prefix Tree",
+          "overflow": 0.8,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 82.64,
+          "before_wire_delay_ps": 35.84,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 118.48,
+          "before_leakage_nW": 0.1262,
+          "after_gate_delay_ps": 82.64,
+          "after_wire_delay_ps": 35.84,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 118.48,
+          "after_leakage_nW": 0.1262,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S2",
+          "label": "ALU Sum XOR",
+          "overflow": 0.45,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 64.58,
+          "before_wire_delay_ps": 25.46,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 90.04,
+          "before_leakage_nW": 0.1068,
+          "after_gate_delay_ps": 64.58,
+          "after_wire_delay_ps": 25.46,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 90.04,
+          "after_leakage_nW": 0.1068,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S3",
+          "label": "Shared Bus Crossbar",
+          "overflow": 0.5,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 48.66,
+          "before_wire_delay_ps": 21.15,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 69.81,
+          "before_leakage_nW": 0.0971,
+          "after_gate_delay_ps": 48.66,
+          "after_wire_delay_ps": 21.15,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 69.81,
+          "after_leakage_nW": 0.0971,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S4",
+          "label": "MAC Booth Mux",
+          "overflow": 0.55,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 71.55,
+          "before_wire_delay_ps": 29.81,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 101.37,
+          "before_leakage_nW": 0.1165,
+          "after_gate_delay_ps": 71.55,
+          "after_wire_delay_ps": 29.81,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 101.37,
+          "after_leakage_nW": 0.1165,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S5",
+          "label": "MAC CSA Adder",
+          "overflow": 0.4,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 77.01,
+          "before_wire_delay_ps": 29.64,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 106.65,
+          "before_leakage_nW": 0.1165,
+          "after_gate_delay_ps": 77.01,
+          "after_wire_delay_ps": 29.64,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 106.65,
+          "after_leakage_nW": 0.1165,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S6",
+          "label": "Bus Output Mux",
+          "overflow": 0.6,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 59.25,
+          "before_wire_delay_ps": 25.41,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 84.66,
+          "before_leakage_nW": 0.0971,
+          "after_gate_delay_ps": 59.25,
+          "after_wire_delay_ps": 25.41,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 84.66,
+          "after_leakage_nW": 0.0971,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S7",
+          "label": "Writeback Latch Drive",
+          "overflow": 0.25,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 50.18,
+          "before_wire_delay_ps": 18.49,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 68.66,
+          "before_leakage_nW": 0.0971,
+          "after_gate_delay_ps": 50.18,
+          "after_wire_delay_ps": 18.49,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 68.66,
+          "after_leakage_nW": 0.0971,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S8",
+          "label": "Fast Bypass Switch",
+          "overflow": 0.05,
+          "before_class": "SVT",
+          "after_class": "BUFFER",
+          "edited": true,
+          "edit_badge": "+BUF",
+          "before_gate_delay_ps": 17.39,
+          "before_wire_delay_ps": 8.14,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 25.53,
+          "before_leakage_nW": 0.0777,
+          "after_gate_delay_ps": 17.39,
+          "after_wire_delay_ps": 8.14,
+          "after_buffer_delay_ps": 32.0,
+          "after_stage_delay_ps": 57.53,
+          "after_leakage_nW": 0.0971,
+          "delta_delay_ps": 32.0
+        },
+        {
+          "stage_id": "S9",
+          "label": "Short Shift Tap",
+          "overflow": 0.05,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 19.53,
+          "before_wire_delay_ps": 9.16,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 28.69,
+          "before_leakage_nW": 0.0777,
+          "after_gate_delay_ps": 19.53,
+          "after_wire_delay_ps": 9.16,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 28.69,
+          "after_leakage_nW": 0.0777,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S10",
+          "label": "Shared Hold Branch",
+          "overflow": 0.1,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 16.9,
+          "before_wire_delay_ps": 7.76,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 24.67,
+          "before_leakage_nW": 0.0825,
+          "after_gate_delay_ps": 16.9,
+          "after_wire_delay_ps": 7.76,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 24.67,
+          "after_leakage_nW": 0.0825,
+          "delta_delay_ps": 0.0
+        },
+        {
+          "stage_id": "S11",
+          "label": "Control Decode Logic",
+          "overflow": 0.2,
+          "before_class": "SVT",
+          "after_class": "SVT",
+          "edited": false,
+          "edit_badge": "",
+          "before_gate_delay_ps": 37.57,
+          "before_wire_delay_ps": 14.98,
+          "before_buffer_delay_ps": 0.0,
+          "before_stage_delay_ps": 52.55,
+          "before_leakage_nW": 0.0923,
+          "after_gate_delay_ps": 37.57,
+          "after_wire_delay_ps": 14.98,
+          "after_buffer_delay_ps": 0.0,
+          "after_stage_delay_ps": 52.55,
+          "after_leakage_nW": 0.0923,
+          "delta_delay_ps": 0.0
+        }
+      ],
       "paths": [
         {
           "path_id": "P_HOLD_SHARED_TAP",
@@ -1312,6 +5285,23 @@
             "S3",
             "S8"
           ],
+          "t_skew_ps": 95.0,
+          "setup_deadline_ps": 598.0,
+          "hold_window_ps": 127.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 49.23,
+            "wire_delay_ps": 25.78,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 123.46
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 49.23,
+            "wire_delay_ps": 25.78,
+            "buffer_delay_ps": 26.0,
+            "total_arrival_ps": 149.46
+          },
           "before_slack_ps": -3.542,
           "after_slack_ps": 22.458,
           "delta_slack_ps": 26.0,
@@ -1326,6 +5316,23 @@
           "stages": [
             "S8"
           ],
+          "t_skew_ps": 37.0,
+          "setup_deadline_ps": 540.0,
+          "hold_window_ps": 69.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 12.96,
+            "wire_delay_ps": 7.16,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 68.58
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 12.96,
+            "wire_delay_ps": 7.16,
+            "buffer_delay_ps": 26.0,
+            "total_arrival_ps": 94.58
+          },
           "before_slack_ps": -0.424,
           "after_slack_ps": 25.576,
           "delta_slack_ps": 26.0,
@@ -1340,6 +5347,23 @@
           "stages": [
             "S9"
           ],
+          "t_skew_ps": 29.0,
+          "setup_deadline_ps": 532.0,
+          "hold_window_ps": 61.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 14.56,
+            "wire_delay_ps": 8.06,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 71.07
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 14.56,
+            "wire_delay_ps": 8.06,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 71.07
+          },
           "before_slack_ps": 10.072,
           "after_slack_ps": 10.072,
           "delta_slack_ps": 0.0,
@@ -1357,6 +5381,23 @@
             "S2",
             "S3"
           ],
+          "t_skew_ps": -10.0,
+          "setup_deadline_ps": 493.0,
+          "hold_window_ps": 22.0,
+          "before_arrival": {
+            "t_clk_q_ps": 77.35,
+            "gate_delay_ps": 289.12,
+            "wire_delay_ps": 111.92,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 478.39
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 77.35,
+            "gate_delay_ps": 289.12,
+            "wire_delay_ps": 111.92,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 478.39
+          },
           "before_slack_ps": 14.614,
           "after_slack_ps": 14.614,
           "delta_slack_ps": 0.0,
@@ -1373,6 +5414,23 @@
             "S4",
             "S5"
           ],
+          "t_skew_ps": -8.0,
+          "setup_deadline_ps": 495.0,
+          "hold_window_ps": 24.0,
+          "before_arrival": {
+            "t_clk_q_ps": 77.35,
+            "gate_delay_ps": 238.29,
+            "wire_delay_ps": 88.91,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 404.55
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 77.35,
+            "gate_delay_ps": 238.29,
+            "wire_delay_ps": 88.91,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 404.55
+          },
           "before_slack_ps": 90.446,
           "after_slack_ps": 90.446,
           "delta_slack_ps": 0.0,
@@ -1388,6 +5446,23 @@
             "S11",
             "S7"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 503.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 65.4,
+            "wire_delay_ps": 29.45,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 143.31
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 65.4,
+            "wire_delay_ps": 29.45,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 143.31
+          },
           "before_slack_ps": 111.308,
           "after_slack_ps": 111.308,
           "delta_slack_ps": 0.0,
@@ -1403,6 +5478,23 @@
             "S6",
             "S11"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 503.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 72.16,
+            "wire_delay_ps": 35.54,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 156.16
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 72.16,
+            "wire_delay_ps": 35.54,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 156.16
+          },
           "before_slack_ps": 124.16,
           "after_slack_ps": 124.16,
           "delta_slack_ps": 0.0,
@@ -1418,6 +5510,23 @@
             "S2",
             "S11"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 503.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 76.14,
+            "wire_delay_ps": 35.59,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 160.18
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 76.14,
+            "wire_delay_ps": 35.59,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 160.18
+          },
           "before_slack_ps": 128.183,
           "after_slack_ps": 128.183,
           "delta_slack_ps": 0.0,
@@ -1433,6 +5542,23 @@
             "S4",
             "S7"
           ],
+          "t_skew_ps": 0.0,
+          "setup_deadline_ps": 503.0,
+          "hold_window_ps": 32.0,
+          "before_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 90.74,
+            "wire_delay_ps": 42.5,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 181.7
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 48.45,
+            "gate_delay_ps": 90.74,
+            "wire_delay_ps": 42.5,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 181.7
+          },
           "before_slack_ps": 149.696,
           "after_slack_ps": 149.696,
           "delta_slack_ps": 0.0,
@@ -1449,6 +5575,23 @@
             "S6",
             "S7"
           ],
+          "t_skew_ps": -6.0,
+          "setup_deadline_ps": 497.0,
+          "hold_window_ps": 26.0,
+          "before_arrival": {
+            "t_clk_q_ps": 77.35,
+            "gate_delay_ps": 169.82,
+            "wire_delay_ps": 65.05,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 312.22
+          },
+          "after_arrival": {
+            "t_clk_q_ps": 77.35,
+            "gate_delay_ps": 169.82,
+            "wire_delay_ps": 65.05,
+            "buffer_delay_ps": 0.0,
+            "total_arrival_ps": 312.22
+          },
           "before_slack_ps": 184.782,
           "after_slack_ps": 184.782,
           "delta_slack_ps": 0.0,
