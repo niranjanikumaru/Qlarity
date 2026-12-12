@@ -41,7 +41,7 @@ export function OracleDialog() {
   ];
   return (
     <Dialog>
-      <DialogTrigger className="flex items-center gap-2 rounded-full px-3 py-1.5 text-xs glass-panel transition-colors hover:border-primary/40">
+      <DialogTrigger className="flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-foreground/90 btn-convex-glass transition-[transform,filter] hover:-translate-y-0.5 hover:brightness-125">
         <span className={`size-2 rounded-full ${isLive ? "bg-pass animate-pulse-dot" : "bg-pass"}`} />
         <span className="hidden sm:inline">Oracle: Mathematically Verified ·</span> {data.states_verified}/{data.states_verified} states
       </DialogTrigger>

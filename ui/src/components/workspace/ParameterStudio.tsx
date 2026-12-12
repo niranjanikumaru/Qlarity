@@ -237,10 +237,10 @@ export function ParameterStudio() {
           ))}
         </div>
         <div className="mt-7 flex gap-2">
-          <Button variant="hero" className="flex-1" onClick={execute} disabled={!!run && !run.done}>
+          <Button variant="convex" className="flex-1" onClick={execute} disabled={!!run && !run.done}>
             {run && !run.done ? <Loader2 className="animate-spin" /> : <Play />} Execute Quantum Experiment
           </Button>
-          <Button variant="glass" size="icon" aria-label="Reset" onClick={() => { setInputs(DEFAULTS); setRun(null); }}>
+          <Button variant="convexGlass" size="icon" aria-label="Reset" onClick={() => { setInputs(DEFAULTS); setRun(null); }}>
             <RotateCcw />
           </Button>
         </div>

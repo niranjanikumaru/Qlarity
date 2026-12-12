@@ -9,6 +9,7 @@ from fastapi.responses import Response, FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .app.workbench import Scenario, model_card, run_experiment
+from .app.routes_layout import router as layout_router
 
 ROOT=Path(__file__).resolve().parents[1]
 JOBS={}; TASKS=set(); MAX_JOBS=40; MAX_SECONDS=180; MAX_ACTIVE=2
@@ -96,6 +97,8 @@ app.add_middleware(
 
 if not ALLOW_REMOTE and '*' not in ALLOWED_HOSTS:
     app.add_middleware(TrustedHostMiddleware,allowed_hosts=ALLOWED_HOSTS)
+
+app.include_router(layout_router)
 
 @app.middleware('http')
 async def local_only(request:Request,call_next):

@@ -125,12 +125,16 @@ export function Benchmarks() {
             <div className="eyebrow">Yield certification</div>
             <div className="mt-1 text-sm text-muted-foreground">Classical Monte Carlo vs Quantum IQAE & MLAE with 95% confidence intervals</div>
           </div>
-          <div className="flex rounded-full bg-secondary p-1 text-xs">
+          <div className="flex gap-1 rounded-full p-1 text-xs btn-convex-glass">
             {(["scenarios", "estimators"] as const).map((v) => (
               <button
                 key={v}
                 onClick={() => setView(v)}
-                className={`rounded-full px-3 py-1.5 transition-colors ${view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`rounded-full px-3 py-1.5 transition-[transform,filter,color] ${
+                  view === v
+                    ? "btn-convex-primary font-medium text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
               >
                 {v === "scenarios" ? "Scenario comparison" : "Estimator resolution"}
               </button>
@@ -143,7 +147,11 @@ export function Benchmarks() {
               <button
                 key={s.label}
                 onClick={() => setScenario(i)}
-                className={`rounded-full border px-3 py-1 text-xs transition-colors ${i === scenario ? "border-primary text-primary" : "border-glass-border text-muted-foreground hover:text-foreground"}`}
+                className={`rounded-full px-3.5 py-1.5 text-xs transition-[transform,filter,color] ${
+                  i === scenario
+                    ? "btn-convex-primary font-medium text-primary-foreground"
+                    : "btn-convex-glass text-muted-foreground hover:text-foreground"
+                }`}
               >
                 {s.label}
               </button>

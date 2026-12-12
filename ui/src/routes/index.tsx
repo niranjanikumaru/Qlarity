@@ -120,12 +120,12 @@ function Index() {
       <main className="relative z-10">
         {/* 0 · LANDING */}
         <section className="relative h-screen px-5 sm:px-10">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_24%_at_50%_16%,color-mix(in_oklab,var(--background)_70%,transparent),transparent_78%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_32%_at_50%_19%,color-mix(in_oklab,var(--background)_80%,transparent),transparent_80%)]" />
           <div className="relative mx-auto flex h-full max-w-7xl flex-col items-center pt-[max(5.5rem,11vh)] text-center">
             <h1 className="animate-rise font-title text-[clamp(4rem,13.5vw,11rem)] font-extrabold uppercase leading-[1.02] tracking-[0.055em]">
               <span className="title-gradient">Qlarity</span>
             </h1>
-            <p className="mt-5 max-w-xl animate-rise text-balance text-base text-foreground/90 [animation-delay:200ms] [text-shadow:0_2px_16px_oklch(0_0_0/80%)] sm:text-xl">
+            <p className="mt-5 max-w-xl animate-rise text-balance text-base font-medium tracking-wide text-[oklch(0.8_0.21_300)] [animation-delay:200ms] [text-shadow:0_2px_10px_oklch(0.06_0.02_290/98%),0_0_24px_oklch(0.06_0.02_290/95%),0_0_32px_oklch(0.62_0.25_300/45%)] sm:text-xl">
               Quantum Solution for Semiconductor Fabrication
             </p>
           </div>

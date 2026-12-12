@@ -1,10 +1,11 @@
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Activity, BarChart3, Cpu, SlidersHorizontal } from "lucide-react";
+import { Activity, BarChart3, Cpu, Layers, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Brand } from "@/components/home/Logo";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Benchmarks } from "@/components/workspace/Benchmarks";
+import { LayoutCongestionTab } from "@/components/workspace/LayoutCongestionTab";
 import { OracleDialog } from "@/components/workspace/OracleDialog";
 import { ParameterStudio } from "@/components/workspace/ParameterStudio";
 import { WaferMap } from "@/components/workspace/WaferMap";
@@ -60,16 +61,23 @@ function WaferTwin() {
     <div className="grid gap-5 lg:grid-cols-[220px_1fr_280px]">
       <div className="flex flex-col gap-2">
         <div className="eyebrow mb-1">Fab regime</div>
-        {WAFER_TYPES.map((w, i) => (
-          <button
-            key={w.id}
-            onClick={() => setType(w.id)}
-            className={`rounded-xl border p-3 text-left transition-colors ${type === w.id ? "border-primary/60 bg-primary/10" : "border-glass-border bg-card/40 hover:border-primary/30"}`}
-          >
-            <div className="text-sm font-medium">{i + 1}. {w.label}</div>
-            <div className="text-[0.7rem] text-muted-foreground">{w.note}</div>
-          </button>
-        ))}
+        {WAFER_TYPES.map((w, i) => {
+          const active = type === w.id;
+          return (
+            <button
+              key={w.id}
+              onClick={() => setType(w.id)}
+              className={`rounded-xl p-3 text-left transition-[transform,filter,border-color,background-color] ${
+                active
+                  ? "btn-convex-primary text-primary-foreground"
+                  : "border border-glass-border bg-card/40 hover:border-primary/30"
+              }`}
+            >
+              <div className="text-sm font-medium">{i + 1}. {w.label}</div>
+              <div className={`text-[0.7rem] ${active ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{w.note}</div>
+            </button>
+          );
+        })}
       </div>
 
       <div className="rounded-2xl p-4 glass-panel sm:p-6">
@@ -78,12 +86,16 @@ function WaferTwin() {
             <span className="rounded-full bg-pass/15 px-3 py-1 font-mono text-xs text-pass">{data.overall_yield_pct}% WAFER YIELD</span>
             {loading && <span className="text-xs text-muted-foreground">loading…</span>}
           </div>
-          <div className="flex rounded-full bg-secondary p-1 text-xs">
+          <div className="flex gap-1 rounded-full p-1 text-xs btn-convex-glass">
             {MODES.map((m) => (
               <button
                 key={m.id}
                 onClick={() => setMode(m.id)}
-                className={`rounded-full px-3 py-1.5 transition-colors ${mode === m.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`rounded-full px-3 py-1.5 transition-[transform,filter,color] ${
+                  mode === m.id
+                    ? "btn-convex-primary font-medium text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
               >
                 {m.label}
               </button>
@@ -127,9 +139,9 @@ function Workspace() {
         <div className="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-3">
           <Brand />
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2 rounded-full px-3 py-1.5 text-xs glass-panel">
+            <div className="hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-xs btn-convex-glass sm:flex">
               <span className={`size-2 rounded-full ${backend.online ? "bg-pass animate-pulse-dot" : backend.online === false ? "bg-muted-foreground" : "bg-spec"}`} />
-              <span className="font-mono text-[0.7rem] text-muted-foreground">
+              <span className="font-mono text-[0.7rem] text-foreground/85">
                 {backend.online ? "API Engine: Online" : backend.online === false ? "API: Standalone" : "Connecting…"}
               </span>
             </div>
@@ -145,20 +157,24 @@ function Workspace() {
           </div>
         </div>
         <Tabs defaultValue="wafer">
-          <TabsList className="mb-6 h-auto rounded-full bg-secondary p-1">
-            <TabsTrigger value="wafer" className="gap-2 rounded-full px-4 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+          <TabsList className="mb-6 h-auto gap-1 rounded-full p-1 btn-convex-glass">
+            <TabsTrigger value="wafer" className="gap-2 rounded-full px-4 py-1.5 text-muted-foreground transition-[transform,filter,color] hover:text-foreground data-[state=active]:btn-convex-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none">
               <Cpu className="size-4" /> Wafer twin
             </TabsTrigger>
-            <TabsTrigger value="studio" className="gap-2 rounded-full px-4 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="studio" className="gap-2 rounded-full px-4 py-1.5 text-muted-foreground transition-[transform,filter,color] hover:text-foreground data-[state=active]:btn-convex-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none">
               <SlidersHorizontal className="size-4" /> Parameter studio
             </TabsTrigger>
-            <TabsTrigger value="bench" className="gap-2 rounded-full px-4 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+            <TabsTrigger value="bench" className="gap-2 rounded-full px-4 py-1.5 text-muted-foreground transition-[transform,filter,color] hover:text-foreground data-[state=active]:btn-convex-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none">
               <BarChart3 className="size-4" /> Benchmarks
+            </TabsTrigger>
+            <TabsTrigger value="layout" className="gap-2 rounded-full px-4 py-1.5 text-muted-foreground transition-[transform,filter,color] hover:text-foreground data-[state=active]:btn-convex-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-none">
+              <Layers className="size-4" /> Layout &amp; Routing
             </TabsTrigger>
           </TabsList>
           <TabsContent value="wafer"><WaferTwin /></TabsContent>
           <TabsContent value="studio"><ParameterStudio /></TabsContent>
           <TabsContent value="bench"><Benchmarks /></TabsContent>
+          <TabsContent value="layout"><LayoutCongestionTab /></TabsContent>
         </Tabs>
       </main>
     </div>
