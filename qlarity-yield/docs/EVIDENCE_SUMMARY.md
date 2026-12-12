@@ -4,8 +4,8 @@ Predeclared benchmark: 24 runs; 0 execution errors.
 
 | Scenario | Discrete float failure | Encoded failure | IQAE decision | MLAE decision |
 |---|---:|---:|---|---|
-| Baseline | 31.2500% | 31.2500% | misses modeled target | unresolved |
-| Tighter gate length | 31.2500% | 31.2500% | misses modeled target | unresolved |
+| Baseline | 31.2500% | 31.2500% | misses modeled target | misses modeled target |
+| Tighter gate length | 31.2500% | 31.2500% | misses modeled target | misses modeled target |
 | Tighter threshold voltage | 25.0000% | 25.0000% | meets modeled target | meets modeled target |
 | Combined | 25.0000% | 25.0000% | meets modeled target | meets modeled target |
 
@@ -19,6 +19,6 @@ Counts are simulator evidence, not a quantum hardware speedup. Model validation 
 |---|---:|---:|
 | Monte Carlo | 22/24 | 0.005158 |
 | IQAE | 24/24 | 0.004129 |
-| MLAE | 24/24 | 0.002705 |
+| MLAE | 20/24 | 0.003900 |
 
 The suite is too small to certify coverage. Statistical intervals do not include physical-model or discretization error.

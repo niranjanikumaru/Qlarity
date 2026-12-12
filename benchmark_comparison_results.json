@@ -38,14 +38,14 @@
           0.012831797720101427
         ],
         "mean_time_ms": [
-          1.3538543333803923,
-          1.5249300000141375,
-          1.4223379999748431,
-          1.1361183333792724,
-          1.7979096666385885,
-          1.6218336666740165,
-          1.483766666642623,
-          1.7774203333344
+          0.7357713333234036,
+          0.7632720000401605,
+          0.845673000003444,
+          0.7595986666274257,
+          0.7719240000005811,
+          0.8494443333377906,
+          0.8180220000213012,
+          0.7721610000104798
         ]
       }
     }
@@ -68,7 +68,7 @@
         "max_absolute_error": 0.02168021680216803,
         "total_classical_evaluations": 177084,
         "total_oracle_calls": 0,
-        "mean_elapsed_s": 0.0008119333336556641
+        "mean_elapsed_s": 0.0008890000002187056
       },
       {
         "method": "IQAE",
@@ -86,7 +86,7 @@
         "max_absolute_error": 0.01329519093834558,
         "total_classical_evaluations": 0,
         "total_oracle_calls": 53248,
-        "mean_elapsed_s": 1.7286577624987938
+        "mean_elapsed_s": 0.9233190208330294
       },
       {
         "method": "MLAE",
@@ -94,17 +94,17 @@
         "within_accuracy_target": 24,
         "accuracy_target_fraction": 1.0,
         "interval_half_width_target": 24,
-        "covered": 24,
-        "coverage": 1.0,
+        "covered": 20,
+        "coverage": 0.8333333333333334,
         "coverage_binomial_interval": [
-          0.8575264022774743,
-          1.0
+          0.6261582865113173,
+          0.9526463733927428
         ],
-        "mean_absolute_error": 0.0027053964651916943,
-        "max_absolute_error": 0.006722100570044076,
+        "mean_absolute_error": 0.0038995152519859847,
+        "max_absolute_error": 0.008490069117289278,
         "total_classical_evaluations": 0,
         "total_oracle_calls": 55296,
-        "mean_elapsed_s": 1.8506564750005055
+        "mean_elapsed_s": 2.030672629167384
       }
     ],
     "errors": [],

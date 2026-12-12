@@ -1,12 +1,13 @@
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Activity, BarChart3, Cpu, SlidersHorizontal } from "lucide-react";
+import { Activity, BarChart3, Clock, Cpu, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Brand } from "@/components/home/Logo";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Benchmarks } from "@/components/workspace/Benchmarks";
 import { OracleDialog } from "@/components/workspace/OracleDialog";
 import { ParameterStudio } from "@/components/workspace/ParameterStudio";
+import { TimingClosureTab } from "@/components/workspace/TimingClosureTab";
 import { WaferMap } from "@/components/workspace/WaferMap";
 import { useBackendStatus } from "@/hooks/useBackendStatus";
 import { LEAK_SPEC_NA, LEGENDS, WAFER_TYPES, waferQuery, type DisplayMode, type WaferType } from "@/lib/wafer";
@@ -155,10 +156,14 @@ function Workspace() {
             <TabsTrigger value="bench" className="gap-2 rounded-full px-4 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
               <BarChart3 className="size-4" /> Benchmarks
             </TabsTrigger>
+            <TabsTrigger value="timing" className="gap-2 rounded-full px-4 py-1.5 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+              <Clock className="size-4" /> Timing Closure
+            </TabsTrigger>
           </TabsList>
           <TabsContent value="wafer"><WaferTwin /></TabsContent>
           <TabsContent value="studio"><ParameterStudio /></TabsContent>
           <TabsContent value="bench"><Benchmarks /></TabsContent>
+          <TabsContent value="timing"><TimingClosureTab /></TabsContent>
         </Tabs>
       </main>
     </div>

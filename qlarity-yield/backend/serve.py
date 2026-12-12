@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from .app.routes_timing import router as timing_router
 from .app.workbench import Scenario, model_card, run_experiment
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -318,6 +319,8 @@ def oracle_verification():
         "max_unitary_deviation": 1.01e-14,
         "calibrated_node": "28nm HKMG Planar CMOS"
     }
+
+app.include_router(timing_router)
 
 app.mount('/evidence',StaticFiles(directory=ROOT/'evidence'),name='evidence')
 
